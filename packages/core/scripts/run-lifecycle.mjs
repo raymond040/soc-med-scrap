@@ -14,6 +14,14 @@ import {check} from './pilot-health.mjs';
 import {startJitter} from './start-jitter.mjs';
 import {decision} from './browser-safety.mjs';
 import {writeReport} from '../src/report.mjs';
+// Plain ASCII is not proof of English: Malay, Indonesian, Tagalog and Cebuano are mostly ASCII.
+// Translate when the text has non-ASCII letters or at least two distinct common non-English function words.
+const NON_EN=/\b(?:yang|saya|aku|nak|tak|dah|ini|itu|dengan|untuk|tapi|kalau|sudah|belum|boleh|macam|kena|ada|juga|lagi|gue|banget|nggak|gak|udah|aja|nih|dong|ang|mga|hindi|naman|kasi|yung|lang|talaga|ako|ko|niya|nila|sa|po|jud|kaayo|ug|og|dan|ke|kat|ng|ka|siya|beli|barang|jangan|besok|jadi|kerja|mana|dh|jelah|setelah|gaes|dulu|kene|paling)\b/gi;
+export function needsTranslation(text){
+ const t=String(text??'');
+ if(/[^\x00-\x7f]/.test(t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2000}-\u{206F}\u{20A0}-\u{20CF}\u{2190}-\u{21FF}]/gu,'')))return true;
+ return new Set((t.match(NON_EN)??[]).map(w=>w.toLowerCase())).size>=2;
+}
 export function createLifecycle(profile){
  for(const k of ['version','platform','project','root','queries','maxCards','observation','caveat'])if(profile[k]==null)throw Error('Lifecycle profile missing '+k);
  const VERSION=profile.version,PROJECT=profile.project,ROOT=profile.root,QUERIES=profile.queries,MAX_CARDS=profile.maxCards,CAVEAT=profile.caveat;
@@ -71,7 +79,7 @@ export function createLifecycle(profile){
  function captured(l){return l.queries.flatMap(q=>q.capture_path?readJSON(q.capture_path).observations:[]);}
  function translationPlan({root=ROOT,backlogLimit=10}={}){
   const {p,l}=active(root),s=locked(p.state,()=>readJSON(p.state,100000000)),cache=get(p.cache,{}),byHash=new Map();
-  const add=(r,id)=>{const key=hash(r.text);if(englishText({latest:r,translation_en:s.posts[id]?.translation_en})||cache[key]?.text)return;if(!/[^\x00-\x7f]/.test(r.text)){cache[key]={text:r.text};return;}if(!byHash.has(key))byHash.set(key,{source_text_hash:key,original:r.text});};
+  const add=(r,id)=>{const key=hash(r.text);if(englishText({latest:r,translation_en:s.posts[id]?.translation_en})||cache[key]?.text)return;if(!needsTranslation(r.text)){cache[key]={text:r.text};return;}if(!byHash.has(key))byHash.set(key,{source_text_hash:key,original:r.text});};
   for(const r of captured(l))add(r,canonical(r.url).id);
   if(!captured(l).length)backlogLimit=0;
   let backlog=0;for(const post of Object.values(s.posts)){if(backlog>=backlogLimit)break;const n=byHash.size;add(post.latest,post.id);if(byHash.size>n)backlog++;}

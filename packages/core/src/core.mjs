@@ -47,13 +47,15 @@ const patterns={
  complaint:/complain|refund|rejected|refus|unfair|lost|wrong item|not receiv|not deliver|cancel|scam|fraud|rude|disappoint|frustrat|unresolved|not resolved|never resolved|no response|delayed|delay|投诉|投訴|退款|退货|退貨|拒绝|拒絕|丢|丟|不见|不見|被骗|被騙|欺诈|欺詐|不处理|不處理|生气|生氣|失望|扣款|封号|封號|不合理|投诉|aduan|ditolak|hilang|tak sampai|belum sampai|penipu|lambat|kecewa|batal|wang/i,
  safety:/fire hazard|caught fire|data breach|leaked.{0,20}(?:data|address)|doxx|(?:was|were|got|seriously|physically)\s+injured|(?:injur(?:ed|ies)|death|died).{0,35}(?:hospital|ambulance|police)|烧伤|燒傷|受伤送医|受傷送醫|起火|泄露.{0,12}(?:资料|地址|数据)|洩露.{0,12}(?:資料|地址|數據)|cedera parah|kebocoran data/i,
  legal:/\bttpm\b|\bkpdn(?:kk|hep)?\b|tribunal|\bcourt\b|\bsaman\b|laporan polis|police report|\bbnm\b|\bjpdp\b|律师|律師|法庭|起诉|起訴|报警|報警|消费者权益|消費者權益/i,
- leadership:/forrest li|chris feng|ye gang|tony hou|wang yanjun|david chen|ian ho|林全武|李小冬/i,
+ leadership:/\b(?:forrest li|chris feng|ye gang|tony hou|wang yanjun|david chen|ian ho)\b|林全武|李小冬/i,
  fraud:/scam|fraud|penipu|被骗|被騙|诈骗|詐騙|欺诈|欺詐|counterfeit|假货|假貨|account hacked|盗号|盜號/i,
  return_refund:/refund|return|退款|退货|退貨|退回|bayaran balik|pemulangan/i,
  logistics:/parcel|delivery|logistic|spx|collectco|awb|pickup|courier|包裹|物流|快递|快遞|送货|送貨|取件|pakej|penghantaran|barang hilang/i,
  service:/customer service|\bcs\b|rude|客服|hung up|hang up|layanan|khidmat pelanggan/i,
  seller:/seller|commission|handling fee|卖家|賣家|佣金|扣费|扣費|penjual|komisen/i,
  promo:/affiliate|promo code|discount|voucher|优惠|優惠|折扣|好物分享|种草|種草|带货|帶貨|baucar|diskaun/i,
+ ph:/philippines|shopee_ph|shopee\s*ph\b|\bpesos?\b|\bgcash\b|\b(?:mga|hindi|naman|kasi|yung|talaga|paano|nila|niya|jud|kaayo)\b/i,
+ id_:/indonesia|shopee_id|\.co\.id\b|\brp\s?\d|\b(?:gue|banget|nggak|ngga|gak|udah|yuk|dong|kak|aja|nih)\b/i,
  my:/malaysia|shopee\s*my\b|shopeemalaysia|🇲🇾|马来西亚|馬來西亞|\brm\s*\d|\bttpm\b|\bkpdn|lazada\.com\.my|semenyih/i,
  sg:/singapore|新加坡|🇸🇬|\bsgd\b/i
 };
@@ -61,7 +63,9 @@ export function analyze(r,policy,previous=null){
  const t=[r.text,r.translation,r.ocr_text].join('\n'); const hit={}; const evidence=[];
  for(const [name,re] of Object.entries(patterns)){const m=t.match(re); hit[name]=!!m;if(m)evidence.push({signal:name,quote:m[0]});}
  const brand=hit.brand||patterns.brand.test(r.query);
- const market=r.market_hint??(hit.my&&hit.sg?'unknown':hit.my?'MY':hit.sg?'SG':'unknown');
+ // Exactly one market signal decides; several conflicting signals stay unknown for review.
+ const sig=[hit.my&&'MY',hit.sg&&'SG',hit.ph&&'PH',hit.id_&&'ID'].filter(Boolean);
+ const market=r.market_hint??(sig.length===1?sig[0]:'unknown');
  const complaint=brand&&(hit.complaint||hit.legal||hit.safety);
  let p='P3';const reasons=[];
  if(complaint){p='P2';reasons.push('Complaint/risk language with brand context; allegation requires validation');}

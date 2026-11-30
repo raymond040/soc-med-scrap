@@ -25,7 +25,8 @@ export function pageTimestamp(v){
 // "4d ago" / "1mo ago" / "3h ago" -> "4 days ago" etc. The original label is still stored unchanged.
 const UNITS={s:'second',m:'minute',h:'hour',d:'day',w:'week',mo:'month',y:'year'};
 export function expandCompactAgo(label){
- const m=String(label).match(/^(\d+)\s?(mo|s|m|h|d|w|y) ago$/);
+ // Also bare compact labels used by Threads/X/TikTok: "2h", "3d".
+ const m=String(label).match(/^(\d+)\s?(mo|s|m|h|d|w|y)(?: ago)?$/);
  return m?m[1]+' '+UNITS[m[2]]+(m[1]==='1'?'':'s')+' ago':label;
 }
 export function makeObservation({source,captureScope,evidenceRef}){
