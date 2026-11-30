@@ -1,0 +1,119 @@
+ID,Query,Category,Lane,Status
+Q0141,Shopee penipuan,user_priority,user_priority,candidate_not_executed
+Q0142,Shopee kena tipu,user_priority,user_priority,candidate_not_executed
+Q0143,Shopee bayaran balik,user_priority,user_priority,candidate_not_executed
+Q0144,Shopee pemulangan wang,user_priority,user_priority,candidate_not_executed
+Q0145,Shopee penjual,user_priority,user_priority,candidate_not_executed
+Q0146,Shopee penghantaran,user_priority,user_priority,candidate_not_executed
+Q0147,Shopee khidmat pelanggan,user_priority,user_priority,candidate_not_executed
+Q0148,Shopee servis pelanggan,user_priority,user_priority,candidate_not_executed
+Q0149,Shopee aduan,user_priority,user_priority,candidate_not_executed
+Q0150,ShopeePay masalah,user_priority,user_priority,candidate_not_executed
+Q0151,ShopeePay bayaran gagal,user_priority,user_priority,candidate_not_executed
+Q0152,SPX masalah,user_priority,user_priority,candidate_not_executed
+Q0153,SPX aduan,user_priority,user_priority,candidate_not_executed
+Q0154,SPX penghantaran,user_priority,user_priority,candidate_not_executed
+Q0155,SPX barang hilang,user_priority,user_priority,candidate_not_executed
+Q0156,Shopee KPDN aduan,user_priority,user_priority,candidate_not_executed
+Q0157,Shopee aduan lanjut,user_priority,user_priority,candidate_not_executed
+Q0158,Shopee aduan tidak selesai,user_priority,user_priority,candidate_not_executed
+Q0159,Shopee Malaysia TTPM,user_priority,user_priority,candidate_not_executed
+Q0160,Shopee tribunal tuntutan pengguna,user_priority,user_priority,candidate_not_executed
+Q0161,TTPM tuntutan pengguna,user_priority,user_priority,candidate_not_executed
+Q0162,Shopee pulangan,return_refund,issue_rotation,candidate_not_executed
+Q0163,Shopee pemulangan barang,return_refund,issue_rotation,candidate_not_executed
+Q0164,Shopee refund ditolak,return_refund,issue_rotation,candidate_not_executed
+Q0165,Shopee bayaran balik belum masuk,return_refund,issue_rotation,candidate_not_executed
+Q0166,Shopee logistik,logistics,issue_rotation,candidate_not_executed
+Q0167,Shopee tracking tak bergerak,logistics,issue_rotation,candidate_not_executed
+Q0168,Shopee parcel hilang,logistics,issue_rotation,candidate_not_executed
+Q0169,Shopee barang hilang,logistics,issue_rotation,candidate_not_executed
+Q0170,Shopee bungkusan rosak,logistics,issue_rotation,candidate_not_executed
+Q0171,Shopee penghantaran lambat,delivery,issue_rotation,candidate_not_executed
+Q0172,Shopee barang tak sampai,delivery,issue_rotation,candidate_not_executed
+Q0173,Shopee sudah diterima tapi tak dapat,delivery,issue_rotation,candidate_not_executed
+Q0174,Shopee kurier biadab,delivery,issue_rotation,candidate_not_executed
+Q0175,Shopee pembayaran,payment,issue_rotation,candidate_not_executed
+Q0176,Shopee bayaran gagal,payment,issue_rotation,candidate_not_executed
+Q0177,Shopee caj berganda,payment,issue_rotation,candidate_not_executed
+Q0178,Shopee duit ditolak tapi pesanan tiada,payment,issue_rotation,candidate_not_executed
+Q0179,Shopee transaksi tanpa kebenaran,payment,issue_rotation,candidate_not_executed
+Q0180,Shopee pautan palsu,scam,issue_rotation,candidate_not_executed
+Q0181,Shopee khidmat pelanggan palsu,scam,issue_rotation,candidate_not_executed
+Q0182,Shopee akaun,account,issue_rotation,candidate_not_executed
+Q0183,Shopee akaun dibekukan,account,issue_rotation,candidate_not_executed
+Q0184,Shopee akaun disekat,account,issue_rotation,candidate_not_executed
+Q0185,Shopee tak boleh log masuk,account,issue_rotation,candidate_not_executed
+Q0186,Shopee akaun digodam,account,issue_rotation,candidate_not_executed
+Q0187,Shopee OTP tak sampai,account,issue_rotation,candidate_not_executed
+Q0188,Shopee barang salah,product_quality,issue_rotation,candidate_not_executed
+Q0189,Shopee barang tak cukup,product_quality,issue_rotation,candidate_not_executed
+Q0190,Shopee parcel kosong,product_quality,issue_rotation,candidate_not_executed
+Q0191,Shopee barang rosak,product_quality,issue_rotation,candidate_not_executed
+Q0192,Shopee barang tak sama,product_quality,issue_rotation,candidate_not_executed
+Q0193,Shopee barang palsu,counterfeit,issue_rotation,candidate_not_executed
+Q0194,Shopee bukan original,counterfeit,issue_rotation,candidate_not_executed
+Q0195,Shopee barang tiruan,counterfeit,issue_rotation,candidate_not_executed
+Q0196,Shopee tak balas,customer_service,issue_rotation,candidate_not_executed
+Q0197,Shopee tiada tindakan,customer_service,issue_rotation,candidate_not_executed
+Q0198,Shopee layanan teruk,customer_service,issue_rotation,candidate_not_executed
+Q0199,Shopee pesanan dibatalkan,order_cancellation,issue_rotation,candidate_not_executed
+Q0200,Shopee tak boleh batal,order_cancellation,issue_rotation,candidate_not_executed
+Q0201,Shopee pesanan bermasalah,order_cancellation,issue_rotation,candidate_not_executed
+Q0202,Shopee penjual batal pesanan,order_cancellation,issue_rotation,candidate_not_executed
+Q0203,Shopee seller block,seller,issue_rotation,candidate_not_executed
+Q0204,Shopee penjual tak pos barang,seller,issue_rotation,candidate_not_executed
+Q0205,Shopee masalah penjual,seller,issue_rotation,candidate_not_executed
+Q0206,Shopee baucar tak boleh guna,voucher_promo,issue_rotation,candidate_not_executed
+Q0207,Shopee baucar hilang,voucher_promo,issue_rotation,candidate_not_executed
+Q0208,Shopee pulangan tunai tak masuk,voucher_promo,issue_rotation,candidate_not_executed
+Q0209,Shopee promosi mengelirukan,voucher_promo,issue_rotation,candidate_not_executed
+Q0210,Shopee harga mengelirukan,voucher_promo,issue_rotation,candidate_not_executed
+Q0211,Shopee dompet dibekukan,wallet_coins,issue_rotation,candidate_not_executed
+Q0212,Shopee baki hilang,wallet_coins,issue_rotation,candidate_not_executed
+Q0213,Shopee pengeluaran gagal,wallet_coins,issue_rotation,candidate_not_executed
+Q0214,Shopee syiling hilang,wallet_coins,issue_rotation,candidate_not_executed
+Q0215,Shopee tambah nilai tak masuk,wallet_coins,issue_rotation,candidate_not_executed
+Q0216,Shopee SPayLater caj lewat,credit_bnpl,issue_rotation,candidate_not_executed
+Q0217,Shopee bil SPayLater salah,credit_bnpl,issue_rotation,candidate_not_executed
+Q0218,Shopee kutipan hutang,credit_bnpl,issue_rotation,candidate_not_executed
+Q0219,Shopee faedah tinggi,credit_bnpl,issue_rotation,candidate_not_executed
+Q0220,Shopee bayaran penjual,seller_payout,issue_rotation,candidate_not_executed
+Q0221,Shopee bayaran tertangguh,seller_payout,issue_rotation,candidate_not_executed
+Q0222,Shopee wang ditahan,seller_payout,issue_rotation,candidate_not_executed
+Q0223,Shopee pengeluaran penjual gagal,seller_payout,issue_rotation,candidate_not_executed
+Q0224,Shopee yuran penjual,fees_penalty,issue_rotation,candidate_not_executed
+Q0225,Shopee penalti tidak adil,fees_penalty,issue_rotation,candidate_not_executed
+Q0226,Shopee rayuan ditolak,fees_penalty,issue_rotation,candidate_not_executed
+Q0227,Shopee produk diturunkan,fees_penalty,issue_rotation,candidate_not_executed
+Q0228,Shopee kutipan pemulangan,returns_pickup,issue_rotation,candidate_not_executed
+Q0229,Shopee kos pemulangan,returns_pickup,issue_rotation,candidate_not_executed
+Q0230,Shopee pusat drop off tolak,returns_pickup,issue_rotation,candidate_not_executed
+Q0231,Shopee label pemulangan,returns_pickup,issue_rotation,candidate_not_executed
+Q0232,Shopee privasi,privacy_security,issue_rotation,candidate_not_executed
+Q0233,Shopee kebocoran data,privacy_security,issue_rotation,candidate_not_executed
+Q0234,Shopee maklumat peribadi bocor,privacy_security,issue_rotation,candidate_not_executed
+Q0235,Shopee alamat bocor,privacy_security,issue_rotation,candidate_not_executed
+Q0236,Shopee terbakar,safety,issue_rotation,candidate_not_executed
+Q0237,Shopee renjatan elektrik,safety,issue_rotation,candidate_not_executed
+Q0238,Shopee cedera,safety,issue_rotation,candidate_not_executed
+Q0239,Shopee produk berbahaya,safety,issue_rotation,candidate_not_executed
+Q0240,Shopee keracunan makanan,safety,issue_rotation,candidate_not_executed
+Q0241,Shopee bateri meletup,safety,issue_rotation,candidate_not_executed
+Q0242,Shopee laporan polis,legal,issue_rotation,candidate_not_executed
+Q0243,Shopee hak pengguna,legal,issue_rotation,candidate_not_executed
+Q0244,Shopee tindakan undang undang,legal,issue_rotation,candidate_not_executed
+Q0245,Shopee aduan pengguna,legal,issue_rotation,candidate_not_executed
+Q0246,Shopee aplikasi terhenti,app_technical,issue_rotation,candidate_not_executed
+Q0247,Shopee tak boleh checkout,app_technical,issue_rotation,candidate_not_executed
+Q0248,Shopee ralat sistem,app_technical,issue_rotation,candidate_not_executed
+Q0249,Shopee pesanan hilang,app_technical,issue_rotation,candidate_not_executed
+Q0250,Shopee tak boleh muat naik bukti,app_technical,issue_rotation,candidate_not_executed
+Q0251,Shopee kastam,crossborder,issue_rotation,candidate_not_executed
+Q0252,Shopee cukai import,crossborder,issue_rotation,candidate_not_executed
+Q0253,Shopee penghantaran luar negara,crossborder,issue_rotation,candidate_not_executed
+Q0254,Shopee tersangkut kastam,crossborder,issue_rotation,candidate_not_executed
+Q0255,Shopee Malaysia aduan,legacy_local,local_supplement,candidate_not_executed
+Q0256,Shopee Malaysia bayaran balik,legacy_local,local_supplement,candidate_not_executed
+Q0257,Shopee Malaysia barang hilang,legacy_local,local_supplement,candidate_not_executed
+Q0258,Shopee Malaysia ditolak,legacy_local,local_supplement,candidate_not_executed

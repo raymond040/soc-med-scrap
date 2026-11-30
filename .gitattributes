@@ -1,0 +1,3 @@
+# Archive files are evidence: keep bytes exactly as delivered (MANIFEST hashes depend on it)
+archive/** -text
+*.csv -text

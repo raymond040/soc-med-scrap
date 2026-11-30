@@ -1,7 +1,0 @@
-{
- "id":"RR-RETURN-MISMATCH","topic":"return_refund","problem_statement":"Review recurring return-parcel mismatch and communication failures (example, not a confirmed cluster)",
- "owner":"Named RR functional PIC (replace)","status":"investigating","post_ids":[],"evidence_refs":[],
- "root_cause_hypothesis":"Potential mismatch at drop-off / reverse-logistics handover; validate case-by-case",
- "containment":"Validate outstanding refund and proactive communication; preserve evidence through approved processes",
- "permanent_fix":"","confirmed_root_cause":"","due_at":"2026-12-01T08:00:00Z","followups":[]
-}

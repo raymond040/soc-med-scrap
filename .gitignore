@@ -1,0 +1,8 @@
+# Runtime data — never commit live state, reports or credentials
+node_modules/
+.local/
+.env
+*.lock
+platforms/*/data/
+platforms/*-live/
+.DS_Store

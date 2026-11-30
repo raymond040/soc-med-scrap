@@ -1,6 +1,0 @@
-{
- "manifest_version":3,"name":"XHS PULSE · Assisted capture","version":"0.1.0",
- "description":"User-triggered visible-text export for permitted XHS monitoring. No private APIs, scrolling, credentials or bypass.",
- "permissions":["activeTab","scripting","downloads"],
- "action":{"default_popup":"popup.html"}
-}
