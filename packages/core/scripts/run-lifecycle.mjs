@@ -45,12 +45,15 @@ export function createLifecycle(profile){
   const result={version:VERSION,release_verified:true,full_tests_ran:ran,release_hash:digest,gate,posts:health.unique_posts,backup_path:health.backup_path};
   atomic(root+'/control/lean-preflight.json',result);return result;
  }
- async function begin({root=ROOT,project=PROJECT,jitter:jitterOptions=profile.jitter??{}}={}){
+ // startedAt: only for importing a capture file made earlier by the PULSE Runner extension. The run window then
+// opens at the capture's first observation (recorded as started_at_basis) so those observations stay inside it.
+ async function begin({root=ROOT,project=PROJECT,jitter:jitterOptions=profile.jitter??{},startedAt=null}={}){
+  if(startedAt!=null){const t=Date.parse(startedAt);if(!Number.isFinite(t)||t>Date.now()||Date.now()-t>7*86400000)throw Error('startedAt must be a real time within the last 7 days');}
   const p=paths(root),gate=decision(get(root+'/control/browser-safety.json',{}),Date.now());if(!gate.allowed)throw Error('Access gate blocked: '+gate.reason);
   const v=get(root+'/control/verified-release.json',null);if(!v||v.release_hash!==releaseHash(project))throw Error('Run preflight for this release first');
   let a=get(p.pointer,null);
   if(a){const l=readJSON(a.ledger);if(l.status!=='waiting_for_jitter')throw Error('Unresolved active run: inspect ledger, do not replay');}
-  if(!a){const at=new Date().toISOString(),id='scan-'+at.replace(/[^A-Za-z0-9]/g,'-');a={id,ledger:root+'/runs/'+id+'.json'};atomic(a.ledger,{run_id:id,started_at:at,status:'waiting_for_jitter',planned_queries:QUERIES.length,platform:profile.platform,queries:QUERIES.map((query,i)=>({id:'q'+(i+1),query,status:'pending'})),ingestion_status:'not_started'});atomic(p.pointer,a);}
+  if(!a){const at=startedAt?new Date(Date.parse(startedAt)).toISOString():new Date().toISOString(),id='scan-'+at.replace(/[^A-Za-z0-9]/g,'-');a={id,ledger:root+'/runs/'+id+'.json'};atomic(a.ledger,{run_id:id,started_at:at,started_at_basis:startedAt?'capture_file_first_observation':'run_begin',status:'waiting_for_jitter',planned_queries:QUERIES.length,platform:profile.platform,queries:QUERIES.map((query,i)=>({id:'q'+(i+1),query,status:'pending'})),ingestion_status:'not_started'});atomic(p.pointer,a);}
   const jitter=await startJitter({runId:a.id,root:root+'/control',...jitterOptions}),l=readJSON(a.ledger),baseline=root+'/runs/'+a.id+'.before.json';
   if(fs.existsSync(baseline))throw Error('Existing baseline requires reconciliation');
   const before=locked(p.state,()=>readJSON(p.state,100000000));atomic(baseline,before);atomic(a.ledger,{...l,status:'ready_for_collection',jitter,baseline_path:baseline,baseline_hash:stateHash(before)});

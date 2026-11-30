@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PULSE Runner</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mute:#666;--line:#ddd;--accent:#1f3864;--warn:#b00020}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#151515;--fg:#eaeaea;--mute:#9a9a9a;--line:#333;--accent:#7fa6ff;--warn:#ff6b7a}}
+body{font-family:Arial,system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:900px;margin:24px auto;padding:0 16px}
+h1{margin:0 0 4px}.mute{color:var(--mute);font-size:13px}button{font-size:15px;padding:8px 16px;margin-right:8px;cursor:pointer}
+fieldset{border:1px solid var(--line);margin:16px 0}#log{white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;border:1px solid var(--line);padding:8px;height:340px;overflow:auto}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0}.bar>div{height:100%;width:0;background:var(--accent);border-radius:4px}.warn{color:var(--warn)}
+</style></head><body>
+<h1>PULSE Runner</h1>
+<p class="mute">Opens each search once in a separate window you can watch, waits for it to load, reads the first 12 visible results, and moves on at a fixed pace. No scrolling, clicking, posting, or stealth. Stops a platform on any login wall, CAPTCHA, or error page. Your results stay in this browser until you download them.</p>
+<fieldset><legend>Platforms</legend><div id="plats"></div></fieldset>
+<button id="start">Start</button><button id="stop" disabled>Stop</button><button id="dl">Download capture file</button><button id="clear">Clear saved results</button>
+<div class="bar"><div id="prog"></div></div><div id="status" class="mute"></div>
+<div id="log"></div>
+<script src="config.js"></script><script src="extractors.js"></script><script src="runner.js"></script>
+</body></html>

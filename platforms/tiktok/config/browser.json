@@ -3,7 +3,7 @@
   "max_posts_per_query": 12,
   "evidence_note": "Caption only; the video itself, on-screen text, audio and comments not reviewed. Complaints spoken in the video are missed.",
   "extractor": {
-    "seedSelector": "[data-e2e=\"search_video-item\"],[data-e2e=\"search_top-item\"]",
+    "seedSelector": null,
     "linkSelector": "a[href*=\"/video/\"],a[href*=\"/photo/\"]",
     "idRegex": "^(?:https://(?:www\\.)?tiktok\\.com)?/@(?<handle>[A-Za-z0-9._]{1,24})/(?<kind>video|photo)/(?<id>\\d{8,25})(?:[/?#]|$)",
     "hrefTemplate": "/@{handle}/{kind}/{id}",
@@ -19,6 +19,7 @@
     "status": "UNVERIFIED: search URL and every selector were written from the publicly known page structure and tested on a synthetic page only. Check them on the first supervised run; fix selectors here, not by editing captured data.",
     "access": "TikTok often shows a login prompt on search; sign in manually if asked.",
     "search": "Videos tab. TikTok search has no reliable recency sort in the URL; results are ranked by TikTok.",
-    "pacing": "Same as XHS: one search at a time, fixed 30-second gap, 0-10 min start spread, persistent stop gate. No random clicks, scrolling or behavioural mimicry."
+    "pacing": "Same as XHS: one search at a time, fixed 30-second gap, 0-10 min start spread, persistent stop gate. No random clicks, scrolling or behavioural mimicry.",
+    "live_check_2026_11_30": "search_video-item wraps only the thumbnail; caption is a sibling. seedSelector removed so cards are found by climbing from each video link (verified live: 12/12 captions + date labels)."
   }
 }

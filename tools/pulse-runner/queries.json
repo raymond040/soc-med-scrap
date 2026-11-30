@@ -1,0 +1,91 @@
+{
+  "version": "my-phrase-1",
+  "status": "UNVALIDATED. Every search requires the exact phrase \"Shopee Malaysia\". 8 English + 8 Malay complaint terms. \"SPX\" alone matched stock-market posts, so it is \"SPX Express\".",
+  "must_match": {
+    "pattern": "shopee\\s*malaysia",
+    "flags": "i",
+    "note": "Posts whose text lacks this pattern are dropped at import and COUNTED in each search reason (raw capture keeps them). Strict by request. Looser option that keeps @shopeemy / \"shopee my\" posts: \"shopee\\\\s*malaysia|@?shopeemy\\\\b|shopee\\\\s*my\\\\b|shopee\\\\.com\\\\.my\""
+  },
+  "queries": [
+    {
+      "label": "\"Shopee Malaysia\" refund",
+      "q": "\"Shopee Malaysia\" refund",
+      "style": "EN term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" scam",
+      "q": "\"Shopee Malaysia\" scam",
+      "style": "EN term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" delivery",
+      "q": "\"Shopee Malaysia\" delivery",
+      "style": "EN term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" customer service",
+      "q": "\"Shopee Malaysia\" customer service",
+      "style": "EN term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" seller",
+      "q": "\"Shopee Malaysia\" seller",
+      "style": "EN term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" ShopeePay",
+      "q": "\"Shopee Malaysia\" ShopeePay",
+      "style": "EN term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" SPX Express",
+      "q": "\"Shopee Malaysia\" SPX Express",
+      "style": "EN term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" complaint",
+      "q": "\"Shopee Malaysia\" complaint",
+      "style": "EN term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" kena tipu",
+      "q": "\"Shopee Malaysia\" kena tipu",
+      "style": "Malay term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" tak sampai",
+      "q": "\"Shopee Malaysia\" tak sampai",
+      "style": "Malay term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" refund lambat",
+      "q": "\"Shopee Malaysia\" refund lambat",
+      "style": "Malay term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" teruk",
+      "q": "\"Shopee Malaysia\" teruk",
+      "style": "Malay term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" hilang",
+      "q": "\"Shopee Malaysia\" hilang",
+      "style": "Malay term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" lambat",
+      "q": "\"Shopee Malaysia\" lambat",
+      "style": "Malay term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" aduan",
+      "q": "\"Shopee Malaysia\" aduan",
+      "style": "Malay term"
+    },
+    {
+      "label": "\"Shopee Malaysia\" rosak",
+      "q": "\"Shopee Malaysia\" rosak",
+      "style": "Malay term"
+    }
+  ]
+}

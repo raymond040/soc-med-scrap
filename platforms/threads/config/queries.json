@@ -1,25 +1,84 @@
 {
-  "version": "threads-seeds-1",
-  "status": "UNVALIDATED starter seeds for MY, adapted from the XHS English seed lane plus Malay/Chinese complaint phrases. Benchmark against known sentinel posts before relying on recall. Threads search is not geo-filtered: market stays unknown until reviewed.",
-  "defaults": {"search_type": "RECENT", "search_mode": "KEYWORD"},
+  "version": "threads-my-ab-1",
+  "status": "UNVALIDATED A/B list for MY: A = \"Shopee Malaysia\" prefix (8), B = Malay complaint phrases (8). Compare real MY complaints found per style after a few runs, then lock the better list.",
+  "defaults": {
+    "search_type": "RECENT",
+    "search_mode": "KEYWORD"
+  },
   "queries": [
-    {"label": "Shopee"},
-    {"label": "Shopee Malaysia"},
-    {"label": "Shopee MY"},
-    {"label": "Shopee scam"},
-    {"label": "Shopee refund"},
-    {"label": "Shopee seller"},
-    {"label": "Shopee delivery"},
-    {"label": "Shopee customer service"},
-    {"label": "Shopee complaint"},
-    {"label": "ShopeePay"},
-    {"label": "SPX Express"},
-    {"label": "Shopee TTPM"},
-    {"label": "Shopee kena tipu"},
-    {"label": "Shopee bayaran balik"},
-    {"label": "虾皮 退款"},
-    {"label": "蝦皮 投訴"},
-    {"label": "tag:shopee", "q": "shopee", "search_mode": "TAG"},
-    {"label": "tag:shopeemalaysia", "q": "shopeemalaysia", "search_mode": "TAG"}
+    {
+      "label": "Shopee Malaysia refund",
+      "style": "A_prefix"
+    },
+    {
+      "label": "Shopee Malaysia scam",
+      "style": "A_prefix"
+    },
+    {
+      "label": "Shopee Malaysia delivery",
+      "style": "A_prefix"
+    },
+    {
+      "label": "Shopee Malaysia customer service",
+      "style": "A_prefix"
+    },
+    {
+      "label": "Shopee Malaysia seller",
+      "style": "A_prefix"
+    },
+    {
+      "label": "Shopee Malaysia ShopeePay",
+      "style": "A_prefix"
+    },
+    {
+      "label": "Shopee Malaysia SPX",
+      "style": "A_prefix"
+    },
+    {
+      "label": "Shopee Malaysia complaint",
+      "style": "A_prefix"
+    },
+    {
+      "label": "shopee refund lambat",
+      "style": "B_malay"
+    },
+    {
+      "label": "kena tipu shopee",
+      "style": "B_malay"
+    },
+    {
+      "label": "barang tak sampai shopee",
+      "style": "B_malay"
+    },
+    {
+      "label": "customer service shopee teruk",
+      "style": "B_malay"
+    },
+    {
+      "label": "parcel hilang shopee",
+      "style": "B_malay"
+    },
+    {
+      "label": "spx lambat",
+      "style": "B_malay"
+    },
+    {
+      "label": "shopeepay duit hilang",
+      "style": "B_malay"
+    },
+    {
+      "label": "aduan shopee",
+      "style": "B_malay"
+    },
+    {
+      "label": "tag:shopee",
+      "q": "shopee",
+      "search_mode": "TAG"
+    },
+    {
+      "label": "tag:shopeemalaysia",
+      "q": "shopeemalaysia",
+      "search_mode": "TAG"
+    }
   ]
 }

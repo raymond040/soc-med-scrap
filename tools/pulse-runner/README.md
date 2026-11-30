@@ -1,0 +1,44 @@
+# PULSE Runner — run it yourself, no AI tokens
+
+Two steps: a Chrome extension captures, one command builds every report. Both are deterministic.
+
+## One-time setup
+
+1. `git clone` this repo (branch `feat/threads-adapter` until merged). Needs **Node 18+** and **Python 3 with openpyxl** (`pip install openpyxl`).
+2. `node tools/pulse-runner/build-extension.mjs` — builds the extension from the tested extractors.
+3. Chrome → `chrome://extensions` → turn on **Developer mode** → **Load unpacked** → pick `tools/pulse-runner/extension`.
+4. In the same Chrome profile, be signed in to Threads, X and TikTok (team accounts). YouTube works signed out.
+
+## Each run
+
+1. Click the **PULSE Runner** icon → tick platforms → **Start**. It opens a work window you can watch; leave it open.
+   - 16 searches per platform, each requiring the exact phrase "Shopee Malaysia" (`queries.json`).
+   - Fixed gaps: Threads 35 s, X 75 s, TikTok 40 s, YouTube 35 s → about 50 min for all four.
+   - A platform stops on any login wall, CAPTCHA or error page ("Something went wrong") and is marked blocked. No retry.
+   - Progress is saved after every search; **Start** again resumes; **Stop** is safe.
+2. Click **Download capture file**.
+3. Run: `node tools/pulse-runner/ingest.mjs ~/Downloads/pulse-capture-*.json`
+
+Output folder `reports/<time>/`:
+
+| File | What |
+|---|---|
+| `PULSE_report.html` | Overall: platform overview, English-vs-Malay term scorecard, every post needing CS handling, keep/drop verdict per search |
+| `PULSE_tracker.xlsx` | Summary (formulas), Scorecard, All Posts (links, original text), Searches |
+| `threads/` `x/` `tiktok/` `youtube/` | `dashboard.html`, `tracker.csv`, `run-summary.md`, `digest.md` per platform |
+
+Each platform's master (`platforms/<name>-live/`, git-ignored) is reused, so repeat posts show as unchanged and only new or changed posts are highlighted — same as XHS.
+
+## Settings you may want to change
+
+- **Searches:** `queries.json`. Rebuild the extension after editing.
+- **Must-match filter** (`queries.json → must_match.pattern`): strict `shopee\s*malaysia` by default. Posts without it are dropped at import and counted in each search's reason; the capture file keeps everything. In testing this dropped most real posts (people write "shopee" or "@shopeemy"); the looser pattern is in the file's note.
+- **Page layout changes:** if a platform's run shows `failed` with "layout change", update its selectors in `platforms/<name>/config/browser.json`, run that platform's tests, rebuild the extension.
+
+## What it does not do
+
+No translation (non-English posts show original text; dashboards list the backlog). No comments, replies, images or video content. No scrolling — first 12 visible results only. Not full-platform coverage. Allegations are unverified.
+
+## Verified (2026-11-30)
+
+Extractors checked live: Threads (exact times), X (exact times, likes), TikTok (captions + dates after a selector fix). YouTube not yet checked live. Import + reports tested end to end on real posts captured that day: all files generated, workbook recalculated with 0 formula errors.

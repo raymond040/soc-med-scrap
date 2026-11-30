@@ -10,7 +10,7 @@ import {blockGate} from '../../scripts/browser-safety.mjs';
 import {h,runExpression} from './fake-dom.mjs';
 export {h};
 
-export async function runBrowserLaneSuite({platform,brand,lane,identity,page,expectCard,expectPublication}){
+export async function runBrowserLaneSuite({platform,brand,lane,identity,page,expectCard,expectPublication,expectMode='seed'}){
  const tests=[];const test=(n,f)=>tests.push([n,f]);
  const L=lane();
  const items=n=>Array.from({length:n},(_,i)=>({handle:'user'+i,id:identity.makeId(i),text:'Shopee refund rejected '+i,likes:String(10+i)}));
@@ -21,7 +21,7 @@ export async function runBrowserLaneSuite({platform,brand,lane,identity,page,exp
  });
  test('Extractor reads visible result cards with clean text, href and fields',()=>{
   const it=items(2);const r=runExpression(L.expression,page(it));
-  assert.equal(r.cards.length,2);assert.equal(r.container_mode,'seed');
+  assert.equal(r.cards.length,2);assert.equal(r.container_mode,expectMode);
   for(let i=0;i<2;i++){const c=r.cards[i];assert.equal(canonical(new URL(c.href,L.platform.defaultBase).href).id,platform+':'+it[i].id);expectCard(c,it[i]);}
  });
  test('Extractor caps at 12, skips hidden cards and duplicates, never changes the page',()=>{

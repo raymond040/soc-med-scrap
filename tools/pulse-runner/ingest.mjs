@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+// Turns a PULSE Runner capture file into finalized runs and every report. Deterministic; no AI.
+// Usage: node tools/pulse-runner/ingest.mjs <pulse-capture-*.json> [--out <dir>] [--data <dir>]
+//   --data  where each platform's master lives (default: platforms/<name>-live, git-ignored). Reused across runs,
+//           so repeat posts are recognised as unchanged and only new/changed posts are highlighted.
+//   --out   where the deliverables go (default: reports/<capture start time>)
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {readJSON,atomic} from '../../packages/core/src/io.mjs';
+import {emptyState,canonical} from '../../packages/core/src/core.mjs';
+import {createBrowserLane} from '../../packages/core/scripts/browser-lane.mjs';
+import {handlingRecommendation,handlingLabels} from '../../packages/core/src/handling.mjs';
+import {compactPublication} from '../../packages/core/src/presentation.mjs';
+import {sourceLinks} from '../../packages/core/src/source-links.mjs';
+import {browserLifecycle} from '../../platforms/threads/scripts/browser-lane.mjs';
+
+const HERE=path.dirname(fileURLToPath(import.meta.url)),REPO=path.resolve(HERE,'../..');
+const args=process.argv.slice(2),file=args.find(a=>!a.startsWith('--')),opt=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:null;};
+if(!file)throw Error('Usage: node tools/pulse-runner/ingest.mjs <pulse-capture-*.json> [--out dir] [--data dir]');
+const cap=readJSON(file,200000000);
+if(cap.schema!=='pulse-capture-1'||!Array.isArray(cap.items))throw Error('Not a PULSE Runner capture file');
+const qcfg=readJSON(HERE+'/queries.json'),must=new RegExp(qcfg.must_match.pattern,qcfg.must_match.flags);
+const Q=qcfg.queries.map(q=>({label:q.label,q:q.q,search_mode:'KEYWORD',style:q.style}));
+const styleOf=new Map(Q.map(q=>[q.label,q.style]));
+const DATA=path.resolve(opt('--data')??REPO+'/platforms');
+const OUT=path.resolve(opt('--out')??REPO+'/reports/'+String(cap.started_at||new Date().toISOString()).replace(/[:.]/g,'-'));
+fs.mkdirSync(OUT,{recursive:true});
+const result={};
+for(const p of ['threads','x','tiktok','youtube']){
+ const items=cap.items.filter(i=>i.platform===p);
+ if(!items.length)continue;
+ const root=DATA+'/'+p+'-live';
+ if(!fs.existsSync(root+'/state.json')){fs.mkdirSync(root,{recursive:true});atomic(root+'/state.json',emptyState());}
+ if(fs.existsSync(root+'/control/active-run.json'))throw Error(p+': an earlier run is still open in '+root+' — finalize or inspect it first; nothing was changed');
+ const lc=p==='threads'?browserLifecycle({root,queries:Q,jitter:{draw:()=>0}}):createBrowserLane({platform:p,project:REPO+'/platforms/'+p,root,queries:Q,jitter:{draw:()=>0}}).lc;
+ await lc.preflight();
+ const first=items.map(i=>Date.parse(i.observed_at)).filter(Number.isFinite).sort((a,b)=>a-b)[0];
+ const b=await lc.begin({startedAt:new Date(first-1000).toISOString()});
+ let dropped=0;
+ for(const it of items){
+  if(!b.queries.includes(it.query)){console.warn(p+': skipping search not in the current list: '+it.query);continue;}
+  const keep=it.cards.filter(c=>must.test(String(c.text||''))),drop=it.cards.length-keep.length;dropped+=drop;
+  const status=it.status==='complete'&&!keep.length&&drop?'complete':it.status;
+  lc.checkpoint({query:it.query,observed_at:it.observed_at,publication_browser_offset_minutes:it.publication_browser_offset_minutes,cards:keep,status,
+   zero_results_confirmed:!!it.zero_results_confirmed||(it.status==='complete'&&!keep.length),
+   reason:[it.reason,drop?drop+' of '+it.cards.length+' captured posts dropped: text lacks "Shopee Malaysia" (must-match filter; raw capture keeps them).':'','PULSE Runner extension: read-only extractor, fixed pacing, no scrolling.'].filter(Boolean).join(' ')});
+ }
+ const plan=lc.translationPlan();
+ const trFile=opt('--translations')?path.resolve(opt('--translations'),p+'.json'):null;
+ const s=lc.finalize({translations:trFile&&fs.existsSync(trFile)?readJSON(trFile):[]});
+ // Per-platform deliverables
+ const od=OUT+'/'+p;fs.mkdirSync(od,{recursive:true});
+ for(const [src,dst] of [['running/dashboard.html','dashboard.html'],['running/tracker.csv','tracker.csv'],['running/digest.md','digest.md'],['runs/'+s.run_id+'.md','run-summary.md']])fs.copyFileSync(root+'/'+src,od+'/'+dst);
+ const st=readJSON(root+'/state.json'),obs=readJSON(root+'/runs/'+s.run_id+'.observations.json'),seen=new Map();
+ for(const o of obs){const id=canonical(o.url).id;if(!seen.has(id))seen.set(id,new Set());seen.get(id).add(o.query);}
+ const before=new Set(Object.keys(readJSON(root+'/runs/'+s.run_id+'.before.json').posts??{}));
+ const rows=[...seen].map(([id,qs])=>{const post=st.posts[id],a=post.analysis,h=handlingRecommendation(post),pub=compactPublication(post.latest);
+  return {platform:p,id,url:sourceLinks(post.latest).direct??post.latest.url,queries:[...qs],styles:[...new Set([...qs].map(q=>styleOf.get(q)))],new_in_this_run:!before.has(id),
+   priority:a.priority,topic:a.operational_topic,market:a.market,sentiment:a.sentiment,handling:h.decision,handling_label:handlingLabels[h.decision],handling_reason:h.reason,
+   published:pub.text,likes:post.latest.likes,text:post.latest.text,english:post.translation_en?.text??post.latest.text,synthetic:false};});
+ fs.writeFileSync(od+'/run-posts.json',JSON.stringify(rows));
+ fs.writeFileSync(od+'/run-queries.json',JSON.stringify(readJSON(root+'/runs/'+s.run_id+'.json').queries.map(q=>({query:q.query,style:styleOf.get(q.query),status:q.status,readable:q.readable_observations??0,reason:q.reason??''}))));
+ result[p]={run_id:s.run_id,coverage:s.coverage,counts:s.counts,dropped_by_must_match:dropped,pending_at_finalize:readJSON(root+'/runs/'+s.run_id+'.json').queries.filter(q=>q.status==='pending').map(q=>q.query),translation_items_untranslated:plan.items.length};
+ console.log(p.padEnd(8),JSON.stringify(s.coverage),'posts:',rows.length,'dropped by filter:',dropped);
+}
+fs.writeFileSync(OUT+'/finalize-result.json',JSON.stringify(result,null,1));
+const py=spawnSync(process.platform==='win32'?'python':'python3',[HERE+'/build_report.py',OUT],{stdio:'inherit'});
+if(py.status!==0)throw Error('Report builder failed (needs Python 3 with openpyxl: pip install openpyxl). Per-platform files are already in '+OUT);
+console.log('\nDone. Open '+path.join(OUT,'PULSE_report.html')+' (overall) and '+path.join(OUT,'PULSE_tracker.xlsx')+'. Per-platform dashboards are in its threads/, x/, tiktok/, youtube/ folders.');

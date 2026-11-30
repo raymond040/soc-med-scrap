@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "PULSE Runner",
+  "version": "0.1.0",
+  "description": "Runs the PULSE search list in your signed-in browser at a fixed visible pace and saves one capture file. Read-only: no clicks, scrolling, posting or stealth.",
+  "permissions": ["tabs", "scripting", "storage"],
+  "host_permissions": ["https://www.threads.com/*", "https://x.com/*", "https://www.tiktok.com/*", "https://www.youtube.com/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Open PULSE Runner"}
+}

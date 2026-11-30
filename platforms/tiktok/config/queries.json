@@ -1,54 +1,70 @@
 {
-  "version": "tiktok-seeds-1",
-  "status": "UNVALIDATED starter seeds for MY, same keyword set as Threads. Benchmark against known sentinel posts before relying on recall. TikTok search is not geo-filtered: market stays unknown until reviewed.",
+  "version": "tiktok-my-ab-1",
+  "status": "UNVALIDATED A/B list for MY: A = \"Shopee Malaysia\" prefix (8), B = Malay complaint phrases (8). Compare real MY complaints found per style after a few runs, then lock the better list.",
   "queries": [
     {
-      "label": "Shopee"
+      "label": "Shopee Malaysia refund",
+      "style": "A_prefix"
     },
     {
-      "label": "Shopee Malaysia"
+      "label": "Shopee Malaysia scam",
+      "style": "A_prefix"
     },
     {
-      "label": "Shopee MY"
+      "label": "Shopee Malaysia delivery",
+      "style": "A_prefix"
     },
     {
-      "label": "Shopee scam"
+      "label": "Shopee Malaysia customer service",
+      "style": "A_prefix"
     },
     {
-      "label": "Shopee refund"
+      "label": "Shopee Malaysia seller",
+      "style": "A_prefix"
     },
     {
-      "label": "Shopee seller"
+      "label": "Shopee Malaysia ShopeePay",
+      "style": "A_prefix"
     },
     {
-      "label": "Shopee delivery"
+      "label": "Shopee Malaysia SPX",
+      "style": "A_prefix"
     },
     {
-      "label": "Shopee customer service"
+      "label": "Shopee Malaysia complaint",
+      "style": "A_prefix"
     },
     {
-      "label": "Shopee complaint"
+      "label": "shopee refund lambat",
+      "style": "B_malay"
     },
     {
-      "label": "ShopeePay"
+      "label": "kena tipu shopee",
+      "style": "B_malay"
     },
     {
-      "label": "SPX Express"
+      "label": "barang tak sampai shopee",
+      "style": "B_malay"
     },
     {
-      "label": "Shopee TTPM"
+      "label": "customer service shopee teruk",
+      "style": "B_malay"
     },
     {
-      "label": "Shopee kena tipu"
+      "label": "parcel hilang shopee",
+      "style": "B_malay"
     },
     {
-      "label": "Shopee bayaran balik"
+      "label": "spx lambat",
+      "style": "B_malay"
     },
     {
-      "label": "虾皮 退款"
+      "label": "shopeepay duit hilang",
+      "style": "B_malay"
     },
     {
-      "label": "蝦皮 投訴"
+      "label": "aduan shopee",
+      "style": "B_malay"
     }
   ]
 }
