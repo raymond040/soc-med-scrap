@@ -1,5 +1,5 @@
 {
-  "search_url_template": "https://www.youtube.com/results?search_query={q}&sp=CAI%3D",
+  "search_url_template": "https://www.youtube.com/results?search_query={q}&sp=EgIIAw%253D%253D",
   "max_posts_per_query": 12,
   "evidence_note": "Title and description snippet only; the video, captions and comments not reviewed. Many complaints on YouTube sit in comments.",
   "extractor": {
@@ -17,7 +17,7 @@
   "notes": {
     "status": "UNVERIFIED: search URL and every selector were written from the publicly known page structure and tested on a synthetic page only. Check them on the first supervised run; fix selectors here, not by editing captured data.",
     "access": "YouTube search works signed out; a signed-in session is optional.",
-    "search": "sp=CAI%3D is meant to sort by upload date. Like counts are not shown in search results, so likes stay unknown. Labels like '1 week ago' are kept as display-only (not converted to a date).",
+    "search": "sp=EgIIAw%253D%253D is meant to apply the Upload date: This week filter. UNVERIFIED: the first run must confirm the filter is shown as applied.",
     "pacing": "Same as XHS: one search at a time, fixed 30-second gap, 0-10 min start spread, persistent stop gate. No random clicks, scrolling or behavioural mimicry."
   }
 }
