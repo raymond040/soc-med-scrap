@@ -8,7 +8,9 @@ import {handlingRecommendation,handlingLabels} from './handling.mjs';
 import {atomic,escapeHTML as e} from './io.mjs';
 const DEFAULT_CONTEXT=fileURLToPath(new URL('../../xhs-live/control/latest-run-delta.json',import.meta.url));
 export function safeNoteURL(href,base=PLATFORMS.xhs.defaultBase){
- try { const u=new URL(String(href??''),base);canonical(u.href);return u.origin+u.pathname; } catch { return null; }
+ try { const u=new URL(String(href??''),base),c=canonical(u.href),bare=u.origin+u.pathname;
+  // Path-only form keeps XHS output unchanged; platforms whose ID lives in the query (YouTube ?v=) fall back to the canonical URL.
+  try{canonical(bare);return bare;}catch{return c.url;} } catch { return null; }
 }
 const numeric=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 export function buildRunDelta(before,after,observations,meta){

@@ -61,6 +61,52 @@ export const PLATFORMS={
  }
 };
 
+
+const X_HOSTS=new Set(['x.com','www.x.com','twitter.com','www.twitter.com','mobile.twitter.com','mobile.x.com']);
+const TIKTOK_HOSTS=new Set(['tiktok.com','www.tiktok.com','m.tiktok.com']);
+const YOUTUBE_HOSTS=new Set(['youtube.com','www.youtube.com','m.youtube.com','youtu.be']);
+const HANDLE=/^[A-Za-z0-9_]{1,15}$/, TT_HANDLE=/^[A-Za-z0-9._]{1,24}$/, YT_ID=/^[A-Za-z0-9_-]{11}$/;
+const searchLink=(base,param,record,suffix='')=>{const query=(String(record.query??'').trim()||'Shopee').slice(0,300);return {search:base+'?'+param+'='+encodeURIComponent(query)+suffix,query};};
+
+PLATFORMS.x={
+ key:'x',label:'X',article:'an',brand:'X PULSE',corpusNoun:'X posts',defaultBase:'https://x.com',hosts:X_HOSTS,
+ // /handle/status/ID (+ /photo/1, /analytics...), /i/web/status/ID, /i/status/ID. Identity = numeric post ID.
+ resolve(u){
+  baseCheck(u,'X');
+  let m=u.pathname.match(/^\/([^/]+)\/status(?:es)?\/(\d{5,25})(?:\/|$)/);
+  if(m&&m[1]!=='i'&&HANDLE.test(m[1]))return {id:'x:'+m[2],url:'https://x.com/'+m[1]+'/status/'+m[2],identity_quality:'note_id'};
+  m=u.pathname.match(/^\/i\/(?:web\/)?status\/(\d{5,25})(?:\/|$)/);
+  if(m)return {id:'x:'+m[1],url:'https://x.com/i/web/status/'+m[1],identity_quality:'note_id'};
+  throw Error('URL is not a supported X post permalink');
+ },
+ links(record){const {search,query}=searchLink('https://x.com/search','q',record,'&f=live');const direct=/^x:\d+$/.test(String(record.id??''))?record.url??null:null;return {search,query,direct,search_label:'X'};}
+};
+PLATFORMS.tiktok={
+ key:'tiktok',label:'TikTok',article:'a',brand:'TIKTOK PULSE',corpusNoun:'TikTok videos',defaultBase:'https://www.tiktok.com',hosts:TIKTOK_HOSTS,
+ // /@handle/video/ID or /@handle/photo/ID. Short links (vm./vt.tiktok.com) are rejected: resolve them manually.
+ resolve(u){
+  baseCheck(u,'TikTok');
+  const m=u.pathname.match(/^\/@([^/]+)\/(video|photo)\/(\d{8,25})(?:\/|$)/);
+  if(m&&TT_HANDLE.test(m[1]))return {id:'tiktok:'+m[3],url:'https://www.tiktok.com/@'+m[1]+'/'+m[2]+'/'+m[3],identity_quality:'note_id'};
+  throw Error('URL is not a supported TikTok video permalink; resolve short links manually first');
+ },
+ links(record){const {search,query}=searchLink('https://www.tiktok.com/search','q',record);const direct=/^tiktok:\d+$/.test(String(record.id??''))?record.url??null:null;return {search,query,direct,search_label:'TikTok'};}
+};
+PLATFORMS.youtube={
+ key:'youtube',label:'YouTube',article:'a',brand:'YOUTUBE PULSE',corpusNoun:'YouTube videos',defaultBase:'https://www.youtube.com',hosts:YOUTUBE_HOSTS,
+ // /watch?v=ID, /shorts/ID, /live/ID, youtu.be/ID. Identity = 11-char video ID (case-sensitive). Other query params dropped.
+ resolve(u){
+  baseCheck(u,'YouTube');
+  let id=null,kind='watch';
+  if(u.hostname==='youtu.be')id=u.pathname.slice(1).split('/')[0];
+  else if(u.pathname==='/watch')id=u.searchParams.get('v');
+  else{const m=u.pathname.match(/^\/(shorts|live|embed)\/([^/]+)(?:\/|$)/);if(m){id=m[2];kind=m[1]==='shorts'?'shorts':'watch';}}
+  if(id&&YT_ID.test(id))return {id:'youtube:'+id,url:kind==='shorts'?'https://www.youtube.com/shorts/'+id:'https://www.youtube.com/watch?v='+id,identity_quality:'note_id'};
+  throw Error('URL is not a supported YouTube video link');
+ },
+ links(record){const {search,query}=searchLink('https://www.youtube.com/results','search_query',record);const direct=/^youtube:/.test(String(record.id??''))?record.url??null:null;return {search,query,direct,search_label:'YouTube'};}
+};
+
 export function platformForHost(hostname){return Object.values(PLATFORMS).find(p=>p.hosts.has(hostname))??null;}
 export function platformForId(id){const key=String(id??'').split(':')[0];return PLATFORMS[key==='short'?'xhs':key]??null;}
 export function resolveUrl(raw){

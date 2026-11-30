@@ -1,0 +1,23 @@
+{
+  "search_url_template": "https://x.com/search?q={q}&src=typed_query&f=live",
+  "max_posts_per_query": 12,
+  "evidence_note": "Post text only; images, video, quoted posts and replies not reviewed.",
+  "extractor": {
+    "seedSelector": "article[data-testid=\"tweet\"]",
+    "linkSelector": "a[href*=\"/status/\"]",
+    "idRegex": "^(?:https://(?:www\\.)?(?:x|twitter)\\.com)?/(?<handle>[A-Za-z0-9_]{1,15})/status/(?<id>\\d{5,25})(?:[/?#]|$)",
+    "hrefTemplate": "/{handle}/status/{id}",
+    "textSelectors": [
+      "div[data-testid=\"tweetText\"]"
+    ],
+    "textMode": "first",
+    "likeSelector": "[data-testid=\"like\"],[data-testid=\"unlike\"]",
+    "timeSelector": "time[datetime]"
+  },
+  "notes": {
+    "status": "UNVERIFIED: search URL and every selector were written from the publicly known page structure and tested on a synthetic page only. Check them on the first supervised run; fix selectors here, not by editing captured data.",
+    "access": "X search requires a signed-in account.",
+    "search": "Latest tab (f=live). Promoted posts can appear in results; triage treats them like any other text.",
+    "pacing": "Same as XHS: one search at a time, fixed 30-second gap, 0-10 min start spread, persistent stop gate. No random clicks, scrolling or behavioural mimicry."
+  }
+}

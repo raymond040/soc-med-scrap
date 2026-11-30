@@ -13,9 +13,9 @@ The first platform, **Xiaohongshu (XHS / RedNote)**, is a working pilot. The sam
 |---|---|---|
 | XHS / RedNote | Pilot built and live-tested; **both schedules paused** | [`platforms/xhs`](platforms/xhs) |
 | Threads | Built: browser lane (same method as XHS) + official-API lane; tested offline, **not yet run live** | [`platforms/threads`](platforms/threads) |
-| X | Not started | — |
-| TikTok | Not started | — |
-| YouTube | Not started | — |
+| X | Built: browser lane (XHS method); tested offline, **not yet run live** | [`platforms/x`](platforms/x) |
+| TikTok | Built: browser lane (XHS method); tested offline, **not yet run live** | [`platforms/tiktok`](platforms/tiktok) |
+| YouTube | Built: browser lane (XHS method); tested offline, **not yet run live** | [`platforms/youtube`](platforms/youtube) |
 
 XHS facts to keep in mind:
 
@@ -35,6 +35,7 @@ XHS facts to keep in mind:
 │   └── core/            ← shared engine: identity, dedup, triage, reports, lifecycle (see its README)
 ├── platforms/
 │   ├── threads/         ← Threads: browser lane (XHS method) + API lane, on packages/core
+│   ├── x/ tiktok/ youtube/ ← browser lanes on packages/core (selectors in config/browser.json)
 │   └── xhs/             ← XHS package (Node ≥18, zero dependencies); still self-contained, see below
 │       ├── src/         ← core engine: normalise, dedup, triage, report
 │       ├── scripts/     ← run lifecycle: lean-hourly, reconcile, safety gate, jitter
@@ -119,7 +120,7 @@ platforms/<name>/
     tests/
 ```
 
-`packages/core` was extracted with no behaviour change: all 170 XHS assertions pass against it, and the historical 232-post state renders byte-identical reports. XHS keeps its own copy until its deployed source is recovered (hash mismatch above). Next platforms: YouTube, X, TikTok — each needs its access route confirmed first.
+`packages/core` was extracted with no behaviour change: all 170 XHS assertions pass against it, and the historical 232-post state renders byte-identical reports. XHS keeps its own copy until its deployed source is recovered (hash mismatch above). X, TikTok and YouTube browser lanes are built on a shared lane factory (`packages/core/scripts/browser-lane.mjs`) and a config-driven read-only extractor (`src/card-extractor.mjs`); fixing a selector is a config change.
 
 ---
 

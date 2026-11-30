@@ -1,0 +1,9 @@
+Run ONE bounded YouTube discovery cycle with the youtube-browser-1 workflow in platforms/youtube. Read packages/core/docs/BROWSER_LANE.md and follow preflight → begin → per-query pace/navigate/extract/checkpoint → translation-plan → finalize, using `node scripts/browser-lane.mjs <command>`. Missing files or failed checks are blockers: do not regenerate source, reset state or replay uncertain writes.
+
+Use the existing signed-in YouTube tab. One navigation per query to the URL printed by begin, sequentially, after `browser-lane.mjs pace`. Wait for loading to settle, then run the read-only extractor and compare it with a fresh snapshot. First 12 visible results maximum; no scrolling, no opening items, no clicks other than navigation. No stealth, random clicks, mouse movement, credential handling, external messages or schedule changes.
+
+On a login wall, CAPTCHA, rate/temporary-block notice, suspicious-activity prompt or uncertain access: run `browser-lane.mjs block <category>`, checkpoint that query as blocked, leave the rest pending and stop. Never clear the gate yourself.
+
+Do not record handles, profiles or unrelated page text beyond what the extractor returns. Missing likes/dates stay unknown. Empty or still-loading results without an explicit no-results message are failed, not "no complaints".
+
+Translate only the exact strings returned by translation-plan, preserving allegations and uncertainty. Finalize, then report briefly: queries complete/partial/failed/blocked/pending out of the planned count, new/changed/unchanged items, missing likes/dates, translation backlog, output paths, and highlights of new or materially changed complaint items only. New-to-repository is not newly published; this is not full-platform coverage.
