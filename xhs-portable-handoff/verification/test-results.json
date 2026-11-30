@@ -1,0 +1,53 @@
+{
+  "scope": "Direct offline Node entrypoints; all seven completed exit0 with real assertion logs. No browser collection or authoritative master validation. Earlier empty subprocess captures were discarded and not relied upon.",
+  "summary": [
+    {
+      "suite": "browser-safety",
+      "exit_code": 0,
+      "log_bytes": 94,
+      "last_line": "6 browser-safety assertions passed (local only; no navigation or delay test against RedNote)."
+    },
+    {
+      "suite": "lean-hourly",
+      "exit_code": 0,
+      "log_bytes": 1194,
+      "last_line": "25 lean-hourly regression tests passed"
+    },
+    {
+      "suite": "pilot-health",
+      "exit_code": 0,
+      "log_bytes": 31,
+      "last_line": "6 integrity assertions passed."
+    },
+    {
+      "suite": "reconcile",
+      "exit_code": 0,
+      "log_bytes": 184,
+      "last_line": "11 reconciliation assertions passed: MYT midnight, repeat sightings, unique post count, new/repeat split, immutable state, empty day, future/invalid date and duplicate identity guard."
+    },
+    {
+      "suite": "run-delta",
+      "exit_code": 0,
+      "log_bytes": 1048,
+      "last_line": "23 run-delta / URL regression tests passed"
+    },
+    {
+      "suite": "run",
+      "exit_code": 0,
+      "log_bytes": 6801,
+      "last_line": "{\"tests\":92,\"passed\":92,\"failed\":0,\"note\":\"Local tests, mocked external connectors, and synthetic browser fixture only; not live XHS/Chrome/API validation\"}"
+    },
+    {
+      "suite": "start-jitter",
+      "exit_code": 0,
+      "log_bytes": 151,
+      "last_line": "7 jitter tests passed: bounds, resume without redraw, zero, invalid ID, invalid delay, pre-wait gate, post-wait gate. No real sleep or website access."
+    }
+  ],
+  "packaged_source_existing_suite": {
+    "exit_code": 0,
+    "passed": 92,
+    "failed": 0,
+    "log": "packaged-source-run.log"
+  }
+}

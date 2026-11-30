@@ -1,0 +1,34 @@
+{
+  "day": "2026-11-20",
+  "timezone": "Asia/Kuala_Lumpur (UTC+8)",
+  "generated_at": "2026-11-20T03:20:20.542Z",
+  "status": "provisional_current_day",
+  "unique_posts": 147,
+  "new_to_repository": 64,
+  "previously_known_posts_seen": 83,
+  "master_unique_posts": 232,
+  "master_unique_post_ids": 232,
+  "ingestions_recorded": [
+    {
+      "at": "2026-11-20T03:20:19.347Z",
+      "mode": "live",
+      "input": 147,
+      "created": 64,
+      "updated": 75,
+      "duplicates": 8,
+      "queued": 4
+    }
+  ],
+  "caveats": [
+    "Counts refer to observed post IDs, not confirmed incidents or all platform posts.",
+    "New-to-repository does not mean newly published.",
+    "Daily membership uses retained first/last sightings and observation history; legacy observation history is bounded and may be incomplete.",
+    "Post details and workflow reflect the state at generation, not a reconstructed midnight snapshot.",
+    "Ingestion counts are processing batches, not proof that all planned queries ran.",
+    "Topic clusters are suggestions, not verified common root causes."
+  ],
+  "paths": {
+    "running": "/workspace/output/xhs-live/running",
+    "daily": "/workspace/output/xhs-live/daily/2026-11-20"
+  }
+}

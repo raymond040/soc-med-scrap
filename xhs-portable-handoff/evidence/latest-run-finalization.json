@@ -1,0 +1,108 @@
+{
+  "run_id": "scan-2026-11-20T09-20-57-851Z",
+  "status": "partial",
+  "coverage": {
+    "planned": 16,
+    "complete": 2,
+    "partial": 14,
+    "failed": 0,
+    "blocked": 0,
+    "pending": 0
+  },
+  "counts": {
+    "unique_observed": 105,
+    "new": 4,
+    "materially_changed": 0,
+    "unchanged_repeats": 101,
+    "enrichment_only": 0,
+    "outstanding_review": 5
+  },
+  "master_posts": 261,
+  "new_or_changed_handling": {
+    "needs_handling": 0,
+    "no_cs_handling": 1,
+    "review_needed": 3
+  },
+  "metric_grain": "latest fresh observation per canonical ID",
+  "likes_available": 101,
+  "likes_missing": 4,
+  "publication_labels_available": 105,
+  "publication_labels_missing": 0,
+  "translation_backlog": 0,
+  "items": [
+    {
+      "id": "xhs:6afc6062000000001c0324cc",
+      "url": "https://www.rednote.com/search_result/6afc6062000000001c0324cc",
+      "original_title": "Shopee VIP 原来还有这些🧡",
+      "english": "Turns out Shopee VIP also has these benefits 🧡",
+      "handling": {
+        "decision": "review_needed",
+        "reason": "Title is ambiguous or too short; inspect the post before deciding.",
+        "basis": "Unvalidated title-only triage; not an action already taken",
+        "confidence": "limited_title_only",
+        "label": "Review needed"
+      },
+      "priority": "P3",
+      "first_seen": "2026-11-20T09:26:21.507Z",
+      "observed_at": "2026-11-20T09:27:41.380Z",
+      "likes": 2,
+      "reason": "First captured in this repository; not necessarily newly published."
+    },
+    {
+      "id": "xhs:6b000aa2000000000d009ff2",
+      "url": "https://www.rednote.com/search_result/6b000aa2000000000d009ff2",
+      "original_title": "同一件衣服 不同穿搭🙈",
+      "english": "The same piece of clothing, styled differently 🙈",
+      "handling": {
+        "decision": "review_needed",
+        "reason": "Title is ambiguous or too short; inspect the post before deciding.",
+        "basis": "Unvalidated title-only triage; not an action already taken",
+        "confidence": "limited_title_only",
+        "label": "Review needed"
+      },
+      "priority": "P3",
+      "first_seen": "2026-11-20T09:26:21.507Z",
+      "observed_at": "2026-11-20T09:26:21.507Z",
+      "likes": null,
+      "reason": "First captured in this repository; not necessarily newly published."
+    },
+    {
+      "id": "xhs:6afff4e4000000001a01f380",
+      "url": "https://www.rednote.com/search_result/6afff4e4000000001a01f380",
+      "original_title": "沉浸式night routine….",
+      "english": "An immersive night routine….",
+      "handling": {
+        "decision": "review_needed",
+        "reason": "Title is ambiguous or too short; inspect the post before deciding.",
+        "basis": "Unvalidated title-only triage; not an action already taken",
+        "confidence": "limited_title_only",
+        "label": "Review needed"
+      },
+      "priority": "P3",
+      "first_seen": "2026-11-20T09:26:21.507Z",
+      "observed_at": "2026-11-20T09:26:21.507Z",
+      "likes": 48,
+      "reason": "First captured in this repository; not necessarily newly published."
+    },
+    {
+      "id": "xhs:6aeca690000000000402fd80",
+      "url": "https://www.rednote.com/search_result/6aeca690000000000402fd80",
+      "original_title": "虾皮广告改革记录第15天根本看不懂的数据",
+      "english": "Shopee advertising changes, day 15: data I simply cannot make sense of",
+      "handling": {
+        "decision": "no_cs_handling",
+        "reason": "Promotional, positive-shopping or seller-education content; no complaint is evident in the captured title.",
+        "basis": "Unvalidated title-only triage; not an action already taken",
+        "confidence": "limited_title_only",
+        "label": "No CS handling suggested"
+      },
+      "priority": "P3",
+      "first_seen": "2026-11-20T09:47:16.984Z",
+      "observed_at": "2026-11-20T09:47:16.984Z",
+      "likes": 3,
+      "reason": "First captured in this repository; not necessarily newly published."
+    }
+  ],
+  "outputs_verified": true,
+  "caveat": "Bounded default-ranked title-only discovery; not full-platform coverage or verified incidents."
+}

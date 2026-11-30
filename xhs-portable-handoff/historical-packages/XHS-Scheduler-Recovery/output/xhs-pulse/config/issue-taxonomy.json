@@ -1,0 +1,928 @@
+{
+  "version": 2,
+  "status": "Candidate English/Malay/Chinese phrases; not empirically validated, exhaustive, or automatically executed.",
+  "brand_forms": [
+    "Shopee",
+    "虾皮",
+    "蝦皮"
+  ],
+  "categories": [
+    {
+      "id": "return_refund",
+      "label": "Return / refund",
+      "en": [
+        "return",
+        "refund",
+        "return refund",
+        "return rejected",
+        "refund rejected",
+        "refund not received",
+        "refund delayed",
+        "return parcel lost"
+      ],
+      "zh_hans": [
+        "退货",
+        "退款",
+        "退货退款",
+        "退货被拒",
+        "退款被拒",
+        "不给退款",
+        "退款不到账",
+        "退货包裹丢失"
+      ],
+      "zh_hant": [
+        "退貨",
+        "退款被拒絕",
+        "退款未到帳"
+      ],
+      "ms": [
+        "pulangan",
+        "bayaran balik",
+        "pemulangan barang",
+        "refund ditolak",
+        "bayaran balik belum masuk"
+      ]
+    },
+    {
+      "id": "logistics",
+      "label": "Logistics / tracking",
+      "en": [
+        "logistics",
+        "tracking stuck",
+        "parcel lost",
+        "parcel missing",
+        "parcel damaged",
+        "duplicate tracking number"
+      ],
+      "zh_hans": [
+        "物流",
+        "物流不更新",
+        "包裹丢了",
+        "包裹不见",
+        "包裹损坏",
+        "重复运单号",
+        "快递卡住"
+      ],
+      "zh_hant": [
+        "物流不更新",
+        "包裹遺失",
+        "重複運單號"
+      ],
+      "ms": [
+        "logistik",
+        "tracking tak bergerak",
+        "parcel hilang",
+        "barang hilang",
+        "bungkusan rosak"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery / courier",
+      "en": [
+        "delivery",
+        "late delivery",
+        "not delivered",
+        "delivered but not received",
+        "fake delivery",
+        "courier rude"
+      ],
+      "zh_hans": [
+        "配送",
+        "延迟送货",
+        "没收到货",
+        "显示签收没收到",
+        "虚假签收",
+        "快递员态度差",
+        "一直不派送"
+      ],
+      "zh_hant": [
+        "配送延遲",
+        "未收到貨",
+        "假簽收"
+      ],
+      "ms": [
+        "penghantaran",
+        "penghantaran lambat",
+        "barang tak sampai",
+        "sudah diterima tapi tak dapat",
+        "kurier biadab"
+      ]
+    },
+    {
+      "id": "payment",
+      "label": "Payment / charges",
+      "en": [
+        "payment",
+        "payment failed",
+        "double charged",
+        "charged but order failed",
+        "unauthorized transaction",
+        "payment pending"
+      ],
+      "zh_hans": [
+        "付款",
+        "支付失败",
+        "重复扣款",
+        "扣钱没订单",
+        "乱扣钱",
+        "未授权扣款",
+        "付款处理中"
+      ],
+      "zh_hant": [
+        "付款失敗",
+        "重複扣款",
+        "未授權交易"
+      ],
+      "ms": [
+        "pembayaran",
+        "bayaran gagal",
+        "caj berganda",
+        "duit ditolak tapi pesanan tiada",
+        "transaksi tanpa kebenaran"
+      ]
+    },
+    {
+      "id": "scam",
+      "label": "Scam / fraud",
+      "en": [
+        "scam",
+        "scammer",
+        "fraud",
+        "phishing",
+        "fake customer service",
+        "task scam"
+      ],
+      "zh_hans": [
+        "诈骗",
+        "骗局",
+        "被骗",
+        "骗子",
+        "钓鱼链接",
+        "假客服",
+        "刷单骗局"
+      ],
+      "zh_hant": [
+        "詐騙",
+        "騙局",
+        "被騙",
+        "假客服"
+      ],
+      "ms": [
+        "penipuan",
+        "kena tipu",
+        "scammer",
+        "pautan palsu",
+        "khidmat pelanggan palsu"
+      ]
+    },
+    {
+      "id": "account",
+      "label": "Account / access",
+      "en": [
+        "account",
+        "account suspended",
+        "account banned",
+        "account frozen",
+        "cannot login",
+        "verification failed",
+        "account hacked"
+      ],
+      "zh_hans": [
+        "账号",
+        "封号",
+        "账号冻结",
+        "账号被封",
+        "登录不了",
+        "验证失败",
+        "账号被盗",
+        "验证码收不到"
+      ],
+      "zh_hant": [
+        "帳號",
+        "停權",
+        "帳號凍結",
+        "無法登入",
+        "帳號被盜"
+      ],
+      "ms": [
+        "akaun",
+        "akaun dibekukan",
+        "akaun disekat",
+        "tak boleh log masuk",
+        "akaun digodam",
+        "OTP tak sampai"
+      ]
+    },
+    {
+      "id": "product_quality",
+      "label": "Wrong / damaged / defective goods",
+      "en": [
+        "wrong item",
+        "missing item",
+        "empty parcel",
+        "broken item",
+        "defective",
+        "not as described"
+      ],
+      "zh_hans": [
+        "发错货",
+        "少件",
+        "空包裹",
+        "坏了",
+        "质量差",
+        "货不对版",
+        "收到垃圾"
+      ],
+      "zh_hant": [
+        "寄錯商品",
+        "缺件",
+        "商品瑕疵",
+        "貨不對版"
+      ],
+      "ms": [
+        "barang salah",
+        "barang tak cukup",
+        "parcel kosong",
+        "barang rosak",
+        "barang tak sama"
+      ]
+    },
+    {
+      "id": "counterfeit",
+      "label": "Authenticity / counterfeit",
+      "en": [
+        "counterfeit",
+        "fake product",
+        "not authentic"
+      ],
+      "zh_hans": [
+        "假货",
+        "山寨",
+        "不是正品",
+        "冒牌"
+      ],
+      "zh_hant": [
+        "假貨",
+        "非正品",
+        "仿冒"
+      ],
+      "ms": [
+        "barang palsu",
+        "bukan original",
+        "barang tiruan"
+      ]
+    },
+    {
+      "id": "customer_service",
+      "label": "Customer service / escalation",
+      "en": [
+        "customer service",
+        "complaint",
+        "no response",
+        "case closed",
+        "keeps transferring"
+      ],
+      "zh_hans": [
+        "客服",
+        "投诉",
+        "不回复",
+        "没人处理",
+        "踢皮球",
+        "客服敷衍",
+        "一直拖"
+      ],
+      "zh_hant": [
+        "客服",
+        "投訴",
+        "無人處理",
+        "客服推卸責任"
+      ],
+      "ms": [
+        "khidmat pelanggan",
+        "aduan",
+        "tak balas",
+        "tiada tindakan",
+        "layanan teruk"
+      ]
+    },
+    {
+      "id": "order_cancellation",
+      "label": "Orders / cancellation",
+      "en": [
+        "order cancelled",
+        "cannot cancel",
+        "order stuck",
+        "seller cancelled",
+        "preorder delayed"
+      ],
+      "zh_hans": [
+        "订单取消",
+        "不能取消",
+        "订单异常",
+        "卖家取消",
+        "预售不发货"
+      ],
+      "zh_hant": [
+        "訂單取消",
+        "無法取消",
+        "預購延遲"
+      ],
+      "ms": [
+        "pesanan dibatalkan",
+        "tak boleh batal",
+        "pesanan bermasalah",
+        "penjual batal pesanan"
+      ]
+    },
+    {
+      "id": "seller",
+      "label": "Seller conduct / disputes",
+      "en": [
+        "seller problem",
+        "seller blocked me",
+        "seller not shipping",
+        "seller dispute"
+      ],
+      "zh_hans": [
+        "卖家",
+        "卖家拉黑",
+        "卖家不发货",
+        "卖家纠纷",
+        "卖家跑路"
+      ],
+      "zh_hant": [
+        "賣家",
+        "賣家封鎖",
+        "賣家不出貨"
+      ],
+      "ms": [
+        "penjual",
+        "seller block",
+        "penjual tak pos barang",
+        "masalah penjual"
+      ]
+    },
+    {
+      "id": "voucher_promo",
+      "label": "Vouchers / promotions / pricing",
+      "en": [
+        "voucher not working",
+        "voucher disappeared",
+        "cashback missing",
+        "price misleading",
+        "promotion misleading"
+      ],
+      "zh_hans": [
+        "优惠券不能用",
+        "优惠券不见",
+        "返现不到账",
+        "虚假促销",
+        "价格欺诈",
+        "先涨价后降价"
+      ],
+      "zh_hant": [
+        "優惠券無法使用",
+        "回饋未入帳",
+        "假促銷"
+      ],
+      "ms": [
+        "baucar tak boleh guna",
+        "baucar hilang",
+        "pulangan tunai tak masuk",
+        "promosi mengelirukan",
+        "harga mengelirukan"
+      ]
+    },
+    {
+      "id": "wallet_coins",
+      "label": "Wallet / coins / balance",
+      "en": [
+        "ShopeePay frozen",
+        "wallet balance missing",
+        "withdrawal failed",
+        "coins missing",
+        "top up failed"
+      ],
+      "zh_hans": [
+        "钱包冻结",
+        "余额不见",
+        "提现失败",
+        "金币不见",
+        "充值不到账",
+        "虾币"
+      ],
+      "zh_hant": [
+        "錢包凍結",
+        "餘額不見",
+        "提領失敗",
+        "蝦幣"
+      ],
+      "ms": [
+        "dompet dibekukan",
+        "baki hilang",
+        "pengeluaran gagal",
+        "syiling hilang",
+        "tambah nilai tak masuk"
+      ]
+    },
+    {
+      "id": "credit_bnpl",
+      "label": "SPayLater / credit / debt",
+      "en": [
+        "SPayLater",
+        "SPayLater late fee",
+        "SPayLater wrong bill",
+        "debt collection",
+        "credit limit"
+      ],
+      "zh_hans": [
+        "先买后付",
+        "逾期费",
+        "账单错误",
+        "催收",
+        "乱收利息"
+      ],
+      "zh_hant": [
+        "先買後付",
+        "逾期費",
+        "帳單錯誤",
+        "催收"
+      ],
+      "ms": [
+        "SPayLater caj lewat",
+        "bil SPayLater salah",
+        "kutipan hutang",
+        "faedah tinggi"
+      ]
+    },
+    {
+      "id": "seller_payout",
+      "label": "Seller payout / settlement",
+      "en": [
+        "seller payout",
+        "settlement delayed",
+        "funds withheld",
+        "seller withdrawal"
+      ],
+      "zh_hans": [
+        "卖家回款",
+        "结算延迟",
+        "扣押货款",
+        "卖家提现",
+        "货款冻结"
+      ],
+      "zh_hant": [
+        "賣家撥款",
+        "延遲結算",
+        "貨款凍結"
+      ],
+      "ms": [
+        "bayaran penjual",
+        "bayaran tertangguh",
+        "wang ditahan",
+        "pengeluaran penjual gagal"
+      ]
+    },
+    {
+      "id": "fees_penalty",
+      "label": "Seller fees / penalties / appeals",
+      "en": [
+        "seller fees",
+        "unfair penalty",
+        "appeal rejected",
+        "listing removed"
+      ],
+      "zh_hans": [
+        "手续费",
+        "乱罚款",
+        "申诉被拒",
+        "商品下架",
+        "佣金太高"
+      ],
+      "zh_hant": [
+        "手續費",
+        "不合理罰款",
+        "申訴被拒",
+        "商品下架"
+      ],
+      "ms": [
+        "yuran penjual",
+        "penalti tidak adil",
+        "rayuan ditolak",
+        "produk diturunkan"
+      ]
+    },
+    {
+      "id": "returns_pickup",
+      "label": "Return pickup / drop off",
+      "en": [
+        "return pickup",
+        "return shipping fee",
+        "drop off rejected",
+        "return label"
+      ],
+      "zh_hans": [
+        "退货取件",
+        "退货运费",
+        "退货点拒收",
+        "退货面单",
+        "逆向物流"
+      ],
+      "zh_hant": [
+        "退貨取件",
+        "退貨運費",
+        "退貨標籤"
+      ],
+      "ms": [
+        "kutipan pemulangan",
+        "kos pemulangan",
+        "pusat drop off tolak",
+        "label pemulangan"
+      ]
+    },
+    {
+      "id": "privacy_security",
+      "label": "Privacy / security",
+      "en": [
+        "privacy",
+        "data leak",
+        "personal information exposed",
+        "OTP scam"
+      ],
+      "zh_hans": [
+        "隐私",
+        "资料泄露",
+        "个人信息泄露",
+        "地址泄露",
+        "盗刷",
+        "验证码诈骗"
+      ],
+      "zh_hant": [
+        "隱私",
+        "資料外洩",
+        "個資外洩",
+        "盜刷"
+      ],
+      "ms": [
+        "privasi",
+        "kebocoran data",
+        "maklumat peribadi bocor",
+        "alamat bocor"
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Product safety / injury",
+      "en": [
+        "caught fire",
+        "electric shock",
+        "injury",
+        "unsafe product",
+        "food poisoning"
+      ],
+      "zh_hans": [
+        "起火",
+        "漏电",
+        "触电",
+        "受伤",
+        "危险产品",
+        "食物中毒",
+        "电池爆炸"
+      ],
+      "zh_hant": [
+        "起火",
+        "觸電",
+        "受傷",
+        "食物中毒",
+        "電池爆炸"
+      ],
+      "ms": [
+        "terbakar",
+        "renjatan elektrik",
+        "cedera",
+        "produk berbahaya",
+        "keracunan makanan",
+        "bateri meletup"
+      ]
+    },
+    {
+      "id": "legal",
+      "label": "Legal / regulator / public escalation",
+      "en": [
+        "TTPM",
+        "KPDN",
+        "tribunal",
+        "police report",
+        "legal action",
+        "consumer rights"
+      ],
+      "zh_hans": [
+        "报警",
+        "报案",
+        "消费者投诉",
+        "消费者仲裁",
+        "维权",
+        "起诉",
+        "黑心平台"
+      ],
+      "zh_hant": [
+        "報警",
+        "報案",
+        "消費者投訴",
+        "維權",
+        "提告"
+      ],
+      "ms": [
+        "laporan polis",
+        "hak pengguna",
+        "tindakan undang undang",
+        "aduan pengguna"
+      ]
+    },
+    {
+      "id": "app_technical",
+      "label": "App / checkout / technical",
+      "en": [
+        "app crash",
+        "cannot checkout",
+        "app error",
+        "order disappeared",
+        "cannot upload evidence"
+      ],
+      "zh_hans": [
+        "闪退",
+        "无法下单",
+        "系统错误",
+        "订单不见",
+        "证据上传失败",
+        "卡顿"
+      ],
+      "zh_hant": [
+        "閃退",
+        "無法結帳",
+        "系統錯誤",
+        "訂單不見"
+      ],
+      "ms": [
+        "aplikasi terhenti",
+        "tak boleh checkout",
+        "ralat sistem",
+        "pesanan hilang",
+        "tak boleh muat naik bukti"
+      ]
+    },
+    {
+      "id": "crossborder",
+      "label": "Cross-border / customs / tax",
+      "en": [
+        "customs",
+        "import tax",
+        "overseas shipping",
+        "customs stuck"
+      ],
+      "zh_hans": [
+        "海关",
+        "关税",
+        "跨境",
+        "清关卡住",
+        "进口税",
+        "海外运费"
+      ],
+      "zh_hant": [
+        "海關",
+        "關稅",
+        "跨境",
+        "清關延誤"
+      ],
+      "ms": [
+        "kastam",
+        "cukai import",
+        "penghantaran luar negara",
+        "tersangkut kastam"
+      ]
+    }
+  ],
+  "language_order": [
+    "en",
+    "ms",
+    "zh_hans",
+    "zh_hant"
+  ],
+  "priority_queries": [
+    {
+      "seed_id": "USER01",
+      "exact": "Shopee Malaysia",
+      "ms": [
+        "Shopee Malaysia"
+      ],
+      "zh_hans": [
+        "Shopee 马来西亚",
+        "虾皮 马来西亚"
+      ],
+      "zh_hant": [
+        "蝦皮 馬來西亞"
+      ]
+    },
+    {
+      "seed_id": "USER02",
+      "exact": "Shopee MY",
+      "ms": [
+        "Shopee MY"
+      ],
+      "zh_hans": [
+        "Shopee 马来西亚 投诉"
+      ],
+      "zh_hant": [
+        "蝦皮 馬來西亞 投訴"
+      ]
+    },
+    {
+      "seed_id": "USER03",
+      "exact": "Shopee scam",
+      "ms": [
+        "Shopee penipuan",
+        "Shopee kena tipu"
+      ],
+      "zh_hans": [
+        "Shopee 诈骗",
+        "Shopee 骗局",
+        "Shopee 被骗"
+      ],
+      "zh_hant": [
+        "Shopee 詐騙"
+      ]
+    },
+    {
+      "seed_id": "USER04",
+      "exact": "Shopee refund",
+      "ms": [
+        "Shopee bayaran balik",
+        "Shopee pemulangan wang"
+      ],
+      "zh_hans": [
+        "Shopee 退款"
+      ],
+      "zh_hant": [
+        "蝦皮 退款"
+      ]
+    },
+    {
+      "seed_id": "USER05",
+      "exact": "Shopee seller",
+      "ms": [
+        "Shopee penjual"
+      ],
+      "zh_hans": [
+        "Shopee 卖家"
+      ],
+      "zh_hant": [
+        "Shopee 賣家"
+      ]
+    },
+    {
+      "seed_id": "USER06",
+      "exact": "Shopee delivery",
+      "ms": [
+        "Shopee penghantaran"
+      ],
+      "zh_hans": [
+        "Shopee 配送",
+        "Shopee 快递"
+      ],
+      "zh_hant": [
+        "Shopee 配送延遲"
+      ]
+    },
+    {
+      "seed_id": "USER07",
+      "exact": "Shopee customer service",
+      "ms": [
+        "Shopee khidmat pelanggan",
+        "Shopee servis pelanggan"
+      ],
+      "zh_hans": [
+        "Shopee 客服"
+      ],
+      "zh_hant": [
+        "蝦皮 客服"
+      ]
+    },
+    {
+      "seed_id": "USER08",
+      "exact": "Shopee complaint",
+      "ms": [
+        "Shopee aduan"
+      ],
+      "zh_hans": [
+        "Shopee 投诉"
+      ],
+      "zh_hant": [
+        "Shopee 投訴"
+      ]
+    },
+    {
+      "seed_id": "USER09",
+      "exact": "Shopeepay",
+      "ms": [
+        "ShopeePay masalah",
+        "ShopeePay bayaran gagal"
+      ],
+      "zh_hans": [
+        "ShopeePay 付款失败",
+        "虾皮支付"
+      ],
+      "zh_hant": [
+        "ShopeePay 付款失敗",
+        "蝦皮支付"
+      ]
+    },
+    {
+      "seed_id": "USER10",
+      "exact": "SPX",
+      "ms": [
+        "SPX masalah",
+        "SPX aduan"
+      ],
+      "zh_hans": [
+        "SPX 物流",
+        "SPX 投诉"
+      ],
+      "zh_hant": [
+        "SPX 投訴"
+      ]
+    },
+    {
+      "seed_id": "USER11",
+      "exact": "SPX express",
+      "ms": [
+        "SPX penghantaran",
+        "SPX barang hilang"
+      ],
+      "zh_hans": [
+        "SPX 快递",
+        "SPX 包裹不见"
+      ],
+      "zh_hant": [
+        "SPX 快遞",
+        "SPX 包裹遺失"
+      ]
+    },
+    {
+      "seed_id": "USER12",
+      "exact": "Shopeekpdn",
+      "ms": [
+        "Shopee KPDN aduan"
+      ],
+      "zh_hans": [
+        "Shopee KPDN 投诉"
+      ],
+      "zh_hant": [
+        "Shopee KPDN 投訴"
+      ]
+    },
+    {
+      "seed_id": "USER13",
+      "exact": "Shopee escalation",
+      "ms": [
+        "Shopee aduan lanjut",
+        "Shopee aduan tidak selesai"
+      ],
+      "zh_hans": [
+        "Shopee 投诉升级",
+        "Shopee 投诉无果"
+      ],
+      "zh_hant": [
+        "Shopee 投訴升級"
+      ]
+    },
+    {
+      "seed_id": "USER14",
+      "exact": "Shopeemalaysia TTPM",
+      "ms": [
+        "Shopee Malaysia TTPM",
+        "Shopee tribunal tuntutan pengguna"
+      ],
+      "zh_hans": [
+        "Shopee 马来西亚 TTPM",
+        "Shopee 消费人仲裁庭"
+      ],
+      "zh_hant": [
+        "Shopee 馬來西亞 TTPM"
+      ]
+    },
+    {
+      "seed_id": "USER15",
+      "exact": "ttpm",
+      "ms": [
+        "TTPM tuntutan pengguna"
+      ],
+      "zh_hans": [
+        "TTPM 消费人仲裁庭"
+      ],
+      "zh_hant": [
+        "TTPM 消費人仲裁庭"
+      ]
+    }
+  ]
+}

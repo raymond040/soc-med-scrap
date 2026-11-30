@@ -1,0 +1,45 @@
+{
+  "policy": "Signed navigation-token values only; current source unchanged. Derived tool-call JSON inherits redaction from its parent export. This is not comprehensive anonymization.",
+  "files": [
+    {
+      "file": "history/scheduled-runs/session-history-3b7a402b8c757664d4a9b8f4ae413ec7.jsonl",
+      "redactions": {
+        "signed_xhs_token": 570
+      },
+      "before_sha256": "3b2422d0d7c22a5b8776b9854ce4357d0ed651012ca486f9f4900081a8476bab",
+      "policy": "Only20+character URL-token alphabet; literal SECRET test fixture preserved"
+    },
+    {
+      "file": "history/scheduled-runs/session-history-3c6184c468243bd04f5c7b98f3dd545e.jsonl",
+      "redactions": {
+        "signed_xhs_token": 88
+      },
+      "before_sha256": "29aeff37cb24f3221766ae88897a49c3032d44a67efadb7ece0babb7b267ed14",
+      "policy": "Only20+character URL-token alphabet; literal SECRET test fixture preserved"
+    },
+    {
+      "file": "history/scheduled-runs/session-history-0673ce6b96dfd66ec1530975608a7532.jsonl",
+      "redactions": {
+        "signed_xhs_token": 92
+      },
+      "before_sha256": "5bf9874f424b6acd93749b42e4699d56be54fdd58ecb48ccdc22afe2e3200ed3",
+      "policy": "Only20+character URL-token alphabet; literal SECRET test fixture preserved"
+    },
+    {
+      "file": "history/scheduled-runs/session-history-494874fd990276ee9e384d4b9bb7abf4.jsonl",
+      "redactions": {
+        "signed_xhs_token": 186
+      },
+      "before_sha256": "e7c0e4ba9ead94752c8815dddffb5ba8344442e20359691ce67261bd69e3d8e8",
+      "policy": "Only20+character URL-token alphabet; literal SECRET test fixture preserved"
+    },
+    {
+      "file": "history/scheduled-runs/session-history-55d2e47f3ff290a46c86e14a98a0b9a0.jsonl",
+      "redactions": {
+        "signed_xhs_token": 420
+      },
+      "before_sha256": "4350aac8c134095a2049d9be98e9ea6a78cad474679433cb1f0cf218156b4e1c",
+      "policy": "Only20+character URL-token alphabet; literal SECRET test fixture preserved"
+    }
+  ]
+}

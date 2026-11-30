@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-11-17T09:24:37.875Z",
+  "disclaimer": "Observed corpus only. Priorities are unvalidated rule suggestions, not confirmed incidents. No full-XHS recall estimate.",
+  "total": 705,
+  "priorities": {
+    "P0": 0,
+    "P1": 57,
+    "P2": 326,
+    "P3": 322
+  },
+  "live": 0,
+  "backfill": 705,
+  "pending_alerts": 0,
+  "unassigned": 705,
+  "overdue": 0,
+  "exact_timestamp_latency_eligible": 0,
+  "coverage": {
+    "logged": 0,
+    "completed": 0,
+    "blocked_or_partial": 0,
+    "last_attempt": null,
+    "denominator": "logged attempts only, not scheduled-query completion or platform recall"
+  },
+  "source_health": {
+    "last_live_ingestion": "2026-11-17T09:24:37.875Z",
+    "last_logged_sweep": null,
+    "ingestion_stale": false,
+    "note": "Ingestion health is not discovery coverage. Stale threshold is a 2-hour pilot default."
+  },
+  "observed_last_7_days": 0,
+  "weekly_topics": {},
+  "issues": [],
+  "themes": [
+    {
+      "topic": "other",
+      "total_observed": 132,
+      "recent_distinct_observed": 0,
+      "known_issue_refs": [],
+      "emerging_signal": false,
+      "classification": "candidate_cluster_not_proven_common_root_cause"
+    },
+    {
+      "topic": "return_refund",
+      "total_observed": 236,
+      "recent_distinct_observed": 0,
+      "known_issue_refs": [],
+      "emerging_signal": false,
+      "classification": "candidate_cluster_not_proven_common_root_cause"
+    },
+    {
+      "topic": "service",
+      "total_observed": 41,
+      "recent_distinct_observed": 0,
+      "known_issue_refs": [],
+      "emerging_signal": false,
+      "classification": "candidate_cluster_not_proven_common_root_cause"
+    },
+    {
+      "topic": "seller",
+      "total_observed": 103,
+      "recent_distinct_observed": 0,
+      "known_issue_refs": [],
+      "emerging_signal": false,
+      "classification": "candidate_cluster_not_proven_common_root_cause"
+    },
+    {
+      "topic": "fraud",
+      "total_observed": 40,
+      "recent_distinct_observed": 0,
+      "known_issue_refs": [],
+      "emerging_signal": false,
+      "classification": "candidate_cluster_not_proven_common_root_cause"
+    },
+    {
+      "topic": "logistics",
+      "total_observed": 153,
+      "recent_distinct_observed": 0,
+      "known_issue_refs": [],
+      "emerging_signal": false,
+      "classification": "candidate_cluster_not_proven_common_root_cause"
+    }
+  ]
+}

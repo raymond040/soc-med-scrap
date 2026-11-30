@@ -1,0 +1,40 @@
+{
+  "version": "pilot-1-unapproved",
+  "market": "MY",
+  "sla_minutes": {
+    "P0": 15,
+    "P1": 60,
+    "P2": 1440,
+    "P3": 10080
+  },
+  "owners": {
+    "safety": "MY CS duty lead + PR/Security (confirm PIC)",
+    "legal": "MY CS duty lead + PR/Legal (confirm PIC)",
+    "return_refund": "MY RR + CS (confirm PIC)",
+    "logistics": "MY SPX + CS (confirm PIC)",
+    "fraud": "MY Trust & Safety + CS (confirm PIC)",
+    "service": "MY CS quality (confirm PIC)",
+    "seller": "MY Seller Operations (confirm PIC)",
+    "other": "MY CS triage (confirm PIC)"
+  },
+  "viral": {
+    "likes": 1000,
+    "comments": 100,
+    "growth_per_hour": 200
+  },
+  "emerging": {
+    "window_hours": 24,
+    "minimum_distinct_notes": 5
+  },
+  "max_records": 10000,
+  "max_bytes": 20000000,
+  "feed_max_pages": 20,
+  "retention_days": 90,
+  "note": "Illustrative pilot thresholds, response targets and role routes; not approved company policy. No alert delivery enabled.",
+  "collection": {
+    "min_pause_ms": 2000,
+    "max_pause_ms": 5000,
+    "restriction_action": "stop_without_retry",
+    "purpose": "Approved-feed inter-page load spreading only; no human impersonation, detection guarantee, or direct XHS collection."
+  }
+}

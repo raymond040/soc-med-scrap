@@ -1,0 +1,141 @@
+ID,Query,Category,Lane,Status
+Q0001,Shopee Malaysia,user_priority,user_priority,candidate_not_executed
+Q0002,Shopee MY,user_priority,user_priority,candidate_not_executed
+Q0003,Shopee scam,user_priority,user_priority,candidate_not_executed
+Q0004,Shopee refund,user_priority,user_priority,candidate_not_executed
+Q0005,Shopee seller,user_priority,user_priority,candidate_not_executed
+Q0006,Shopee delivery,user_priority,user_priority,candidate_not_executed
+Q0007,Shopee customer service,user_priority,user_priority,candidate_not_executed
+Q0008,Shopee complaint,user_priority,user_priority,candidate_not_executed
+Q0009,Shopeepay,user_priority,user_priority,candidate_not_executed
+Q0010,SPX,user_priority,user_priority,candidate_not_executed
+Q0011,SPX express,user_priority,user_priority,candidate_not_executed
+Q0012,Shopeekpdn,user_priority,user_priority,candidate_not_executed
+Q0013,Shopee escalation,user_priority,user_priority,candidate_not_executed
+Q0014,Shopeemalaysia TTPM,user_priority,user_priority,candidate_not_executed
+Q0015,ttpm,user_priority,user_priority,candidate_not_executed
+Q0016,Shopee,brand_only,broad_baseline,candidate_not_executed
+Q0017,Shopee return,return_refund,issue_rotation,candidate_not_executed
+Q0018,Shopee return refund,return_refund,issue_rotation,candidate_not_executed
+Q0019,Shopee return rejected,return_refund,issue_rotation,candidate_not_executed
+Q0020,Shopee refund rejected,return_refund,issue_rotation,candidate_not_executed
+Q0021,Shopee refund not received,return_refund,issue_rotation,candidate_not_executed
+Q0022,Shopee refund delayed,return_refund,issue_rotation,candidate_not_executed
+Q0023,Shopee return parcel lost,return_refund,issue_rotation,candidate_not_executed
+Q0024,Shopee logistics,logistics,issue_rotation,candidate_not_executed
+Q0025,Shopee tracking stuck,logistics,issue_rotation,candidate_not_executed
+Q0026,Shopee parcel lost,logistics,issue_rotation,candidate_not_executed
+Q0027,Shopee parcel missing,logistics,issue_rotation,candidate_not_executed
+Q0028,Shopee parcel damaged,logistics,issue_rotation,candidate_not_executed
+Q0029,Shopee duplicate tracking number,logistics,issue_rotation,candidate_not_executed
+Q0030,Shopee late delivery,delivery,issue_rotation,candidate_not_executed
+Q0031,Shopee not delivered,delivery,issue_rotation,candidate_not_executed
+Q0032,Shopee delivered but not received,delivery,issue_rotation,candidate_not_executed
+Q0033,Shopee fake delivery,delivery,issue_rotation,candidate_not_executed
+Q0034,Shopee courier rude,delivery,issue_rotation,candidate_not_executed
+Q0035,Shopee payment,payment,issue_rotation,candidate_not_executed
+Q0036,Shopee payment failed,payment,issue_rotation,candidate_not_executed
+Q0037,Shopee double charged,payment,issue_rotation,candidate_not_executed
+Q0038,Shopee charged but order failed,payment,issue_rotation,candidate_not_executed
+Q0039,Shopee unauthorized transaction,payment,issue_rotation,candidate_not_executed
+Q0040,Shopee payment pending,payment,issue_rotation,candidate_not_executed
+Q0041,Shopee scammer,scam,issue_rotation,candidate_not_executed
+Q0042,Shopee fraud,scam,issue_rotation,candidate_not_executed
+Q0043,Shopee phishing,scam,issue_rotation,candidate_not_executed
+Q0044,Shopee fake customer service,scam,issue_rotation,candidate_not_executed
+Q0045,Shopee task scam,scam,issue_rotation,candidate_not_executed
+Q0046,Shopee account,account,issue_rotation,candidate_not_executed
+Q0047,Shopee account suspended,account,issue_rotation,candidate_not_executed
+Q0048,Shopee account banned,account,issue_rotation,candidate_not_executed
+Q0049,Shopee account frozen,account,issue_rotation,candidate_not_executed
+Q0050,Shopee cannot login,account,issue_rotation,candidate_not_executed
+Q0051,Shopee verification failed,account,issue_rotation,candidate_not_executed
+Q0052,Shopee account hacked,account,issue_rotation,candidate_not_executed
+Q0053,Shopee wrong item,product_quality,issue_rotation,candidate_not_executed
+Q0054,Shopee missing item,product_quality,issue_rotation,candidate_not_executed
+Q0055,Shopee empty parcel,product_quality,issue_rotation,candidate_not_executed
+Q0056,Shopee broken item,product_quality,issue_rotation,candidate_not_executed
+Q0057,Shopee defective,product_quality,issue_rotation,candidate_not_executed
+Q0058,Shopee not as described,product_quality,issue_rotation,candidate_not_executed
+Q0059,Shopee counterfeit,counterfeit,issue_rotation,candidate_not_executed
+Q0060,Shopee fake product,counterfeit,issue_rotation,candidate_not_executed
+Q0061,Shopee not authentic,counterfeit,issue_rotation,candidate_not_executed
+Q0062,Shopee no response,customer_service,issue_rotation,candidate_not_executed
+Q0063,Shopee case closed,customer_service,issue_rotation,candidate_not_executed
+Q0064,Shopee keeps transferring,customer_service,issue_rotation,candidate_not_executed
+Q0065,Shopee order cancelled,order_cancellation,issue_rotation,candidate_not_executed
+Q0066,Shopee cannot cancel,order_cancellation,issue_rotation,candidate_not_executed
+Q0067,Shopee order stuck,order_cancellation,issue_rotation,candidate_not_executed
+Q0068,Shopee seller cancelled,order_cancellation,issue_rotation,candidate_not_executed
+Q0069,Shopee preorder delayed,order_cancellation,issue_rotation,candidate_not_executed
+Q0070,Shopee seller problem,seller,issue_rotation,candidate_not_executed
+Q0071,Shopee seller blocked me,seller,issue_rotation,candidate_not_executed
+Q0072,Shopee seller not shipping,seller,issue_rotation,candidate_not_executed
+Q0073,Shopee seller dispute,seller,issue_rotation,candidate_not_executed
+Q0074,Shopee voucher not working,voucher_promo,issue_rotation,candidate_not_executed
+Q0075,Shopee voucher disappeared,voucher_promo,issue_rotation,candidate_not_executed
+Q0076,Shopee cashback missing,voucher_promo,issue_rotation,candidate_not_executed
+Q0077,Shopee price misleading,voucher_promo,issue_rotation,candidate_not_executed
+Q0078,Shopee promotion misleading,voucher_promo,issue_rotation,candidate_not_executed
+Q0079,Shopee ShopeePay frozen,wallet_coins,issue_rotation,candidate_not_executed
+Q0080,Shopee wallet balance missing,wallet_coins,issue_rotation,candidate_not_executed
+Q0081,Shopee withdrawal failed,wallet_coins,issue_rotation,candidate_not_executed
+Q0082,Shopee coins missing,wallet_coins,issue_rotation,candidate_not_executed
+Q0083,Shopee top up failed,wallet_coins,issue_rotation,candidate_not_executed
+Q0084,Shopee SPayLater,credit_bnpl,issue_rotation,candidate_not_executed
+Q0085,Shopee SPayLater late fee,credit_bnpl,issue_rotation,candidate_not_executed
+Q0086,Shopee SPayLater wrong bill,credit_bnpl,issue_rotation,candidate_not_executed
+Q0087,Shopee debt collection,credit_bnpl,issue_rotation,candidate_not_executed
+Q0088,Shopee credit limit,credit_bnpl,issue_rotation,candidate_not_executed
+Q0089,Shopee seller payout,seller_payout,issue_rotation,candidate_not_executed
+Q0090,Shopee settlement delayed,seller_payout,issue_rotation,candidate_not_executed
+Q0091,Shopee funds withheld,seller_payout,issue_rotation,candidate_not_executed
+Q0092,Shopee seller withdrawal,seller_payout,issue_rotation,candidate_not_executed
+Q0093,Shopee seller fees,fees_penalty,issue_rotation,candidate_not_executed
+Q0094,Shopee unfair penalty,fees_penalty,issue_rotation,candidate_not_executed
+Q0095,Shopee appeal rejected,fees_penalty,issue_rotation,candidate_not_executed
+Q0096,Shopee listing removed,fees_penalty,issue_rotation,candidate_not_executed
+Q0097,Shopee return pickup,returns_pickup,issue_rotation,candidate_not_executed
+Q0098,Shopee return shipping fee,returns_pickup,issue_rotation,candidate_not_executed
+Q0099,Shopee drop off rejected,returns_pickup,issue_rotation,candidate_not_executed
+Q0100,Shopee return label,returns_pickup,issue_rotation,candidate_not_executed
+Q0101,Shopee privacy,privacy_security,issue_rotation,candidate_not_executed
+Q0102,Shopee data leak,privacy_security,issue_rotation,candidate_not_executed
+Q0103,Shopee personal information exposed,privacy_security,issue_rotation,candidate_not_executed
+Q0104,Shopee OTP scam,privacy_security,issue_rotation,candidate_not_executed
+Q0105,Shopee caught fire,safety,issue_rotation,candidate_not_executed
+Q0106,Shopee electric shock,safety,issue_rotation,candidate_not_executed
+Q0107,Shopee injury,safety,issue_rotation,candidate_not_executed
+Q0108,Shopee unsafe product,safety,issue_rotation,candidate_not_executed
+Q0109,Shopee food poisoning,safety,issue_rotation,candidate_not_executed
+Q0110,Shopee TTPM,legal,issue_rotation,candidate_not_executed
+Q0111,Shopee KPDN,legal,issue_rotation,candidate_not_executed
+Q0112,Shopee tribunal,legal,issue_rotation,candidate_not_executed
+Q0113,Shopee police report,legal,issue_rotation,candidate_not_executed
+Q0114,Shopee legal action,legal,issue_rotation,candidate_not_executed
+Q0115,Shopee consumer rights,legal,issue_rotation,candidate_not_executed
+Q0116,Shopee app crash,app_technical,issue_rotation,candidate_not_executed
+Q0117,Shopee cannot checkout,app_technical,issue_rotation,candidate_not_executed
+Q0118,Shopee app error,app_technical,issue_rotation,candidate_not_executed
+Q0119,Shopee order disappeared,app_technical,issue_rotation,candidate_not_executed
+Q0120,Shopee cannot upload evidence,app_technical,issue_rotation,candidate_not_executed
+Q0121,Shopee customs,crossborder,issue_rotation,candidate_not_executed
+Q0122,Shopee import tax,crossborder,issue_rotation,candidate_not_executed
+Q0123,Shopee overseas shipping,crossborder,issue_rotation,candidate_not_executed
+Q0124,Shopee customs stuck,crossborder,issue_rotation,candidate_not_executed
+Q0125,Shopee MY refund,legacy_local,local_supplement,candidate_not_executed
+Q0126,Shopee MY return,legacy_local,local_supplement,candidate_not_executed
+Q0127,Shopee MY complaint,legacy_local,local_supplement,candidate_not_executed
+Q0128,Shopee MY parcel lost,legacy_local,local_supplement,candidate_not_executed
+Q0129,Shopee MY wrong item,legacy_local,local_supplement,candidate_not_executed
+Q0130,Shopee MY TTPM,legacy_local,local_supplement,candidate_not_executed
+Q0131,Shopee MY KPDN,legacy_local,local_supplement,candidate_not_executed
+Q0132,Shopee MY scam,legacy_local,local_supplement,candidate_not_executed
+Q0133,SPX parcel lost,legacy_local,local_supplement,candidate_not_executed
+Q0134,SPX CollectCo,legacy_local,local_supplement,candidate_not_executed
+Q0135,ShopeeMY Dyson,legacy_local,local_supplement,candidate_not_executed
+Q0136,ShopeeMY return refund,legacy_local,local_supplement,candidate_not_executed
+Q0137,ShopeeMY seller complaint,legacy_local,local_supplement,candidate_not_executed
+Q0138,ShopeeMalaysia,legacy_local,local_supplement,candidate_not_executed
+Q0139,CollectCo Shopee,legacy_local,local_supplement,candidate_not_executed
+Q0140,Official Shopee Malaysia account tag/mention notifications,legacy_local,local_supplement,candidate_not_executed

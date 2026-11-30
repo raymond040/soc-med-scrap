@@ -1,0 +1,1 @@
+7 jitter tests passed: bounds, resume without redraw, zero, invalid ID, invalid delay, pre-wait gate, post-wait gate. No real sleep or website access.

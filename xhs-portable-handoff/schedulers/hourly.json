@@ -1,0 +1,22 @@
+{
+  "mode": "read",
+  "task": {
+    "name": "MY XHS hourly discovery pilot — 24 runs",
+    "prompt": "Run ONE bounded MY XHS discovery cycle in this task's authoritative workspace using the deployed lean-hourly-1 workflow. Read /workspace/output/xhs-pulse/docs/LEAN_HOURLY.md and follow its preflight → begin → per-query checkpoint → translation-plan → finalize procedure. Missing files or failed checks are blockers: do not reinstall historical bundles, regenerate source, reset state, or replay uncertain writes.\n\nPreserve all 16 existing queries, first 12 rendered visible sections per query, sequential searches, fixed minimum 30-second navigation gap, start jitter and persistent access gate. No scrolling/detail fan-out, stealth, random clicks, credential extraction, external messages, Sheet/case writes or schedule changes. On login/CAPTCHA/rate/access restriction persist the block and stop; never clear it automatically. Reconcile an existing active run before starting another.\n\nUse deterministic scripts for ingestion, deduplication, rules, date conversion, reconciliation and output validation. Full tests run only after source release changes. Translate only exact uncached strings returned by translation-plan; preserve originals and matching-source cached translations. Do not reread old recovery reports, dump full test logs or reanalyse the whole repository every hour.\n\nReport actual capture health and complete/partial/failed/blocked/pending query counts. Give unique new/changed/unchanged counts, unavailable likes/dates, translation backlog and verified output status. Briefly summarize recorded reasons for partial queries; do not infer causes or call partial capture full success. Highlights only complaint-relevant new/materially changed items; general content separately counted, unchanged posts never fresh highlights. Title-only discovery is unverified and incomplete; new-to-repository is not newly published. Missing fields remain unknown.\n\nPresent this run's markdown summary, running/dashboard.html and running/tracker.csv from output/xhs-live. Keep the final report concise. Browser collection remains model-orchestrated, not zero-token. Do not self-pause or modify the finite hourly pilot schedule.\n\nCAPTURE-HEALTH CLARIFICATION: First12 is an upper bound on the existing rendered-section scope, not a quota of 12 posts. Fewer visible post cards alone must NOT cause partial status. After verifying loading has settled, a nonempty bounded result is complete if all genuine post cards in that scope have readable titles and valid links. If rendering/loading remains uncertain, retain partial/failed with the actual reason; do not relabel it complete. Identify and separately count demonstrable related-search/promotion UI modules that are not post cards; exclude those from post-card completeness, without extending the first12 section boundary or replacing missing cards with later results. Genuine post cards with missing titles/links remain partial. Supply accurate raw.status to checkpoint: normalizeCapture preserves caller-supplied partial. Do not override genuine evidence gaps just to obtain green status. In the summary distinguish query execution (attempted/16), readable genuine post cards (readable/eligible, with excluded non-post modules separately counted), and field availability. Complete means complete bounded capture only, never full-platform coverage. Do not retroactively rewrite past runs without their retained evidence.",
+    "status": "paused",
+    "task_id": "1f1e48b2-549d-69e0-84ec-0dc4bacf73c9",
+    "schedule": {
+      "type": "rrule",
+      "rrule": "FREQ=HOURLY;COUNT=24",
+      "dtstart": "2026-11-20T12:20:00",
+      "timezone": "Asia/Singapore"
+    },
+    "created_at": "2026-11-20T02:36:10.231Z",
+    "last_error": null,
+    "project_id": "1f1e48b2-5493-6da0-b20f-53a27b9d2f7f",
+    "updated_at": "2026-11-20T09:55:32.655Z",
+    "last_run_at": "2026-11-20T09:20:00.096Z",
+    "next_run_at": null,
+    "permission_mode": "full_permission"
+  }
+}
