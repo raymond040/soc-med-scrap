@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {decision,GAP_MS} from '../scripts/browser-safety.mjs';
+const t=Date.parse('2026-11-20T03:00:00Z');
+assert.equal(GAP_MS,30000);
+assert.deepEqual(decision({},t),{allowed:true,wait_ms:0});
+assert.equal(decision({last_navigation_reserved_at:new Date(t-10000).toISOString()},t).wait_ms,20000);
+assert.equal(decision({last_navigation_reserved_at:new Date(t-40000).toISOString()},t).wait_ms,0);
+assert.equal(decision({paused:true,reason:'captcha'},t).allowed,false);
+assert.equal(decision({last_navigation_reserved_at:new Date(t+60000).toISOString()},t).allowed,false);
+console.log('6 browser-safety assertions passed (local only; no navigation or delay test against RedNote).');

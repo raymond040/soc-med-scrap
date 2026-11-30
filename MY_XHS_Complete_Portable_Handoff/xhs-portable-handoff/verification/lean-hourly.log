@@ -1,0 +1,26 @@
+PASS All 16 unchanged queries
+PASS Depth limit rejects overflow
+PASS Relative links parsed; date and likes retained
+PASS Missing metrics stay null
+PASS Unreadable card is partial
+PASS Invalid link is partial not fatal
+PASS Unverified empty is failed
+PASS Verified empty is complete
+PASS Blocked persists
+PASS Richer prior source and missing metric preserved
+PASS Relative publication anchor does not drift
+PASS General/tutorial classified: 🇲🇾华人才懂的梗
+PASS General/tutorial classified: Shopee虾皮跨境电商卖家的送货日常
+PASS General/tutorial classified: 虾皮很难找到客服？ 我来教你！！！
+PASS General/tutorial classified: Shopeepay Money+ 增加额度到 RM30K 了！
+PASS Query-only relevance requires review
+PASS Extractor includes date/likes and first12
+PASS Source hash deterministic
+PASS Checkpoint and reject replay
+PASS Exact-source translation plan deduped
+PASS Unplanned translation refused
+PASS End-to-end outputs and no repeat highlights
+PASS Workflow and exact-source translation persist
+PASS No translation work for failed empty capture
+PASS Blocked run replaces stale delta without mutating master
+25 lean-hourly regression tests passed

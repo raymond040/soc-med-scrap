@@ -1,0 +1,20 @@
+{
+  "top_level_keys": [
+    "schema",
+    "posts",
+    "issues",
+    "alerts",
+    "coverage",
+    "ingestions",
+    "audit"
+  ],
+  "collection_sizes": {
+    "posts": 232,
+    "issues": 0,
+    "alerts": 4,
+    "coverage": 31,
+    "ingestions": 4,
+    "audit": 2
+  },
+  "warning": "Historical local snapshot, not authoritative scheduled workspace"
+}

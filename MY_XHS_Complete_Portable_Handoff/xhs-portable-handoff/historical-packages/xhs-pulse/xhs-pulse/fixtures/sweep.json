@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-17T08:00:00Z",
+  "query": "Shopee MY refund",
+  "operator": "CS-demo",
+  "account_label": "approved-monitor-A",
+  "status": "partial",
+  "visible_results": 9,
+  "sort": "recency_user_confirmed",
+  "notes": "Synthetic example; only visible results, not exhaustive"
+}

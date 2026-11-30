@@ -1,0 +1,1772 @@
+{
+  "notice": "References identify historical calls, not proof a write succeeded or latest remote file contents. available_local_file does not establish byte equivalence.",
+  "paths": [
+    {
+      "path": "/workspace/output/xhs-pulse/docs/BROWSER_SAFETY.md",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_639b68a3eba3464080c52dd97bbf1c5b|fc_041ac1a71b5ea196016affca7307c487d09f9f3ed0d025fdf7",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0e342e901ff2ba450c3977fa6a3b9ac9-calls.json",
+          "tool_call_id": "call_iURNo02c69ahe1UbBnX7ma4s|fc_027f2f25997a1934016affb7b41f9c87d08bf68a917df20806",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_k9TSoE2IVmlujG60xub0gUDp|fc_021eee721816ac20016affe6a002c887d0942787a8238f2306",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_nflmCcuzy32kRWeWgMIWXcvP|fc_03edcf642e5a69bd016affc0e6473c87d0a7c06457d6533c32",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_bqb5g3UzXrxM6RStoQuDM8E9|fc_0e2342b9cd923e7e016affd8bfabd087d0aa39598cf0077d98",
+          "tool": "read"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/docs/LIVE_BROWSER_SCAN.md",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_6a453313658a491cbdc6aaa5904ba98f|fc_041ac1a71b5ea196016affca76a37087d096710b58db3aae62",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_eOKL10nGJkbHQSULMlzd946x|fc_021eee721816ac20016affe6a002b487d088456dc970b25e27",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_ed4f36c2c88e410e9daff54b531cb327|fc_03edcf642e5a69bd016affc0e9fe1487d0add5af7c92dc8e31",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_SZqBr7kAqaPKjn7AEu9b3rBS|fc_0e2342b9cd923e7e016affd8bfabc087d08f4a921190886232",
+          "tool": "read"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/scripts/pilot-health.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_ce1ec855fcbb4430b67fe98a1146ff10|fc_041ac1a71b5ea196016affca7875c887d0b0a2b94b5f423d9e",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_OMzQevOc5NRX9Kig2Xo0RwaK|fc_041ac1a71b5ea196016affce43d9b087d0801335a86d5f0d37",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0e342e901ff2ba450c3977fa6a3b9ac9-calls.json",
+          "tool_call_id": "call_k7xGO3NhKTx6Yi0nNRjEVxbw|fc_027f2f25997a1934016affb7c60dfc87d0a84a9dcbd3ccdec6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0e342e901ff2ba450c3977fa6a3b9ac9-calls.json",
+          "tool_call_id": "call_3Py8JnMCRKonV7ndLZSZWGli|fc_027f2f25997a1934016affb7d7085c87d0b4a6bd3cd6ebdf2f",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_9106fbad76e549c9aed8f00155c1110a|fc_021eee721816ac20016affe7258cc087d0832ed9d8fed04f36",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_b68182dd101f42f6afa33e8ae274a051|fc_021eee721816ac20016affe79a9c1087d0a05748d842d6a203",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_aumFS0KfbHaQgO5CE2pyVh23|fc_021eee721816ac20016affeb9b85b887d0b28da825913694f1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_228a8c4be8a34db881ca754e85df0e75|fc_03edcf642e5a69bd016affc0ec359c87d084c233e00b7ecf8d",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_gUKTsmLWIPamrZlvvYO1EPNY|fc_03edcf642e5a69bd016affc0f8afb087d0b998390248d05eab",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_0GJ1N5M0n3nWpDGBlnjWNNuC|fc_03edcf642e5a69bd016affc371360887d08c8e8714a7262583",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_d23803019804482dae423271a4d263a8|fc_03edcf642e5a69bd016affc73302a087d08052ebc0064c40b3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_66535587d1584fab98a97d825123050c|fc_03edcf642e5a69bd016affc747a26887d0bdb7a0a7bf0effd1",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_81526c9638954f6da5ad2b0e4310d803|fc_03edcf642e5a69bd016affc752e0ec87d082e6ee14d5fb15c1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_z30KnzrBpo9EIknwuDOjPJav|fc_0e2342b9cd923e7e016affd8d9114887d0921f529c3a1c63c3",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_WbTYKD8NMPwfyWY1qPvBNbOS|fc_0e2342b9cd923e7e016affd8d9115087d08c63c2012de5b6db",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_a929286ef092428bb88d78b1f0348662|fc_0e2342b9cd923e7e016affd94a264087d0a566d86d77ed97a3",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/scripts/browser-safety.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_ce1ec855fcbb4430b67fe98a1146ff10|fc_041ac1a71b5ea196016affca7875c887d0b0a2b94b5f423d9e",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_Y0rIeaWtjsF2prOcUhl6e269|fc_041ac1a71b5ea196016affcbde3c2887d090489f5740b82536",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_130d762d227a4f70883cae7d7706c43e|fc_041ac1a71b5ea196016affcc13f48887d0aa71895f005b388d",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49aa-b669-67c0-8b11-d009750d26cf:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49aa-b669-67c0-8b11-d009750d26cf:12",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49aa-b669-67c0-8b11-d009750d26cf:18",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_CBUcYoqsu7PDMeqyHms8YVM3|fc_041ac1a71b5ea196016affcc8b0efc87d0989a2e4145173054",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:7",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:13",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:19",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:25",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:31",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:37",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:43",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:49",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:55",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:61",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "programmatic:1f1e49ae-e387-6550-bba7-f679772dc9ca:67",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0e342e901ff2ba450c3977fa6a3b9ac9-calls.json",
+          "tool_call_id": "call_k7xGO3NhKTx6Yi0nNRjEVxbw|fc_027f2f25997a1934016affb7c60dfc87d0a84a9dcbd3ccdec6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0e342e901ff2ba450c3977fa6a3b9ac9-calls.json",
+          "tool_call_id": "call_3Py8JnMCRKonV7ndLZSZWGli|fc_027f2f25997a1934016affb7d7085c87d0b4a6bd3cd6ebdf2f",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_fjGRTmDnVMs1KX9WXY6nBLtH|fc_0dfdbfbd477ac2fa016afffdb07ff087d0ae0dfcbadb9d78ba",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_igzSx3gQsAQ6I55ea7RSca5s|fc_0dfdbfbd477ac2fa016afffdedbbf887d08367f5e1c577e2fb",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_2a9e9d42db6f406b84acdc8d2d1e4cce|fc_0dfdbfbd477ac2fa016afffe738ad487d08dbe91af9df58341",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b8a-ec3f-67f0-ae64-8fa1ca9e6601:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_bkqfrgJacDi3Fvu3U8ib2PO5|fc_0dfdbfbd477ac2fa016afffeee9d7c87d0853ede95900a4b67",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b90-d088-61a0-adc9-a2ee69c7d93c:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b95-6f64-69a0-b64b-17e29881365e:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b9a-042a-6180-982f-81b371446263:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b9e-c639-6d30-a293-45b13c20caff:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4ba3-0467-6590-b512-224975f2d4c5:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4ba7-471e-6fb0-9d60-b3366464c464:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bab-b714-6a50-a4e4-c5ea749b239c:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bb0-1cdd-6540-8435-4fa71ef6e608:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bb4-ba4b-69e0-8580-9b816210cd8b:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bba-d37f-6960-ab46-b6cb709d68e5:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bbf-8c76-6370-abe7-8a494c11901d:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bc3-cd32-6090-a2c9-e66b8617f183:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bc6-1a53-6e80-9307-ee7fbb28bbff:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_b68182dd101f42f6afa33e8ae274a051|fc_021eee721816ac20016affe79a9c1087d0a05748d842d6a203",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_3A1Tou8h3XTrinRrWI6Evjky|fc_021eee721816ac20016affe8c727bc87d09059af57433e1c14",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_F9NxVZjqgMobHHCdSkrZRWc8|fc_021eee721816ac20016affe94113ec87d0999ebfb0076f5110",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac0-a96f-6850-b6ae-cdd758affe1c:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac0-a96f-6850-b6ae-cdd758affe1c:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac0-a96f-6850-b6ae-cdd758affe1c:11",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac0-a96f-6850-b6ae-cdd758affe1c:16",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac0-a96f-6850-b6ae-cdd758affe1c:21",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_K5vzrbfbmWtDMpZQlEELAwTc|fc_021eee721816ac20016affe9eb41a887d09f534c03eb67f92f",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:6",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:11",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:16",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:21",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:26",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:31",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:36",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:41",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "programmatic:1f1e4ac6-f30c-6110-93c4-b88ee0b09ca0:46",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_228a8c4be8a34db881ca754e85df0e75|fc_03edcf642e5a69bd016affc0ec359c87d084c233e00b7ecf8d",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_0GJ1N5M0n3nWpDGBlnjWNNuC|fc_03edcf642e5a69bd016affc371360887d08c8e8714a7262583",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_a0266261b49d49efa1563da672170dd8|fc_03edcf642e5a69bd016affc4cd633887d095814c33500bf53e",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_gszGhk9q7JIer0Oh2126R5Lz|fc_03edcf642e5a69bd016affc51c56c087d0bde71494efa294e7",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:10",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:16",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:22",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:28",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:34",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:40",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:46",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:52",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:58",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:64",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:70",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:76",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:82",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "programmatic:1f1e4968-2852-6ff0-965a-4e84ddc0b57d:88",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_54eb654ea3fb46edb8315302fa34a2a6|fc_0efabac92b7ca0c5016b0011c10be087d09bb341715d8fd92d",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_ZDbVdQQ8wybHunBN2AAJt3sa|fc_0efabac92b7ca0c5016b0011f27a6c87d0a312c7096a788575",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_6ba53e724bcc46dd99e2fd13e06590f0|fc_0efabac92b7ca0c5016b001243e7f087d0a4a64d1c30488137",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_qEZWggdaUfugjoBwnwEeAXTY|fc_0efabac92b7ca0c5016b0012c96d2887d0a7e47666ce87436a",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_eba5f0fcf98c4885989ccaaaa111ff91|fc_0efabac92b7ca0c5016b001316384887d0b1758cd3247dd53c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c4f-69f1-6620-822f-ccd2333802dc:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_xIg4LH5so9V9RuhLYdvj0CHr|fc_0efabac92b7ca0c5016b00135d76fc87d0ad9a6b59cd53abba",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c52-1721-6190-83b4-631956e27d33:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_6b2a6972bcbf4a0c80a425dceae6a6b8|fc_0efabac92b7ca0c5016b001389f64087d0bf2a8c9fce7dcfc6",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c53-c3fa-6410-9521-fecca42b020b:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_WbA7dnLSF8B5kqtj4a7Xz4Cj|fc_0efabac92b7ca0c5016b0013b4190087d0a64fab43b7810966",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c55-58f7-6030-8693-b2a75c2cd30c:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_7fbc25c066ec4fa397e4589be717214e|fc_0efabac92b7ca0c5016b0013db399087d094f1aa12cd46929c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c56-c932-6970-ad30-d22489a85b50:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_jKGBviwPpD6Go0zhrNQYkrvi|fc_0efabac92b7ca0c5016b001403236c87d0afdc3166b9a6c43d",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c58-4661-6990-8003-44ff2ef5f146:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_525af58ebe43419493879e82e6b75ee3|fc_0efabac92b7ca0c5016b0014934c8487d08e35d3927cf71f6c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c5d-e9f7-6b40-b2c4-812b99daf5ce:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_27809900c9a146f0b3bff63627bac470|fc_0efabac92b7ca0c5016b001520827087d0bf2ae120ea5e0b31",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c63-3827-6040-a52f-09c9001227e0:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_f79b43b04d1e4866a57b5abff39406f2|fc_0efabac92b7ca0c5016b0015ad2f1087d0a54f08b687858924",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c68-63bf-6590-99a8-189d0360e7d7:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_55b28de0596946fa94056c361a6dd776|fc_0efabac92b7ca0c5016b00162e0da087d0b5e3b296874a3401",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c6d-2b5b-6fa0-b97b-73ae320d9e9c:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_F911ik48NxxwgIVPuwjc0y3z|fc_0efabac92b7ca0c5016b0016bc7c1487d0808c38291bde0777",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c72-91a2-6480-a3b5-20cefc8fc5df:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_2b327c85b23d42d6b61e1f187699ce3d|fc_0efabac92b7ca0c5016b0017439e3887d098c82042b66b3f09",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c77-884f-6400-8240-63e319fe9c39:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_WbTYKD8NMPwfyWY1qPvBNbOS|fc_0e2342b9cd923e7e016affd8d9115087d08c63c2012de5b6db",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/scripts/start-jitter.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_373531bfea2143aa9a55b59022df707a|fc_041ac1a71b5ea196016affca87320887d0be7be17bf0176ee3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_a6f087ef54e04f468b4c6657e5539de8|fc_021eee721816ac20016affe79ddc6c87d082265e08e8015466",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_e87fb27005554dfc939a4202865dce0e|fc_021eee721816ac20016affe7b040bc87d09caad44272788bb5",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_UTjHlVz9qGDYru06OCj56wa1|fc_03edcf642e5a69bd016affc10a5c6487d0ae2ad6b2aced63b1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_11a5b846751b4c9e911442478b6e702b|fc_03edcf642e5a69bd016affc11d130487d0918d5f544463354d",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_0GJ1N5M0n3nWpDGBlnjWNNuC|fc_03edcf642e5a69bd016affc371360887d08c8e8714a7262583",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_0B7jy1SnHK9RtZ6Rni5nnYGU|fc_0e2342b9cd923e7e016affd8f43ad487d0b28973e2b5e5501e",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/src/io.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_373531bfea2143aa9a55b59022df707a|fc_041ac1a71b5ea196016affca87320887d0be7be17bf0176ee3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_5Jcx8YS4EQQwZpJUPx9Y9L90|fc_041ac1a71b5ea196016affcc06554887d080d67f560e8d3bbc",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_33b7b10ba7cb432eb1398c6865efc022|fc_041ac1a71b5ea196016affce19f05487d0aae5e132cd9bdcd3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_a8590356b89945a89fe4108d3749a9d7|fc_041ac1a71b5ea196016affce34c03887d0aec97b307c7d3bcd",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_4a3be5977d74484d97346a019227ca19|fc_041ac1a71b5ea196016affce6a840087d08371f093655b2ee1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_a6f817c699f7441ab9582cd921a44226|fc_021eee721816ac20016affe7258cc087d0b74c7f11dffb9e8c",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_e87fb27005554dfc939a4202865dce0e|fc_021eee721816ac20016affe7b040bc87d09caad44272788bb5",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_3A1Tou8h3XTrinRrWI6Evjky|fc_021eee721816ac20016affe8c727bc87d09059af57433e1c14",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_a93898a0cd8e44aeb08c9180be8db156|fc_021eee721816ac20016affe909726887d0bee13bc0b5e293e4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_542efd39647c40459f9b52b92531accc|fc_021eee721816ac20016affeb4d5c2087d0a42d149467dd794a",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_nyqdMMVPKAtscOeZ8mHMADS7|fc_021eee721816ac20016affeb695bac87d0be1304bb2e58b95d",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_djwD4IlB4aW01PTheY4AsWIV|fc_021eee721816ac20016affeb7fec2087d0acfe7486dd140288",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_aumFS0KfbHaQgO5CE2pyVh23|fc_021eee721816ac20016affeb9b85b887d0b28da825913694f1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_UieOGLZxjitw5VD0K36qf6qP|fc_021eee721816ac20016affebc8be8c87d091688b018c4bfe68",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_d96740d398c44c8b9a55a1a3a38e6e54|fc_03edcf642e5a69bd016affc6f6e76c87d0bb19ac89d402a6b2",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_26839170c54f4d4ea0d92f9bf7e098e7|fc_03edcf642e5a69bd016affc717384087d0acb785dee423ec36",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_d23803019804482dae423271a4d263a8|fc_03edcf642e5a69bd016affc73302a087d08052ebc0064c40b3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_81526c9638954f6da5ad2b0e4310d803|fc_03edcf642e5a69bd016affc752e0ec87d082e6ee14d5fb15c1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_70YwDnhJe2Lj1acLixqVLNIP|fc_03edcf642e5a69bd016affc785c9b087d092b6b0b562a0c7aa",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_dTxxq4j7UkJsArNHwHjbwHRW|fc_0e2342b9cd923e7e016affd8d9114087d08e7feaccb91354a6",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_0B7jy1SnHK9RtZ6Rni5nnYGU|fc_0e2342b9cd923e7e016affd8f43ad487d0b28973e2b5e5501e",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_6vJmWH7Kh9GesvC8isqwtTWC|fc_0e2342b9cd923e7e016affd9165a2c87d088eaa81d23752c88",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_a929286ef092428bb88d78b1f0348662|fc_0e2342b9cd923e7e016affd94a264087d0a566d86d77ed97a3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_f2d0f04567724e269ab04406539489c4|fc_0e2342b9cd923e7e016affd960d16c87d0bea9f23b6e215a76",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/src/cli.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_8boJyYV3ZyiyF4SavILXYTmG|fc_041ac1a71b5ea196016affcbd8d2bc87d0be1098750d442673",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_a8590356b89945a89fe4108d3749a9d7|fc_041ac1a71b5ea196016affce34c03887d0aec97b307c7d3bcd",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_t55EV5mFV42mSA14mOaDvybk|fc_021eee721816ac20016affe778b93487d0913091f77bde6ff2",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_nyqdMMVPKAtscOeZ8mHMADS7|fc_021eee721816ac20016affeb695bac87d0be1304bb2e58b95d",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_aumFS0KfbHaQgO5CE2pyVh23|fc_021eee721816ac20016affeb9b85b887d0b28da825913694f1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_d5ce945916d8481794beec83e1fef0db|fc_03edcf642e5a69bd016affc105230087d0a122ef2f52f3b701",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_d23803019804482dae423271a4d263a8|fc_03edcf642e5a69bd016affc73302a087d08052ebc0064c40b3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_ujerdsw26oaDIfhqb18kwyQ0|fc_0e2342b9cd923e7e016affd8ef065087d0aa1ac1b3a0ee70cd",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_a929286ef092428bb88d78b1f0348662|fc_0e2342b9cd923e7e016affd94a264087d0a566d86d77ed97a3",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/src/core.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_3be0e02688d84307934c60afdb79af2e|fc_041ac1a71b5ea196016affcbfc705887d0a1cd908bd308f4a2",
+          "tool": "grep"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_BRzlCSCebw6rwPAGnObzJahI|fc_041ac1a71b5ea196016affcdfa8d0487d0bca954a9edd968c7",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_33b7b10ba7cb432eb1398c6865efc022|fc_041ac1a71b5ea196016affce19f05487d0aae5e132cd9bdcd3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_5b460530151f446cb9e58cacce08a4d2|fc_041ac1a71b5ea196016affce5202f887d08613da5da797a2dc",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_4a3be5977d74484d97346a019227ca19|fc_041ac1a71b5ea196016affce6a840087d08371f093655b2ee1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_60ece1a1ae0a4dac85407a87c0db7b0e|fc_021eee721816ac20016affe79ddc6c87d0bdf3494c59941cdd",
+          "tool": "grep"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_qWkp7nCdgzRgMPNV073O3OzJ|fc_021eee721816ac20016affe8c727a487d0a5a6feb2151304ee",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_6a5d84cda4c94601837c2d6a3275c4c4|fc_021eee721816ac20016affe90166c887d0b231163c65f5e78e",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_q0cuMKEfULP6w2PrsDYIew8D|fc_021eee721816ac20016affe91722e487d0a215fddc03551a81",
+          "tool": "edit"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_Ox0ZAPeEyKh8PWMsseYcNxud|fc_021eee721816ac20016affeb2a6ee487d0ba774b4c23380d22",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_542efd39647c40459f9b52b92531accc|fc_021eee721816ac20016affeb4d5c2087d0a42d149467dd794a",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_djwD4IlB4aW01PTheY4AsWIV|fc_021eee721816ac20016affeb7fec2087d0acfe7486dd140288",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_UieOGLZxjitw5VD0K36qf6qP|fc_021eee721816ac20016affebc8be8c87d091688b018c4bfe68",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_e8ffd78bdb884b7a8941b9624ecebb90|fc_03edcf642e5a69bd016affc6f4e0f487d0b9c0b9115619e229",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_a4190a2b9008466f9a9c043a3cbafac2|fc_03edcf642e5a69bd016affc6fd813487d0ab6ebd06904d4913",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_26839170c54f4d4ea0d92f9bf7e098e7|fc_03edcf642e5a69bd016affc717384087d0acb785dee423ec36",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_d23803019804482dae423271a4d263a8|fc_03edcf642e5a69bd016affc73302a087d08052ebc0064c40b3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_niZmeeWgt5uC5T2IIElSSc4k|fc_03edcf642e5a69bd016affc76eaa2087d0b85917db6141c11c",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/scripts/reconcile.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_nQl00aO8il8xdtGWDrmshe9k|fc_041ac1a71b5ea196016affcdfa8d1487d09713e90348be713c",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_OMzQevOc5NRX9Kig2Xo0RwaK|fc_041ac1a71b5ea196016affce43d9b087d0801335a86d5f0d37",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_jHgO6crak8jw7ZbiR2zrLm1E|fc_021eee721816ac20016affe778b93c87d08fc081bc77d52d04",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_aumFS0KfbHaQgO5CE2pyVh23|fc_021eee721816ac20016affeb9b85b887d0b28da825913694f1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_gUKTsmLWIPamrZlvvYO1EPNY|fc_03edcf642e5a69bd016affc0f8afb087d0b998390248d05eab",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_1aa518b4440a4e9b85caa97b16fdd1cf|fc_03edcf642e5a69bd016affc6f6e76c87d0bc9fce466388c3a5",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_d23803019804482dae423271a4d263a8|fc_03edcf642e5a69bd016affc73302a087d08052ebc0064c40b3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_81526c9638954f6da5ad2b0e4310d803|fc_03edcf642e5a69bd016affc752e0ec87d082e6ee14d5fb15c1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_ISZ0gFp97fg20lFyhOm2oJTO|fc_0e2342b9cd923e7e016affd8ef064887d0b9de604084ea9764",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_a929286ef092428bb88d78b1f0348662|fc_0e2342b9cd923e7e016affd94a264087d0a566d86d77ed97a3",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/config/policy.js",
+      "available_local_file": false,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-0673ce6b96dfd66ec1530975608a7532-calls.json",
+          "tool_call_id": "call_33b7b10ba7cb432eb1398c6865efc022|fc_041ac1a71b5ea196016affce19f05487d0aae5e132cd9bdcd3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_542efd39647c40459f9b52b92531accc|fc_021eee721816ac20016affeb4d5c2087d0a42d149467dd794a",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_26839170c54f4d4ea0d92f9bf7e098e7|fc_03edcf642e5a69bd016affc717384087d0acb785dee423ec36",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/docs/LEAN_HOURLY.md",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-26c8bb729e0f7a62527a6f88fc6ac423-calls.json",
+          "tool_call_id": "call_c2a4b49870e64269a4ff526634b3abeb|fc_09f0b966428dc14b016b0002b52f3087d09c29b0fca9c9585d",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_171cdcc492cb4d4e868f5df04213d1a3|fc_0dfdbfbd477ac2fa016afff4a47bc487d09cc84e96e1473639",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_37ff5af1b5fa4fde8868188f14a92eb9|fc_0dfdbfbd477ac2fa016afff8f59a2887d08975376bffd50bee",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_d4f0719ced65493eabb797ca7f90a657|fc_0efabac92b7ca0c5016b0010c36bf887d097715e8c878bd877",
+          "tool": "read"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/scripts/lean-hourly.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-26c8bb729e0f7a62527a6f88fc6ac423-calls.json",
+          "tool_call_id": "call_ab109a8088484c5582ea4601d6301ee9|fc_09f0b966428dc14b016b0002bba4f887d0bcc845bb3d47081d",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-26c8bb729e0f7a62527a6f88fc6ac423-calls.json",
+          "tool_call_id": "call_5e0a9dd8eeb341d8a3177768bb9a6537|fc_09f0b966428dc14b016b0002eb812c87d098e805ea12577db3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-26c8bb729e0f7a62527a6f88fc6ac423-calls.json",
+          "tool_call_id": "call_Eg6eDEnWWEL2c6WqXqgqJ86z|fc_09f0b966428dc14b016b000320318487d0a14591ff3d8f3a48",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_lnuQy4EYsM1R9hDpTnGElpi2|fc_0dfdbfbd477ac2fa016afff8fa92d887d08fd0ad4ce4b1b154",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_QtKZ8KVwBUZ36tqYwXrDwTct|fc_0dfdbfbd477ac2fa016afffb5948a887d0b09573336f08e580",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_1qvrqOFOsFnoZMnPFxUNV0s5|fc_0dfdbfbd477ac2fa016afffb6a51c087d0be713c0d879c8232",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_wknCJzBTKdqxkSww7RQim1W7|fc_0dfdbfbd477ac2fa016afffb9c79a087d0943dc60763b75d71",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_igzSx3gQsAQ6I55ea7RSca5s|fc_0dfdbfbd477ac2fa016afffdedbbf887d08367f5e1c577e2fb",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_2a9e9d42db6f406b84acdc8d2d1e4cce|fc_0dfdbfbd477ac2fa016afffe738ad487d08dbe91af9df58341",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b8a-ec3f-67f0-ae64-8fa1ca9e6601:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_bkqfrgJacDi3Fvu3U8ib2PO5|fc_0dfdbfbd477ac2fa016afffeee9d7c87d0853ede95900a4b67",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b90-d088-61a0-adc9-a2ee69c7d93c:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b95-6f64-69a0-b64b-17e29881365e:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b9a-042a-6180-982f-81b371446263:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b9e-c639-6d30-a293-45b13c20caff:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4ba3-0467-6590-b512-224975f2d4c5:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4ba7-471e-6fb0-9d60-b3366464c464:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bab-b714-6a50-a4e4-c5ea749b239c:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bb0-1cdd-6540-8435-4fa71ef6e608:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bb4-ba4b-69e0-8580-9b816210cd8b:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bba-d37f-6960-ab46-b6cb709d68e5:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bbf-8c76-6370-abe7-8a494c11901d:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bc3-cd32-6090-a2c9-e66b8617f183:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bc6-1a53-6e80-9307-ee7fbb28bbff:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bc7-f1c6-6d30-8288-96b5926c202c:4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_CXDzV2CfDAzCqRdeHbAabeNH|fc_0dfdbfbd477ac2fa016b0004ff0cd487d09aca0107046c4a8d",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_9ec13e3b387c47e6acfcc8301f835745|fc_0dfdbfbd477ac2fa016b00051416e087d08d93a5e54482ab21",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_8534393360f241fd8369a7702eab7e0b|fc_0efabac92b7ca0c5016b0010c7f0ec87d089d618dd1f07768f",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_a510fd1082124443a785b9491a2c90de|fc_0efabac92b7ca0c5016b0010e5013887d0b691ca72125c5381",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_ZDbVdQQ8wybHunBN2AAJt3sa|fc_0efabac92b7ca0c5016b0011f27a6c87d0a312c7096a788575",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_6ba53e724bcc46dd99e2fd13e06590f0|fc_0efabac92b7ca0c5016b001243e7f087d0a4a64d1c30488137",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_qEZWggdaUfugjoBwnwEeAXTY|fc_0efabac92b7ca0c5016b0012c96d2887d0a7e47666ce87436a",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_eba5f0fcf98c4885989ccaaaa111ff91|fc_0efabac92b7ca0c5016b001316384887d0b1758cd3247dd53c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c4f-69f1-6620-822f-ccd2333802dc:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_xIg4LH5so9V9RuhLYdvj0CHr|fc_0efabac92b7ca0c5016b00135d76fc87d0ad9a6b59cd53abba",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c52-1721-6190-83b4-631956e27d33:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_6b2a6972bcbf4a0c80a425dceae6a6b8|fc_0efabac92b7ca0c5016b001389f64087d0bf2a8c9fce7dcfc6",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c53-c3fa-6410-9521-fecca42b020b:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_WbA7dnLSF8B5kqtj4a7Xz4Cj|fc_0efabac92b7ca0c5016b0013b4190087d0a64fab43b7810966",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c55-58f7-6030-8693-b2a75c2cd30c:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_7fbc25c066ec4fa397e4589be717214e|fc_0efabac92b7ca0c5016b0013db399087d094f1aa12cd46929c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c56-c932-6970-ad30-d22489a85b50:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_jKGBviwPpD6Go0zhrNQYkrvi|fc_0efabac92b7ca0c5016b001403236c87d0afdc3166b9a6c43d",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c58-4661-6990-8003-44ff2ef5f146:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_525af58ebe43419493879e82e6b75ee3|fc_0efabac92b7ca0c5016b0014934c8487d08e35d3927cf71f6c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c5d-e9f7-6b40-b2c4-812b99daf5ce:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_27809900c9a146f0b3bff63627bac470|fc_0efabac92b7ca0c5016b001520827087d0bf2ae120ea5e0b31",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c63-3827-6040-a52f-09c9001227e0:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_f79b43b04d1e4866a57b5abff39406f2|fc_0efabac92b7ca0c5016b0015ad2f1087d0a54f08b687858924",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c68-63bf-6590-99a8-189d0360e7d7:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_55b28de0596946fa94056c361a6dd776|fc_0efabac92b7ca0c5016b00162e0da087d0b5e3b296874a3401",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c6d-2b5b-6fa0-b97b-73ae320d9e9c:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_F911ik48NxxwgIVPuwjc0y3z|fc_0efabac92b7ca0c5016b0016bc7c1487d0808c38291bde0777",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c72-91a2-6480-a3b5-20cefc8fc5df:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_2b327c85b23d42d6b61e1f187699ce3d|fc_0efabac92b7ca0c5016b0017439e3887d098c82042b66b3f09",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c77-884f-6400-8240-63e319fe9c39:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_1ebb418092184be1b7db5b72e76f9d88|fc_0efabac92b7ca0c5016b0017c7192887d0b465e76d0a0c0651",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_cc72ca718f3f43ba902f1159dd47b9c4|fc_0efabac92b7ca0c5016b0017e4640087d084505b7078ffe96b",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/tests/start-jitter.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_xCqNjsbfvh54j2JtIokVrJae|fc_0dfdbfbd477ac2fa016afffb60e3f087d08c693391ffedde95",
+          "tool": "read"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/tests/lean-hourly.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_yRsuSx1Yx4keixx3VoUfCxtI|fc_0dfdbfbd477ac2fa016afffb60e40487d0aad9a4ce5414ac32",
+          "tool": "read"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/src/browser-extractor.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_21vghWYApdM3qm6X4Xp0UBig|fc_0dfdbfbd477ac2fa016afffd959cb487d0963a1076621fedfd",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "call_bkqfrgJacDi3Fvu3U8ib2PO5|fc_0dfdbfbd477ac2fa016afffeee9d7c87d0853ede95900a4b67",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b90-d088-61a0-adc9-a2ee69c7d93c:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b95-6f64-69a0-b64b-17e29881365e:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b9a-042a-6180-982f-81b371446263:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4b9e-c639-6d30-a293-45b13c20caff:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4ba3-0467-6590-b512-224975f2d4c5:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4ba7-471e-6fb0-9d60-b3366464c464:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bab-b714-6a50-a4e4-c5ea749b239c:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bb0-1cdd-6540-8435-4fa71ef6e608:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bb4-ba4b-69e0-8580-9b816210cd8b:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bba-d37f-6960-ab46-b6cb709d68e5:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bbf-8c76-6370-abe7-8a494c11901d:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bc3-cd32-6090-a2c9-e66b8617f183:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bc6-1a53-6e80-9307-ee7fbb28bbff:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3b7a402b8c757664d4a9b8f4ae413ec7-calls.json",
+          "tool_call_id": "programmatic:1f1e4bc7-f1c6-6d30-8288-96b5926c202c:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_960069eb946248f1811888d0a2104277|fc_0efabac92b7ca0c5016b0011a92a8487d0b0eb071d282f2b36",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_45958f2b6fb8421face3d4b3ab02c732|fc_0efabac92b7ca0c5016b0012e8732c87d0a1f9bfbcf1991e8c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c4d-c020-6980-9bda-6fd140b81151:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_eba5f0fcf98c4885989ccaaaa111ff91|fc_0efabac92b7ca0c5016b001316384887d0b1758cd3247dd53c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c4f-69f1-6620-822f-ccd2333802dc:1",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_1aeb380a25e84bba8124d95abd25b173|fc_0efabac92b7ca0c5016b0013387c8487d084e21030697b28b7",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c50-b55d-6220-a2a4-2d9b3cd31137:2",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_xIg4LH5so9V9RuhLYdvj0CHr|fc_0efabac92b7ca0c5016b00135d76fc87d0ad9a6b59cd53abba",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c52-1721-6190-83b4-631956e27d33:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_6b2a6972bcbf4a0c80a425dceae6a6b8|fc_0efabac92b7ca0c5016b001389f64087d0bf2a8c9fce7dcfc6",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c53-c3fa-6410-9521-fecca42b020b:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_WbA7dnLSF8B5kqtj4a7Xz4Cj|fc_0efabac92b7ca0c5016b0013b4190087d0a64fab43b7810966",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c55-58f7-6030-8693-b2a75c2cd30c:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_7fbc25c066ec4fa397e4589be717214e|fc_0efabac92b7ca0c5016b0013db399087d094f1aa12cd46929c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c56-c932-6970-ad30-d22489a85b50:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_jKGBviwPpD6Go0zhrNQYkrvi|fc_0efabac92b7ca0c5016b001403236c87d0afdc3166b9a6c43d",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c58-4661-6990-8003-44ff2ef5f146:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_525af58ebe43419493879e82e6b75ee3|fc_0efabac92b7ca0c5016b0014934c8487d08e35d3927cf71f6c",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c5d-e9f7-6b40-b2c4-812b99daf5ce:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_27809900c9a146f0b3bff63627bac470|fc_0efabac92b7ca0c5016b001520827087d0bf2ae120ea5e0b31",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c63-3827-6040-a52f-09c9001227e0:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_f79b43b04d1e4866a57b5abff39406f2|fc_0efabac92b7ca0c5016b0015ad2f1087d0a54f08b687858924",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c68-63bf-6590-99a8-189d0360e7d7:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_55b28de0596946fa94056c361a6dd776|fc_0efabac92b7ca0c5016b00162e0da087d0b5e3b296874a3401",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c6d-2b5b-6fa0-b97b-73ae320d9e9c:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_F911ik48NxxwgIVPuwjc0y3z|fc_0efabac92b7ca0c5016b0016bc7c1487d0808c38291bde0777",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c72-91a2-6480-a3b5-20cefc8fc5df:3",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "call_2b327c85b23d42d6b61e1f187699ce3d|fc_0efabac92b7ca0c5016b0017439e3887d098c82042b66b3f09",
+          "tool": "local_javascript"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-55d2e47f3ff290a46c86e14a98a0b9a0-calls.json",
+          "tool_call_id": "programmatic:1f1e4c77-884f-6400-8240-63e319fe9c39:3",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/tests/run-delta.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_BGKPRAu6p5yupFyK1chVhgHY|fc_021eee721816ac20016affe778b91887d0a39a21b96b3e60c7",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_UW3yRzCN5mshPVeStmahypLU|fc_0e2342b9cd923e7e016affd8bfabe087d09287f531a6299b6c",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/tests/run.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_MU4uj6HFaTGTr8X6ZLO3q35s|fc_021eee721816ac20016affe778b92c87d0aee7d605356e5aa4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_UW3yRzCN5mshPVeStmahypLU|fc_0e2342b9cd923e7e016affd8bfabe087d09287f531a6299b6c",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_4ff86f6e5d9f4af1bac53a2245f636af|fc_0e2342b9cd923e7e016affd90d747c87d0ba95bec6439dd7c7",
+          "tool": "read"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/src/run-delta.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_a93898a0cd8e44aeb08c9180be8db156|fc_021eee721816ac20016affe909726887d0bee13bc0b5e293e4",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_djwD4IlB4aW01PTheY4AsWIV|fc_021eee721816ac20016affeb7fec2087d0acfe7486dd140288",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_eYfQKvWSK1uv3vYEqxzjHI1B|fc_0e2342b9cd923e7e016affd8ef063c87d0b42a9606887d94ed",
+          "tool": "read"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_26o1Y7y7Qnir2U0vMHFTS3wg|fc_0e2342b9cd923e7e016affd93da15087d0a25a15eaed891485",
+          "tool": "bash"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/src/capture-fields.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_yI5iEOOEOMAF06V5MvpOe0Tx|fc_021eee721816ac20016affeb2a6ecc87d0916eb16c0a9faf44",
+          "tool": "read"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/scripts/cycle.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_M9818dlxluhg1X87uCXgf1se|fc_021eee721816ac20016affeb2a6ed887d0bd3ed7939e23818d",
+          "tool": "read"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/src/report.mjs",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-3c6184c468243bd04f5c7b98f3dd545e-calls.json",
+          "tool_call_id": "call_c058902c04514388a5e7dbf8eabcc906|fc_021eee721816ac20016affebbed96c87d0b073fcecd5af710f",
+          "tool": "grep"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-494874fd990276ee9e384d4b9bb7abf4-calls.json",
+          "tool_call_id": "call_O0GDd7AtCAhYLbnJIdLq8IS8|fc_03edcf642e5a69bd016affc76eaa0887d0be6cc4e4ba3636a4",
+          "tool": "grep"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_7941d8a33ec54e8385d21266ceb6fffd|fc_0e2342b9cd923e7e016affd90d747c87d0b26585b9af6dfd66",
+          "tool": "grep"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/output/xhs-pulse/extension/capture.js",
+      "available_local_file": true,
+      "calls": [
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_6vJmWH7Kh9GesvC8isqwtTWC|fc_0e2342b9cd923e7e016affd9165a2c87d088eaa81d23752c88",
+          "tool": "bash"
+        },
+        {
+          "file": "history/extracted-tool-calls/session-history-5d016b5f0c395692197a14cb8406bfb5-calls.json",
+          "tool_call_id": "call_f2d0f04567724e269ab04406539489c4|fc_0e2342b9cd923e7e016affd960d16c87d0bea9f23b6e215a76",
+          "tool": "bash"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+PASS canonical note identity ignores signed query and aliases
+PASS canonical rejects foreign host, credentials, non-note and JS URL
+PASS short links explicitly remain unresolved, no network calls
+PASS Chinese/English compact counts parse and unknown stays null
+PASS strict timestamps preserve precision and reject relative/day-only/rolled dates
+PASS no publication timestamp inferred from note ID
+PASS historical data with no collector timestamp is marked as import
+PASS future observation blocked
+PASS Chinese complaint triaged
+PASS Malay complaint triaged
+PASS tribunal complaint low engagement gets P1
+PASS Dyson/Forrest pattern not silenced by refund paid
+PASS safety allegation P0 independent of reach
+PASS promotional high engagement not automatically P1
+PASS mixed promotional + legal complaint never suppressed
+PASS unknown market not assumed MY
+PASS SG marker routed for market validation, not discarded
+PASS image OCR text participates in risk rules
+PASS missing all text fails closed
+PASS batch validation is atomic before changing state
+PASS backfill scores without alert flood or live SLA
+PASS repeat identical live batch is idempotent and alert not duplicated
+PASS cross-domain duplicates one note not two
+PASS higher risk content generates escalation draft and shortens SLA
+PASS engagement growth computed only from comparable timestamped observations
+PASS out-of-order older batch cannot overwrite fresh note
+PASS coverage zero without explicit confirmation fails
+PASS coverage blocked, partial, completed separately counted and deduped
+PASS closure requires owner and evidence
+PASS workflow acknowledgment audit and closure are retained on reingest
+PASS new risk content reopens closed note
+PASS CSV multiline escaped quotes and BOM round trip
+PASS CSV export prevents formula injection
+PASS state lock prevents concurrent mutation
+PASS dashboard escapes injected markup and has no remote scripts
+PASS backfill does not create emerging-issue spike
+PASS distinct live observed notes create topic candidate not proven incident
+PASS approved feed gate and direct XHS endpoints refused
+PASS bounded feed pagination completes every page
+PASS feed repeated cursor and partial cap fail without partial result
+PASS feed transport HTML and business errors not treated as empty success
+PASS AI egress off by default
+PASS AI unsupported evidence and priority downgrade guarded
+PASS capture selected-text mode exports note only without private state
+PASS capture zero visible notes fails closed
+{"at":"2026-11-17T08:00:00.000Z","mode":"live","input":1,"created":1,"updated":0,"duplicates":0,"queued":1}
+{"at":"2026-11-17T08:00:00.000Z","mode":"live","input":1,"created":0,"updated":0,"duplicates":1,"queued":0}
+{"drafts":1,"path":"/tmp/pulse-test-iJHdla/outbox.json"}
+PASS CLI actual ingest/report/readback without spawning native programs
+PASS Sheets response adapter chooses XHS, preserves original headers
+PASS safety idioms and translated exaggerations do not become P0
+PASS real injury and privacy evidence still trigger P0
+PASS issue register requires owner, human case links, and outcome evidence
+PASS known issue topic is labelled known rather than a novel root cause
+PASS source-health warning is not cleared by historical backfill
+PASS unchanged backfill rows remain baseline when later polled live
+PASS flat observations refresh growth baseline before sudden spike
+PASS non-MY content is retained with explicit handoff caveat
+PASS future deployment and pre-deployment outcome checks cannot verify a fix
+PASS expanded bank includes standalone brands and all English/Chinese issue phrases with Shopee
+PASS expanded queries and identifiers are unique with no blank searches
+PASS query generator reproducibly retains existing local query references
+{"queries":716,"out":"/tmp/pulse-test-iJHdla/expanded-plan","note":"Plan only; not proof searches were run"}
+PASS CLI plan exports all candidates and their category without executing searches
+PASS all 15 requested exact phrases lead the plan in user order
+PASS every requested seed has Malay and simplified/traditional Chinese variants
+PASS full search bank is English first, then Malay, then Chinese
+PASS RedNote localized discovery URLs deduplicate to XHS note identity
+PASS approved feed applies bounded pauses between pages only
+PASS feed pacing rejects unsafe bounds before network
+PASS authentication/access/rate-limit failures stop after one request with no retries
+PASS 429 exposes provider Retry-After for operator review without retrying
+PASS RedNote title capture uses encoded same-platform search and unverified direct link
+PASS body imports prefer original query while untrusted URLs cannot become links
+PASS social summary counts inclusive 20-like threshold and explicit actions without inventing statuses
+PASS social summary uses publication day in MYT not observation date, and rejects invalid dates
+PASS social summary empty data shows unknowns and renders before detailed queue without copying screenshot totals
+PASS new-post bilingual table escapes source content and leaves absent actions unknown
+PASS visible publication labels preserve missing year and approximate time without invented timestamps
+PASS yesterday clock labels resolve only calendar day with explicit verified browser offset
+PASS publication metadata refresh is not dropped as duplicate when likes/text stay same
+PASS recent relative candidates are displayed separately from date-confirmed new counts
+PASS yesterday 16:14 normalizes to an unambiguous year-month-day 24-hour MYT clock
+PASS elapsed minutes calculate approximate clock from the record capture time, not report time
+PASS missing year uses explicit opt-in assumption and rolls back a future month/day
+PASS invalid relative clocks are never normalised into valid time
+PASS English enrichment is bound to exact original text and survives metric-only changes
+PASS English translations and readable dates appear in cards and CSV, with original retained
+PASS compact publication shows only date/time and estimate symbol while retaining evidence in tooltip
+PASS handling differentiates explicit complaint and generic ambiguous title
+PASS handling does not suppress a complaint just because promotional language is present
+PASS handling excludes stock-market SPX and obvious promotional content from CS queue
+PASS handling distinguishes tutorials and other-platform disputes from a Shopee complaint
+PASS detailed cards put original title first with smaller translation and labelled missing engagement
+PASS handling suggestions never fabricate recorded CCS or SME actions
+PASS mixed tutorial risk and explicit help are not silently dismissed
+{"tests":92,"passed":92,"failed":0,"note":"Local tests, mocked external connectors, and synthetic browser fixture only; not live XHS/Chrome/API validation"}

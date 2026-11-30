@@ -1,0 +1,30 @@
+{
+  "queries_completed": 15,
+  "queries": [
+    "Shopee Malaysia",
+    "Shopee MY",
+    "Shopee scam",
+    "Shopee refund",
+    "Shopee seller",
+    "Shopee delivery",
+    "Shopee customer service",
+    "Shopee complaint",
+    "Shopeepay",
+    "SPX",
+    "SPX express",
+    "Shopeekpdn",
+    "Shopee escalation",
+    "Shopeemalaysia TTPM",
+    "ttpm"
+  ],
+  "card_observations": 170,
+  "records_with_titles": 165,
+  "missing_titles": 5,
+  "distinct_note_ids": 143,
+  "likes_numeric_observations": 162,
+  "publication_labels": 165,
+  "resolvable_calendar_date_observations": 17,
+  "exact_publication_timestamps": 0,
+  "start": "2026-11-18T01:58:27.770Z",
+  "end": "2026-11-18T02:02:10.593Z"
+}

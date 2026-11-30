@@ -1,0 +1,24 @@
+PASS Relative URL safely resolves and strips signed parameters
+PASS Absolute URL resolves
+PASS Protocol-relative URL resolves
+PASS Invalid and foreign URLs excluded, not page-fatal
+PASS Known unchanged post not a fresh highlight
+PASS Multiple queries produce one ID
+PASS New ID is discovery, not newly published
+PASS Small like increase suppressed
+PASS Material likes delta shown with prior capture time
+PASS Missing fresh count does not reuse retained metric
+PASS Previously missing count is enrichment only
+PASS Same-scope title change is explicit
+PASS Different capture scope not a content change
+PASS Policy version change not a risk escalation
+PASS Supported priority increase is a change
+PASS Workflow-only edits not a fresh signal
+PASS Outside-run observations rejected
+PASS Missing ingestion rejected
+PASS Invalid coverage rejected
+PASS Complete versus blocked statuses accurate
+PASS Unchanged title absent from fresh HTML
+PASS HTML escape protects original content
+PASS No baseline banner honest
+23 run-delta / URL regression tests passed

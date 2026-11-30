@@ -1,0 +1,6 @@
+{
+  "name":"xhs-pulse","version":"0.1.0","private":true,"type":"module",
+  "description":"Evidence-first XHS monitoring and triage pilot; no private API or anti-bot bypass",
+  "engines":{"node":">=18"},
+  "scripts":{"test":"node tests/run.mjs","demo":"node src/cli.mjs ingest --input fixtures/demo.json --state .local/state.json --out .local/report","plan":"node src/cli.mjs plan --out .local/plan"}
+}
