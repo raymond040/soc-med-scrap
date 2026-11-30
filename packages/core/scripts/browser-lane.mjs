@@ -22,11 +22,17 @@ export function pageTimestamp(v){
  return m?m[1]+(m[2]==='Z'?'Z':m[2].replace(/^([+-]\d{2}):?(\d{2})$/,'$1:$2')):null;
 }
 
+// "4d ago" / "1mo ago" / "3h ago" -> "4 days ago" etc. The original label is still stored unchanged.
+const UNITS={s:'second',m:'minute',h:'hour',d:'day',w:'week',mo:'month',y:'year'};
+export function expandCompactAgo(label){
+ const m=String(label).match(/^(\d+)\s?(mo|s|m|h|d|w|y) ago$/);
+ return m?m[1]+' '+UNITS[m[2]]+(m[1]==='1'?'':'s')+' ago':label;
+}
 export function makeObservation({source,captureScope,evidenceRef}){
  return ({card,raw,query,url,text})=>{
   const offset=Number.isFinite(raw.publication_browser_offset_minutes)&&Math.abs(raw.publication_browser_offset_minutes)<=840?raw.publication_browser_offset_minutes:null;
   const exact=pageTimestamp(card.published_at),label=String(card.published_label??'').trim();
-  const pub=exact?{published_at:exact,publication_precision:'exact',publication_basis:'page_datetime_attribute'}:parsePublicationLabel(label,raw.observed_at,{offsetMinutes:offset,inferMissingYear:true});
+  const pub=exact?{published_at:exact,publication_precision:'exact',publication_basis:'page_datetime_attribute'}:parsePublicationLabel(expandCompactAgo(label),raw.observed_at,{offsetMinutes:offset,inferMissingYear:true});
   return {url,text,query,observed_at:raw.observed_at,likes:count(card.likes_label),likes_label:String(card.likes_label??''),comments:null,
    published_label:label,published_at:pub.published_at,publication_precision:pub.publication_precision,publication_basis:pub.publication_basis,
    publication_browser_offset_minutes:offset,capture_scope:captureScope,source,evidence_ref:evidenceRef};
