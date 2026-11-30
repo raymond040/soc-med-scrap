@@ -26,7 +26,7 @@ function renderPlatforms(){
  $('modenote').textContent=C.mode_notes[m]+' Platforms run side by side in separate windows, so total time ≈ the slowest platform.';
 }
 function renderModes(){
- $('modes').innerHTML=['core','sweep','exhaustive'].map(m=>`<label style="margin-right:16px"><input type="radio" name="mode" value="${m}" ${m==='sweep'?'checked':''}> ${m}</label>`).join('');
+ $('modes').innerHTML=['hourly','core','sweep','exhaustive'].map(m=>`<label style="margin-right:16px"><input type="radio" name="mode" value="${m}" ${m==='hourly'?'checked':''}> ${m}</label>`).join('');
  for(const r of document.querySelectorAll('input[name=mode]'))r.onchange=renderPlatforms;
 }
 function waitComplete(tabId,timeout){

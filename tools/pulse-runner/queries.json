@@ -51,6 +51,7 @@
     "note": "A post is kept only if its text contains one of the Malaysia anchors. Posts without one are dropped at import and counted per search; the capture file keeps everything."
   },
   "modes": {
+    "hourly": "Each Malaysia anchor alone, newest first (X: one OR search). Catches posts published since the last run; triage assigns the issue. About 3–5 minutes.",
     "core": "Every anchor alone + 10 priority categories × first English and first Malay term × the 2 primary anchors. For frequent runs.",
     "sweep": "Every anchor alone + all 22 categories × first English and first Malay term × the 2 primary anchors. Daily.",
     "exhaustive": "Every anchor alone + all 22 categories × every English and Malay term (214) × every anchor. Very long; X uses OR-grouping so it stays short there."

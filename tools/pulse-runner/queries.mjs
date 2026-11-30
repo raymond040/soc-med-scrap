@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),REPO=path.resolve(HERE,'../..');
 export const CFG=JSON.parse(fs.readFileSync(HERE+'/queries.json','utf8'));
 const TAX=JSON.parse(fs.readFileSync(REPO+'/packages/core/config/issue-taxonomy.json','utf8'));
-export const MODES=['core','sweep','exhaustive'];
+export const MODES=['hourly','core','sweep','exhaustive'];
 const quote=t=>/\s/.test(t)&&!/^".*"$/.test(t)?'"'+t+'"':t;
 
 // Terms per category for a mode: core/sweep = first English + first Malay term; exhaustive = all English + Malay terms.
@@ -29,6 +29,11 @@ export function buildQueries(platform,mode){
  if(!MODES.includes(mode))throw Error('mode must be one of '+MODES.join(', '));
  const out=[],seen=new Set();
  const add=(q,meta)=>{if(seen.has(q))return;seen.add(q);out.push({label:q,q,...meta});};
+ // hourly: newest posts naming any Malaysia anchor. Issue terms are not needed for recency; triage assigns the issue.
+ if(mode==='hourly'){
+  if(platform==='x'&&CFG.x_or_grouping){add('('+allAnchors('x').map(x=>x.q).join(' OR ')+')',{anchor:'all (OR)',category:'(anchor only)'});return out;}
+  for(const x of allAnchors(platform))add(x.q,{anchor:x.id,category:'(anchor only)'});return out;
+ }
  // 1) Every anchor alone, newest first: catches any recent post that names Shopee MY, whatever the issue.
  for(const a of allAnchors(platform))add(a.q,{anchor:a.id,category:'(anchor only)'});
  const cats=categories(mode);
