@@ -52,7 +52,7 @@ Pre-cleanup tree is preserved at git tag `pre-cleanup-2026-11-30`.
 
 ## Run all platforms yourself (no AI)
 
-See [`tools/pulse-runner/README.md`](tools/pulse-runner/README.md): a Chrome extension captures Threads, X, TikTok and YouTube at a fixed pace in your signed-in browser, then one command builds every dashboard, tracker, the combined workbook and the overall report.
+See [`tools/pulse-runner/README.md`](tools/pulse-runner/README.md): a Chrome extension captures Threads, X, TikTok and YouTube at a fixed pace in your signed-in browser (run sizes: hourly ~3 min, core, sweep, exhaustive), then one command builds every dashboard, tracker, the combined workbook and the overall report. Everything in one document: [`docs/PULSE_core_reference.md`](docs/PULSE_core_reference.md).
 
 ## Quick start (offline, synthetic data)
 

@@ -1,5 +1,7 @@
 # PULSE Runner — run it yourself, no AI tokens
 
+Full self-contained reference (principles, framework, extractors, rules): `docs/PULSE_core_reference.md`.
+
 Two steps: a Chrome extension captures, one command builds every report. Both are deterministic.
 
 ## One-time setup
@@ -18,10 +20,12 @@ Two steps: a Chrome extension captures, one command builds every report. Both ar
 
    | Run size | Threads | X | TikTok | YouTube | Use for |
    |---|---|---|---|---|---|
-   | core | 45 (~26 min) | 15 (~19 min) | 45 (~30 min) | 45 (~26 min) | frequent checks, 10 priority categories |
+   | hourly | 5 (~3 min) | 1 | 5 | 5 | every hour: each anchor alone, newest first |
+   | core | 45 (~26 min) | 15 (~19 min) | 45 (~30 min) | 45 (~26 min) | a few times a day, 10 priority categories |
    | sweep | 93 (~54 min) | 27 (~34 min) | 93 (~62 min) | 93 (~54 min) | daily, all 22 categories |
-   | exhaustive | 1,070 (~10 h) | 27 (~34 min) | 1,070 (~12 h) | 1,070 (~10 h) | every anchor × every term; overnight |
+   | exhaustive | 1,070 (~10 h) | 27 (~34 min) | 1,070 (~12 h) | 1,070 (~10 h) | rarely; every anchor × every term |
 
+   Switching run size: Download, then Clear saved results, then Start (one run size per capture file).
    Platforms run side by side, so total time ≈ the slowest platform. Fixed gaps: Threads 35 s, X 75 s, TikTok 40 s, YouTube 35 s.
    - A platform stops on any login wall, CAPTCHA or error page ("Something went wrong") and is marked blocked. No retry.
    - Progress is saved after every search; **Start** again resumes; **Stop** is safe.
