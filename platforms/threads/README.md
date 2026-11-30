@@ -1,14 +1,21 @@
 # Threads PULSE
 
-Threads collector for the PULSE suite. It searches Threads through **Meta's official Threads API** (`keyword_search`), then hands results to the shared engine in [`packages/core`](../../packages/core) for dedup, triage, reports and tracking — the same pipeline proven on XHS.
+Threads collector for the PULSE suite. Results go to the shared engine in [`packages/core`](../../packages/core) for dedup, triage, reports and tracking — the same pipeline proven on XHS.
 
-Collection is fully deterministic: no browser, no LLM in the loop, so a scheduled run costs no model tokens.
+Two collection lanes feed **one** master (a post found by either is one record; run one lane at a time):
 
-**Status (2026-11-30):** built and tested offline (26 Threads tests + the 170 core assertions). **Not yet run against the live API.**
+| Lane | How it collects | When to use |
+|---|---|---|
+| **Browser lane** — same as XHS | A browser agent uses a Threads session a person signed into, reads the first 12 visible search results per query, fixed 30 s gap, stops on any restriction. See [`docs/BROWSER_LANE.md`](docs/BROWSER_LANE.md) and [`schedulers/hourly-browser.prompt.txt`](schedulers/hourly-browser.prompt.txt). | Now, without API approval |
+| **API lane** | Official `keyword_search` with an access token. Deterministic, no model tokens, sanctioned by Meta. Sections 1–3 below. | Once Meta approves `threads_keyword_search` |
+
+Neither lane imitates a human (no random clicks, scrolling or stealth), matching the XHS guardrails.
+
+**Status (2026-11-30):** both lanes built and tested offline (26 API-lane + 8 browser-lane tests, plus the 170 core assertions). **Neither has run against live Threads yet.** The browser extractor was checked on a synthetic page only.
 
 ---
 
-## 1. Get access (one-time)
+## 1. API lane: get access (one-time)
 
 You need a Threads **access token**, not an account password. Never paste the token into chat, a ticket or a commit.
 
@@ -74,6 +81,7 @@ Stops without retrying on: expired token (`login_required`), rate limit (`rate_l
 ## 6. Tests
 
 ```sh
-node tests/run.mjs                                    # 26 Threads tests (simulated API)
+node tests/run.mjs                                    # 26 API-lane tests (simulated API)
+node tests/browser-lane.mjs                           # 8 browser-lane tests (synthetic page)
 for t in ../../packages/core/tests/*.mjs; do node "$t"; done   # 170 core assertions
 ```

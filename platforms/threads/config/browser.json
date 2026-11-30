@@ -1,0 +1,10 @@
+{
+  "search_url_template": "https://www.threads.com/search?q={q}&serp_type=default&filter=recent",
+  "max_posts_per_query": 12,
+  "include_tag_queries": false,
+  "notes": {
+    "search_url_template": "UNVERIFIED: confirm on the first supervised run that this opens the Recent tab of Threads search. Edit here if not.",
+    "pacing": "Uses the same fixed 30-second gap and persistent stop gate as XHS (packages/core/scripts/browser-safety.mjs). No random clicks, scrolling or behavioural mimicry.",
+    "include_tag_queries": "Topic-tag queries are API-only for now; the browser lane runs the keyword queries."
+  }
+}

@@ -12,7 +12,7 @@ The first platform, **Xiaohongshu (XHS / RedNote)**, is a working pilot. The sam
 | Platform | Status | Folder |
 |---|---|---|
 | XHS / RedNote | Pilot built and live-tested; **both schedules paused** | [`platforms/xhs`](platforms/xhs) |
-| Threads | Built on official Threads API; tested offline, **not yet run live** | [`platforms/threads`](platforms/threads) |
+| Threads | Built: browser lane (same method as XHS) + official-API lane; tested offline, **not yet run live** | [`platforms/threads`](platforms/threads) |
 | X | Not started | — |
 | TikTok | Not started | — |
 | YouTube | Not started | — |
@@ -34,7 +34,7 @@ XHS facts to keep in mind:
 ├── packages/
 │   └── core/            ← shared engine: identity, dedup, triage, reports, lifecycle (see its README)
 ├── platforms/
-│   ├── threads/         ← Threads collector (official API) on packages/core
+│   ├── threads/         ← Threads: browser lane (XHS method) + API lane, on packages/core
 │   └── xhs/             ← XHS package (Node ≥18, zero dependencies); still self-contained, see below
 │       ├── src/         ← core engine: normalise, dedup, triage, report
 │       ├── scripts/     ← run lifecycle: lean-hourly, reconcile, safety gate, jitter
