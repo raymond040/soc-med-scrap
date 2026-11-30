@@ -1,0 +1,258 @@
+[
+  {
+    "id": "Q001",
+    "query": "Shopee MY refund",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q002",
+    "query": "Shopee MY return",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q003",
+    "query": "Shopee MY complaint",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q004",
+    "query": "Shopee MY parcel lost",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q005",
+    "query": "Shopee MY wrong item",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q006",
+    "query": "Shopee MY TTPM",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q007",
+    "query": "Shopee MY KPDN",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q008",
+    "query": "Shopee MY scam",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q009",
+    "query": "虾皮 退款",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q010",
+    "query": "虾皮 退货",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q011",
+    "query": "虾皮 投诉",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q012",
+    "query": "虾皮 包裹不见",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q013",
+    "query": "虾皮 货不对版",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q014",
+    "query": "虾皮 客服",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q015",
+    "query": "蝦皮 退款",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q016",
+    "query": "蝦皮 退貨",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q017",
+    "query": "蝦皮 投訴",
+    "cadence": "hourly",
+    "owner": "CS duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q018",
+    "query": "Shopee Malaysia aduan",
+    "cadence": "hourly",
+    "owner": "SM duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q019",
+    "query": "Shopee Malaysia bayaran balik",
+    "cadence": "hourly",
+    "owner": "SM duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q020",
+    "query": "Shopee Malaysia barang hilang",
+    "cadence": "hourly",
+    "owner": "SM duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q021",
+    "query": "Shopee Malaysia ditolak",
+    "cadence": "hourly",
+    "owner": "SM duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q022",
+    "query": "SPX parcel lost",
+    "cadence": "hourly",
+    "owner": "SM duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q023",
+    "query": "SPX 包裹不见",
+    "cadence": "hourly",
+    "owner": "SM duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q024",
+    "query": "SPX CollectCo",
+    "cadence": "hourly",
+    "owner": "SM duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q025",
+    "query": "橙色软件 退款",
+    "cadence": "daily",
+    "owner": "CS/SM shared",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q026",
+    "query": "橙色软件 投诉",
+    "cadence": "daily",
+    "owner": "CS/SM shared",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q027",
+    "query": "ShopeeMY Dyson",
+    "cadence": "daily",
+    "owner": "CS/SM shared",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q028",
+    "query": "ShopeeMY return refund",
+    "cadence": "daily",
+    "owner": "CS/SM shared",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q029",
+    "query": "ShopeeMY seller complaint",
+    "cadence": "daily",
+    "owner": "CS/SM shared",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q030",
+    "query": "ShopeeMalaysia",
+    "cadence": "daily",
+    "owner": "SM duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "Q031",
+    "query": "CollectCo Shopee",
+    "cadence": "daily",
+    "owner": "SM duty",
+    "surface": "XHS UI search; recency if offered; capture actual sort",
+    "note": "Literal search string, not a promise of Boolean AND behavior; pilot candidate."
+  },
+  {
+    "id": "OWN_TAGS",
+    "query": "Official Shopee Malaysia account tag/mention notifications",
+    "cadence": "hourly",
+    "owner": "MKT/SM duty",
+    "surface": "Owned-account notifications",
+    "note": "Manual authorized check; do not assume tags are ingested into IHS."
+  }
+]

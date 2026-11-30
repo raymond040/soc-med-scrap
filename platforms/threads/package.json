@@ -1,0 +1,13 @@
+{
+  "name": "threads-pulse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Threads collector for the PULSE complaint-monitoring suite. Official Threads API only; uses packages/core for dedup, triage, reports and tracking.",
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "check-access": "node scripts/collect.mjs check-access",
+    "cycle": "node scripts/collect.mjs cycle"
+  }
+}

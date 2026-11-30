@@ -1,0 +1,25 @@
+{
+  "version": "threads-seeds-1",
+  "status": "UNVALIDATED starter seeds for MY, adapted from the XHS English seed lane plus Malay/Chinese complaint phrases. Benchmark against known sentinel posts before relying on recall. Threads search is not geo-filtered: market stays unknown until reviewed.",
+  "defaults": {"search_type": "RECENT", "search_mode": "KEYWORD"},
+  "queries": [
+    {"label": "Shopee"},
+    {"label": "Shopee Malaysia"},
+    {"label": "Shopee MY"},
+    {"label": "Shopee scam"},
+    {"label": "Shopee refund"},
+    {"label": "Shopee seller"},
+    {"label": "Shopee delivery"},
+    {"label": "Shopee customer service"},
+    {"label": "Shopee complaint"},
+    {"label": "ShopeePay"},
+    {"label": "SPX Express"},
+    {"label": "Shopee TTPM"},
+    {"label": "Shopee kena tipu"},
+    {"label": "Shopee bayaran balik"},
+    {"label": "虾皮 退款"},
+    {"label": "蝦皮 投訴"},
+    {"label": "tag:shopee", "q": "shopee", "search_mode": "TAG"},
+    {"label": "tag:shopeemalaysia", "q": "shopeemalaysia", "search_mode": "TAG"}
+  ]
+}

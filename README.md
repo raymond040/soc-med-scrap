@@ -12,14 +12,14 @@ The first platform, **Xiaohongshu (XHS / RedNote)**, is a working pilot. The sam
 | Platform | Status | Folder |
 |---|---|---|
 | XHS / RedNote | Pilot built and live-tested; **both schedules paused** | [`platforms/xhs`](platforms/xhs) |
-| Threads | Not started | — |
+| Threads | Built on official Threads API; tested offline, **not yet run live** | [`platforms/threads`](platforms/threads) |
 | X | Not started | — |
 | TikTok | Not started | — |
 | YouTube | Not started | — |
 
 XHS facts to keep in mind:
 
-- **Offline tests:** 7 suites, 170 assertions, all passing on Node 22 (92 core, 23 run-delta, 25 lean-hourly, 11 reconcile, 6 integrity, 6 browser-safety, 7 jitter).
+- **Offline tests:** 7 suites, 170 assertions, all passing on Node 22 (92 core, 23 run-delta, 25 lean-hourly, 11 reconcile, 6 integrity, 6 browser-safety, 7 jitter). The same suites pass against `packages/core`.
 - **Data:** latest live run reported **261** canonical posts; the snapshot in this repo has **232** and is older. The 261-post live state is *not* in this repo.
 - **Code version:** the source here hashes to `722356c4…`; the last deployed release recorded `d83fdc07…`. The deployed code may differ — get the authoritative source before any production restore.
 - **Collection:** 16 English seed searches, first 12 visible cards each, 30 s gap between navigations, stop on login/CAPTCHA/rate-limit. A 716-query multilingual bank (EN / MS / 简 / 繁, 22 issue categories) exists but is not run.
@@ -31,8 +31,11 @@ XHS facts to keep in mind:
 ```
 .
 ├── README.md            ← you are here
+├── packages/
+│   └── core/            ← shared engine: identity, dedup, triage, reports, lifecycle (see its README)
 ├── platforms/
-│   └── xhs/             ← working XHS package (Node ≥18, zero dependencies)
+│   ├── threads/         ← Threads collector (official API) on packages/core
+│   └── xhs/             ← XHS package (Node ≥18, zero dependencies); still self-contained, see below
 │       ├── src/         ← core engine: normalise, dedup, triage, report
 │       ├── scripts/     ← run lifecycle: lean-hourly, reconcile, safety gate, jitter
 │       ├── config/      ← issue taxonomy, 716-query bank, triage policy
@@ -103,22 +106,26 @@ Why this split:
 - **Shared engine** — a triage-rule fix or report change lands once, not five times. Five copy-pasted forks of ~110 KB of code would drift within weeks.
 - **One cross-platform view** — canonical IDs are already prefixed (`xhs:`), so `threads:`, `x:`, `tiktok:`, `yt:` slot in and a combined dashboard becomes a simple merge.
 
-### Target layout (proposed, not yet built)
+### Layout (core + Threads built 2026-11-30)
 
 ```
-packages/core/            ← engine extracted from platforms/xhs/src (dedup, triage, report, track)
+packages/core/
+    src/platforms.mjs     ← one entry per platform: URL → ID, links, labels
+    scripts/run-lifecycle.mjs ← preflight → begin → checkpoint → translation plan → finalize
 platforms/<name>/
-    adapter.mjs           ← canonicalId(url), extract()/fetch(), sourceLinks()
-    queries.json          ← platform seed searches / accounts / hashtags
-    safety.json           ← pacing, restriction signals
+    src/                  ← API client or capture adapter + mapping to core records
+    scripts/collect.mjs   ← the platform's cycle
+    config/               ← queries, collector limits
     tests/
 ```
 
-Suggested order: extract `packages/core` from XHS without behaviour change (all 170 assertions must still pass), then add the first new platform adapter, then the rest.
+`packages/core` was extracted with no behaviour change: all 170 XHS assertions pass against it, and the historical 232-post state renders byte-identical reports. XHS keeps its own copy until its deployed source is recovered (hash mismatch above). Next platforms: YouTube, X, TikTok — each needs its access route confirmed first.
 
 ---
 
 ## Guardrails (carry over to every platform)
+
+- Prefer official APIs. Where only browser capture exists, it stays user-authorised, bounded and visibly paced.
 
 - No stealth, fingerprint spoofing, CAPTCHA solving, proxy/account rotation, hidden APIs or credential extraction.
 - Stop and persist a block on login wall, CAPTCHA, rate limit or uncertain access. Never auto-clear it.

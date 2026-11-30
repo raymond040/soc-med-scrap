@@ -1,0 +1,16 @@
+{
+  "api_base": "https://graph.threads.net/v1.0",
+  "fields": "id,text,media_type,permalink,timestamp,username,is_reply,is_quote_post",
+  "limit_per_page": 50,
+  "max_pages_per_query": 2,
+  "request_gap_ms": 3000,
+  "request_timeout_ms": 20000,
+  "first_run_lookback_hours": 48,
+  "overlap_hours": 2,
+  "daily_query_budget": 1000,
+  "max_consecutive_failures": 2,
+  "notes": {
+    "daily_query_budget": "Meta allows 2,200 keyword-search queries per user per rolling 24h, shared across all apps for that user. Only queries that return results count. Budget here is deliberately lower.",
+    "request_gap_ms": "Fixed spacing between API calls to stay polite with quota. Not randomised and not intended to disguise automation: this collector identifies itself through an official access token."
+  }
+}
