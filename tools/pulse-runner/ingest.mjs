@@ -15,15 +15,17 @@ import {handlingRecommendation,handlingLabels} from '../../packages/core/src/han
 import {compactPublication} from '../../packages/core/src/presentation.mjs';
 import {sourceLinks} from '../../packages/core/src/source-links.mjs';
 import {browserLifecycle} from '../../platforms/threads/scripts/browser-lane.mjs';
+import {buildQueries,mustMatch,CFG,MODES} from './queries.mjs';
 
 const HERE=path.dirname(fileURLToPath(import.meta.url)),REPO=path.resolve(HERE,'../..');
 const args=process.argv.slice(2),file=args.find(a=>!a.startsWith('--')),opt=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:null;};
 if(!file)throw Error('Usage: node tools/pulse-runner/ingest.mjs <pulse-capture-*.json> [--out dir] [--data dir]');
 const cap=readJSON(file,200000000);
 if(cap.schema!=='pulse-capture-1'||!Array.isArray(cap.items))throw Error('Not a PULSE Runner capture file');
-const qcfg=readJSON(HERE+'/queries.json'),must=new RegExp(qcfg.must_match.pattern,qcfg.must_match.flags);
-const Q=qcfg.queries.map(q=>({label:q.label,q:q.q,search_mode:'KEYWORD',style:q.style}));
-const styleOf=new Map(Q.map(q=>[q.label,q.style]));
+const must=mustMatch(),mode=cap.mode??'sweep';
+if(!MODES.includes(mode))throw Error('Unknown run mode in capture file: '+mode);
+if(cap.config_version&&cap.config_version!==CFG.version)console.warn('Capture was made with search list '+cap.config_version+'; current list is '+CFG.version+'. Searches not in the current list are skipped.');
+const anchorName=Object.fromEntries(CFG.anchors.map(a=>[a.id,'Anchor: '+a.q]));anchorName['all (OR)']='All anchors (X OR search)';
 const DATA=path.resolve(opt('--data')??REPO+'/platforms');
 const OUT=path.resolve(opt('--out')??REPO+'/reports/'+String(cap.started_at||new Date().toISOString()).replace(/[:.]/g,'-'));
 fs.mkdirSync(OUT,{recursive:true});
@@ -31,6 +33,8 @@ const result={};
 for(const p of ['threads','x','tiktok','youtube']){
  const items=cap.items.filter(i=>i.platform===p);
  if(!items.length)continue;
+ const Q=buildQueries(p,mode).map(q=>({label:q.label,q:q.q,search_mode:'KEYWORD',style:anchorName[q.anchor]??q.anchor,category:q.category}));
+ const styleOf=new Map(Q.map(q=>[q.label,q.style]));
  const root=DATA+'/'+p+'-live';
  if(!fs.existsSync(root+'/state.json')){fs.mkdirSync(root,{recursive:true});atomic(root+'/state.json',emptyState());}
  if(fs.existsSync(root+'/control/active-run.json'))throw Error(p+': an earlier run is still open in '+root+' — finalize or inspect it first; nothing was changed');
@@ -45,7 +49,7 @@ for(const p of ['threads','x','tiktok','youtube']){
   const status=it.status==='complete'&&!keep.length&&drop?'complete':it.status;
   lc.checkpoint({query:it.query,observed_at:it.observed_at,publication_browser_offset_minutes:it.publication_browser_offset_minutes,cards:keep,status,
    zero_results_confirmed:!!it.zero_results_confirmed||(it.status==='complete'&&!keep.length),
-   reason:[it.reason,drop?drop+' of '+it.cards.length+' captured posts dropped: text lacks "Shopee Malaysia" (must-match filter; raw capture keeps them).':'','PULSE Runner extension: read-only extractor, fixed pacing, no scrolling.'].filter(Boolean).join(' ')});
+   reason:[it.reason,drop?drop+' of '+it.cards.length+' captured posts dropped: text has no Malaysia anchor (must-match filter; raw capture keeps them).':'','PULSE Runner extension: read-only extractor, fixed pacing, no scrolling.'].filter(Boolean).join(' ')});
  }
  const plan=lc.translationPlan();
  const trFile=opt('--translations')?path.resolve(opt('--translations'),p+'.json'):null;
@@ -62,7 +66,7 @@ for(const p of ['threads','x','tiktok','youtube']){
    published:pub.text,likes:post.latest.likes,text:post.latest.text,english:post.translation_en?.text??post.latest.text,synthetic:false};});
  fs.writeFileSync(od+'/run-posts.json',JSON.stringify(rows));
  fs.writeFileSync(od+'/run-queries.json',JSON.stringify(readJSON(root+'/runs/'+s.run_id+'.json').queries.map(q=>({query:q.query,style:styleOf.get(q.query),status:q.status,readable:q.readable_observations??0,reason:q.reason??''}))));
- result[p]={run_id:s.run_id,coverage:s.coverage,counts:s.counts,dropped_by_must_match:dropped,pending_at_finalize:readJSON(root+'/runs/'+s.run_id+'.json').queries.filter(q=>q.status==='pending').map(q=>q.query),translation_items_untranslated:plan.items.length};
+ result[p]={mode,run_id:s.run_id,coverage:s.coverage,counts:s.counts,dropped_by_must_match:dropped,pending_at_finalize:readJSON(root+'/runs/'+s.run_id+'.json').queries.filter(q=>q.status==='pending').map(q=>q.query),translation_items_untranslated:plan.items.length};
  console.log(p.padEnd(8),JSON.stringify(s.coverage),'posts:',rows.length,'dropped by filter:',dropped);
 }
 fs.writeFileSync(OUT+'/finalize-result.json',JSON.stringify(result,null,1));

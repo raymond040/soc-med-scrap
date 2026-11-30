@@ -11,9 +11,18 @@ Two steps: a Chrome extension captures, one command builds every report. Both ar
 
 ## Each run
 
-1. Click the **PULSE Runner** icon → tick platforms → **Start**. It opens a work window you can watch; leave it open.
-   - 16 searches per platform, each requiring the exact phrase "Shopee Malaysia" (`queries.json`).
-   - Fixed gaps: Threads 35 s, X 75 s, TikTok 40 s, YouTube 35 s → about 50 min for all four.
+1. Click the **PULSE Runner** icon → pick a **run size** → tick platforms → **Start**. One window per platform opens, tiled so none is hidden; leave them open and uncovered.
+   - Every search contains a Malaysia anchor: `"Shopee Malaysia"`, `@shopeemy`, `shopeemy`, `"Shopee MY"`, `#shopeemalaysia` (`queries.json`).
+   - Each anchor is searched **alone** (newest posts about Shopee MY, any issue) and **combined with issue terms** from the XHS taxonomy (22 categories, 113 English + 101 Malay terms).
+   - X uses OR-search, so one search covers every anchor × every term of a category.
+
+   | Run size | Threads | X | TikTok | YouTube | Use for |
+   |---|---|---|---|---|---|
+   | core | 45 (~26 min) | 15 (~19 min) | 45 (~30 min) | 45 (~26 min) | frequent checks, 10 priority categories |
+   | sweep | 93 (~54 min) | 27 (~34 min) | 93 (~62 min) | 93 (~54 min) | daily, all 22 categories |
+   | exhaustive | 1,070 (~10 h) | 27 (~34 min) | 1,070 (~12 h) | 1,070 (~10 h) | every anchor × every term; overnight |
+
+   Platforms run side by side, so total time ≈ the slowest platform. Fixed gaps: Threads 35 s, X 75 s, TikTok 40 s, YouTube 35 s.
    - A platform stops on any login wall, CAPTCHA or error page ("Something went wrong") and is marked blocked. No retry.
    - Progress is saved after every search; **Start** again resumes; **Stop** is safe.
 2. Click **Download capture file**.
@@ -31,8 +40,9 @@ Each platform's master (`platforms/<name>-live/`, git-ignored) is reused, so rep
 
 ## Settings you may want to change
 
-- **Searches:** `queries.json`. Rebuild the extension after editing.
-- **Must-match filter** (`queries.json → must_match.pattern`): strict `shopee\s*malaysia` by default. Posts without it are dropped at import and counted in each search's reason; the capture file keeps everything. In testing this dropped most real posts (people write "shopee" or "@shopeemy"); the looser pattern is in the file's note.
+- **Anchors:** `queries.json → anchors`. **Issue terms:** `packages/core/config/issue-taxonomy.json` (shared with XHS). Rebuild the extension after editing either.
+- **Must-match filter** (`queries.json → must_match`): a post is kept only if its text contains a Malaysia anchor ("Shopee Malaysia", "Shopee MY", @shopeemy / shopee_my, #shopeemalaysia, shopee.com.my). Dropped posts are counted in each search's reason; the capture file keeps everything.
+- **Anchor scorecard:** the report and the workbook show which anchor finds the most posts needing handling, so you can prune weak anchors.
 - **Page layout changes:** if a platform's run shows `failed` with "layout change", update its selectors in `platforms/<name>/config/browser.json`, run that platform's tests, rebuild the extension.
 
 ## What it does not do

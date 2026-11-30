@@ -7,7 +7,8 @@ fieldset{border:1px solid var(--line);margin:16px 0}#log{white-space:pre-wrap;fo
 .bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0}.bar>div{height:100%;width:0;background:var(--accent);border-radius:4px}.warn{color:var(--warn)}
 </style></head><body>
 <h1>PULSE Runner</h1>
-<p class="mute">Opens each search once in a separate window you can watch, waits for it to load, reads the first 12 visible results, and moves on at a fixed pace. No scrolling, clicking, posting, or stealth. Stops a platform on any login wall, CAPTCHA, or error page. Your results stay in this browser until you download them.</p>
+<p class="mute">Opens each search once in a window per platform you can watch, waits for it to load, reads the first 12 visible results, and moves on at a fixed pace. No scrolling, clicking, posting, or stealth. Stops a platform on any login wall, CAPTCHA, or error page. Your results stay in this browser until you download them.</p>
+<fieldset><legend>Run size</legend><div id="modes"></div><p id="modenote" class="mute"></p></fieldset>
 <fieldset><legend>Platforms</legend><div id="plats"></div></fieldset>
 <button id="start">Start</button><button id="stop" disabled>Stop</button><button id="dl">Download capture file</button><button id="clear">Clear saved results</button>
 <div class="bar"><div id="prog"></div></div><div id="status" class="mute"></div>

@@ -44,7 +44,7 @@ cols = ["Platform", "Post ID", "Link", "Search(es)", "Search style", "New this r
 ws.append(cols)
 rows = sorted(posts, key=lambda r: (PRIO_ORDER.get(r["priority"], 9), r["platform"]))
 for r in rows:
-    style = "A+B" if len(r["styles"]) > 1 else (r["styles"][0] if r["styles"] else "")
+    style = "Several anchors" if len(r["styles"]) > 1 else (r["styles"][0] if r["styles"] else "")
     ws.append([LABEL[r["platform"]], r["id"], r["url"], " | ".join(r["queries"]), style, "Yes" if r["new_in_this_run"] else "No",
                r["priority"], r["topic"], r["market"], r["handling_label"], r["handling_reason"], r["published"],
                r["likes"] if r["likes"] is not None else "unknown", r["text"][:2000], r["english"][:2000]])
@@ -112,7 +112,7 @@ for i, w in enumerate([12, 10, 9, 8, 8, 8, 11, 11, 11, 15, 8, 10, 15], 1):
 
 # A/B scorecard
 ab = wb.create_sheet("A-B Scorecard", 1)
-ab.append(["Search-term comparison (a post found by several terms counts for each)"])
+ab.append(["Anchor comparison (a post found via several anchors counts for each)"])
 ab["A1"].font = Font(name=F, bold=True, size=13)
 heads = ["Platform", "Style", "Unique posts", "Needs CS handling", "MY market", "Needs handling %"]
 ab.append(heads)
@@ -125,8 +125,8 @@ for p in PLATFORMS + ["All"]:
         ab.cell(r, 2, STYLE[sty])
         crit = f'{col("E")},"*{key[0]}*"' if False else None
         plat = f'{col("A")},A{r},' if p != "All" else ""
-        sty_match = f'{col("E")},"{key}"'
-        both = f'{col("E")},"A+B"'
+        sty_match = f'{col("E")},"' + key.replace('"', '""') + '"'
+        both = f'{col("E")},"Several anchors"'
         ab.cell(r, 3, f'=COUNTIFS({plat}{sty_match})+COUNTIFS({plat}{both})')
         ab.cell(r, 4, f'=COUNTIFS({plat}{sty_match},{col("J")},"Needs handling")+COUNTIFS({plat}{both},{col("J")},"Needs handling")')
         ab.cell(r, 5, f'=COUNTIFS({plat}{sty_match},{col("I")},"MY")+COUNTIFS({plat}{both},{col("I")},"MY")')
@@ -205,11 +205,11 @@ h1{{margin:0 0 4px}} h2{{margin-top:32px;border-bottom:2px solid var(--line);pad
 .wrap{{overflow-x:auto}} table{{border-collapse:collapse;width:100%;font-size:13px}} th{{background:var(--head);color:var(--headfg);text-align:left}}
 th,td{{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}} td.t{{min-width:320px}} a{{color:var(--link)}} .warn{{color:var(--warn);font-weight:bold}}
 </style></head><body>
-<h1>PULSE · Multi-platform run report</h1><p class="mute">Threads, X, TikTok and YouTube · 16 searches each, all requiring the exact phrase "Shopee Malaysia" (8 English + 8 Malay complaint terms) ·
+<h1>PULSE · Multi-platform run report</h1><p class="mute">Threads, X, TikTok and YouTube · every Malaysia anchor (\"Shopee Malaysia\", @shopeemy, shopeemy, \"Shopee MY\", #shopeemalaysia) alone and combined with the XHS issue categories ·
 first 12 visible results per search · captured by the PULSE Runner extension and processed by the shared PULSE engine. Triage = unvalidated pilot rules; this is not full-platform coverage.</p>{warn}
 <h2>Platform overview</h2><div class="wrap"><table><tr><th>Platform</th><th>Searches complete</th><th>Partial</th><th>Not captured</th><th>Unique posts</th><th>New this run</th><th>Needs CS handling</th><th>MY market</th><th>Handling rate</th></tr>{plat_rows}</table></div>
 {('<ul>'+gaps+'</ul>') if gaps else ''}
-<h2>Search-term scorecard</h2><p class="mute">English vs Malay complaint terms. A post found by both counts for both. Higher "needs handling" = more useful terms.</p>
+<h2>Anchor scorecard</h2><p class=\"mute\">Which Malaysia anchor finds the most posts needing CS handling. A post found via several anchors counts for each.</p>
 <div class="wrap"><table><tr><th>Platform</th><th>Style</th><th>Unique posts</th><th>Needs CS handling</th><th>MY market</th><th>Handling rate</th></tr>{ab_rows}</table></div>
 <h2>Posts needing CS handling ({len(top)})</h2><p class="mute">Sorted by priority. English shown (original text in the tracker). Allegations are unverified.</p>
 <div class="wrap"><table><tr><th>Priority</th><th>Platform</th><th>Market</th><th>Topic</th><th>Published</th><th>Post (English)</th><th>Link</th></tr>{top_rows}</table></div>

@@ -11,15 +11,23 @@ const NO_RESULTS=/no results|couldn.t find|no matching|tiada hasil|try searching
 function log(msg,cls){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+'  '+msg;if(cls)d.className=cls;$('log').appendChild(d);$('log').scrollTop=1e9;}
 async function load(){return (await chrome.storage.local.get(KEY))[KEY]??{schema:'pulse-capture-1',config_version:C.version,started_at:null,items:[]};}
 async function save(cap){await chrome.storage.local.set({[KEY]:cap});}
+const modeNow=()=>(document.querySelector('input[name=mode]:checked')||{}).value||'sweep';
+const listFor=(p,m)=>C.platforms[p].modes[m];
 const urlFor=(p,q)=>C.platforms[p].search_url_template.replace('{q}',encodeURIComponent(q.q));
 
 function renderPlatforms(){
- $('plats').innerHTML='';
+ const m=modeNow();$('plats').innerHTML='';
  for(const [k,p] of Object.entries(C.platforms)){
-  const l=document.createElement('label');l.style.marginRight='16px';
-  l.innerHTML=`<input type="checkbox" value="${k}" checked> ${p.label} <span class="mute">(${C.queries.length} searches, ${Math.round(p.gap_ms/1000)} s apart)</span>`;
+  const n=listFor(k,m).length,min=Math.round(n*p.gap_ms/60000);
+  const l=document.createElement('label');l.style.cssText='display:block;margin:4px 0';
+  l.innerHTML=`<input type="checkbox" value="${k}" checked> ${p.label} <span class="mute">— ${n} searches, ${Math.round(p.gap_ms/1000)} s apart, about ${min} min</span>`;
   $('plats').appendChild(l);
  }
+ $('modenote').textContent=C.mode_notes[m]+' Platforms run side by side in separate windows, so total time ≈ the slowest platform.';
+}
+function renderModes(){
+ $('modes').innerHTML=['core','sweep','exhaustive'].map(m=>`<label style="margin-right:16px"><input type="radio" name="mode" value="${m}" ${m==='sweep'?'checked':''}> ${m}</label>`).join('');
+ for(const r of document.querySelectorAll('input[name=mode]'))r.onchange=renderPlatforms;
 }
 function waitComplete(tabId,timeout){
  return new Promise(res=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;chrome.tabs.onUpdated.removeListener(f);res(false);}},timeout);
@@ -46,31 +54,40 @@ async function captureOne(tabId,p,q){
  }catch(e){item.status='failed';item.reason='Extractor could not run: '+String(e.message||e).slice(0,160);}
  return {item,navStart,blocked:false};
 }
-async function run(){
- stopRequested=false;$('start').disabled=true;$('stop').disabled=false;
- const chosen=[...document.querySelectorAll('#plats input:checked')].map(i=>i.value);
- const cap=await load();cap.started_at??=new Date().toISOString();cap.config_version=C.version;
- const have=new Set(cap.items.map(i=>i.platform+'|'+i.query));
- const queue=chosen.flatMap(p=>C.queries.map(q=>({p,q}))).filter(x=>!have.has(x.p+'|'+x.q.label));
- const total=chosen.length*C.queries.length;let done=total-queue.length;
- if(!queue.length){log('Nothing left to capture for the selected platforms. Download the file, or Clear to start over.');$('start').disabled=false;$('stop').disabled=true;return;}
- const win=await chrome.windows.create({url:'about:blank',focused:true,width:1280,height:900});const tabId=win.tabs[0].id;
- const blockedPlatforms=new Set();
- log('Started: '+queue.length+' searches across '+chosen.join(', ')+'. Keep the work window open.');
- for(const {p,q} of queue){
-  if(stopRequested){log('Stopped by you. Progress is saved; Start resumes where it left off.','warn');break;}
-  if(blockedPlatforms.has(p)){cap.items.push({platform:p,query:q.label,url:urlFor(p,q),observed_at:new Date().toISOString(),publication_browser_offset_minutes:-new Date().getTimezoneOffset(),cards:[],status:'blocked',reason:'Not attempted: '+C.platforms[p].label+' was blocked earlier in this run'});await save(cap);done++;continue;}
-  $('status').textContent=C.platforms[p].label+' — '+q.label;
-  const {item,navStart,blocked}=await captureOne(tabId,p,q);
-  cap.items.push(item);cap.finished_at=new Date().toISOString();await save(cap);done++;
-  $('prog').style.width=Math.round(100*done/total)+'%';
-  log(C.platforms[p].label+' | '+q.label+' -> '+item.status+' ('+item.cards.length+' posts)'+(item.reason?' — '+item.reason:''),item.status==='complete'?'':'warn');
-  if(blocked){blockedPlatforms.add(p);log(C.platforms[p].label+' stopped for this run. Check the account in a normal tab before the next run. No retry.','warn');}
-  const wait=C.platforms[p].gap_ms-(Date.now()-navStart);if(wait>0&&!stopRequested)await sleep(wait);
+async function runPlatform(p,mode,cap,progress,slot){
+ const P=C.platforms[p],have=new Set(cap.items.filter(i=>i.platform===p).map(i=>i.query));
+ const queue=listFor(p,mode).filter(q=>!have.has(q.label));
+ if(!queue.length){log(P.label+': nothing left for this mode.');return;}
+ // Tile windows 2×2 so none is hidden behind another (Chrome pauses rendering in fully covered windows).
+ const W=Math.floor(screen.availWidth/2),H=Math.floor(screen.availHeight/2);
+ const win=await chrome.windows.create({url:'about:blank',focused:false,state:'normal',width:Math.max(W,500),height:Math.max(H,450),left:(screen.availLeft||0)+(slot%2)*W,top:(screen.availTop||0)+Math.floor(slot/2)*H});const tabId=win.tabs[0].id;
+ log(P.label+': '+queue.length+' searches in its own window.');
+ let blocked=false;
+ for(const q of queue){
+  if(stopRequested)break;
+  if(blocked){cap.items.push({platform:p,query:q.label,anchor:q.anchor,category:q.category,url:urlFor(p,q),observed_at:new Date().toISOString(),publication_browser_offset_minutes:-new Date().getTimezoneOffset(),cards:[],status:'blocked',reason:'Not attempted: '+P.label+' was blocked earlier in this run'});await save(cap);progress();continue;}
+  const {item,navStart,blocked:b}=await captureOne(tabId,p,q);
+  Object.assign(item,{anchor:q.anchor,category:q.category});
+  cap.items.push(item);cap.finished_at=new Date().toISOString();await save(cap);progress();
+  log(P.label+' | '+q.label+' -> '+item.status+' ('+item.cards.length+')'+(item.reason?' — '+item.reason:''),item.status==='complete'?'':'warn');
+  if(b){blocked=true;log(P.label+' stopped for this run. Check the account in a normal tab before the next run. No retry.','warn');}
+  const wait=P.gap_ms-(Date.now()-navStart);if(wait>0&&!stopRequested)await sleep(wait);
  }
  try{await chrome.windows.remove(win.id);}catch{}
- $('status').textContent='Finished. '+cap.items.length+' searches saved. Click "Download capture file".';
- log('Finished. Click "Download capture file".');$('start').disabled=false;$('stop').disabled=true;
+ log(P.label+': done.');
+}
+async function run(){
+ stopRequested=false;$('start').disabled=true;$('stop').disabled=false;
+ const mode=modeNow(),chosen=[...document.querySelectorAll('#plats input:checked')].map(i=>i.value);
+ const cap=await load();
+ if(cap.items.length&&cap.mode&&cap.mode!==mode){log('Saved results are from a '+cap.mode+' run. Download and Clear them first, or switch back to '+cap.mode+'.','warn');$('start').disabled=false;$('stop').disabled=true;return;}
+ cap.started_at??=new Date().toISOString();cap.config_version=C.version;cap.mode=mode;
+ const total=chosen.reduce((n,p)=>n+listFor(p,mode).length,0);
+ const progress=()=>{const done=cap.items.filter(i=>chosen.includes(i.platform)).length;$('prog').style.width=Math.min(100,Math.round(100*done/total))+'%';$('status').textContent=done+' of '+total+' searches done';};
+ progress();log('Started '+mode+' run: '+chosen.join(', ')+'. Keep the work windows open and uncovered; do not minimise them.');
+ await Promise.all(chosen.map((p,i)=>runPlatform(p,mode,cap,progress,i).catch(e=>log(C.platforms[p].label+' error: '+e.message,'warn'))));
+ $('status').textContent=stopRequested?'Stopped. Start resumes; Download saves what you have.':'Finished. Click "Download capture file".';
+ log(stopRequested?'Stopped by you.':'All platforms finished. Click "Download capture file".');$('start').disabled=false;$('stop').disabled=true;
 }
 async function download(){
  const cap=await load();if(!cap.items.length){log('Nothing captured yet.');return;}
@@ -82,5 +99,5 @@ $('start').onclick=()=>run().catch(e=>{log('Error: '+e.message,'warn');$('start'
 $('stop').onclick=()=>{stopRequested=true;$('stop').disabled=true;};
 $('dl').onclick=download;
 $('clear').onclick=async()=>{if(confirm('Delete the saved results in this browser? Download them first if you need them.')){await chrome.storage.local.remove(KEY);log('Cleared.');}};
-renderPlatforms();
+renderModes();renderPlatforms();
 load().then(c=>{if(c.items.length)log(c.items.length+' searches already saved from an earlier session. Start resumes; Download saves them.');});
