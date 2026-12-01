@@ -68,7 +68,7 @@ function ingestItem_(item,run){
   rg.setValues([v]);nRep++;
  });
  if(adds.length)repo.getRange(repo.getLastRow()+1,1,adds.length,COLS.length).setValues(adds);
- scans.appendRow([now,run.id||'',run.mode||'',PulseEngine.LABEL[item.platform]||item.platform,item.query,item.status,res.captured,res.kept,res.dropped_no_anchor,nNew,nRep,String(item.reason||'').slice(0,300)]);
+ scans.appendRow([now,run.id||'',run.mode||'',PulseEngine.LABEL[item.platform]||item.platform,item.query,item.status,res.captured,res.kept,res.dropped_no_anchor,nNew,nRep,(String(item.reason||'')+(res.unreadable?' | '+res.unreadable+' unreadable: '+res.first_error:'')).slice(0,300)]);
  return {ok:true,kept:res.kept,new_posts:nNew,repeats:nRep,dropped_no_anchor:res.dropped_no_anchor};
 }
 
