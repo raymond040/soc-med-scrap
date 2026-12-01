@@ -44,7 +44,7 @@ function tick(){
    const r=spawnSync(process.execPath,[HERE+'/ingest.mjs',fp,'--out',out],{encoding:'utf8',maxBuffer:64*1024*1024});
    if(r.status===0){
     fs.renameSync(fp,path.join(ARCHIVE,f));l.imported[hash]={file:f,at:new Date().toISOString(),report:out};saveLedger(l);
-    log('Imported. Scan report: '+path.join(out,'PULSE_report.html')+' | Repository: '+path.join(REPO,'repository','PULSE_repository.html'));
+    log('Imported. Repository (all posts): '+path.join(REPO,'repository','PULSE_repository.html')+' | This scan: '+out);
    }else{
     const msg=((r.stderr||'')+(r.stdout||'')).trim().split('\n').filter(x=>/Error|error|refuse|open/.test(x)).slice(-1)[0]||('exit '+r.status);
     l.failed[hash]={file:f,at:new Date().toISOString(),error:msg};saveLedger(l);
@@ -54,6 +54,8 @@ function tick(){
  }catch(e){log('Watcher error: '+e.message);}
  finally{busy=false;}
 }
-log('Watching '+INBOX+(ONCE?' (single pass)':' — leave this window open. Ctrl+C to stop.'));
+log('PULSE watcher. Inbox: '+INBOX);
+log('Each new capture JSON here is imported within ~15 s, then moved to '+ARCHIVE+'.');
+log('Open '+path.join(REPO,'repository','PULSE_repository.html')+' for all posts.'+(ONCE?' (single pass)':' Leave this window open. Ctrl+C to stop.'));
 tick();
 if(!ONCE)setInterval(tick,15000);

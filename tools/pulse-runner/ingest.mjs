@@ -71,8 +71,15 @@ for(const p of ['threads','x','tiktok','youtube']){
  console.log(p.padEnd(8),JSON.stringify(s.coverage),'posts:',rows.length,'dropped by filter:',dropped);
 }
 fs.writeFileSync(OUT+'/finalize-result.json',JSON.stringify(result,null,1));
-const py=spawnSync(process.platform==='win32'?'python':'python3',[HERE+'/build_report.py',OUT],{stdio:'inherit'});
-if(py.status!==0)throw Error('Report builder failed (needs Python 3 with openpyxl: pip install openpyxl). Per-platform files are already in '+OUT);
+// Overall report + workbook need Python 3 with openpyxl. If unavailable, warn and keep going:
+// per-platform dashboards and the all-platform repository are built in Node regardless.
+let pyOk=false;
+for(const [cmd,pre] of process.platform==='win32'?[['python',[]],['py',['-3']],['python3',[]]]:[['python3',[]],['python',[]]]){
+ const py=spawnSync(cmd,[...pre,HERE+'/build_report.py',OUT],{stdio:'inherit'});
+ if(py.status===0){pyOk=true;break;}
+ if(py.error?.code!=='ENOENT'&&py.status!==9009)break;
+}
+if(!pyOk)console.warn('WARNING: overall report/workbook skipped (needs Python 3 + openpyxl: pip install openpyxl). Dashboards and repository are still built.');
 const REPO_OUT=path.resolve(opt('--repository')??REPO+'/repository');
-const rep=buildRepository({dataDir:DATA,outDir:REPO_OUT,latestReport:path.join(OUT,'PULSE_report.html'),latestRuns:Object.fromEntries(Object.entries(result).map(([p,v])=>[p,v.run_id]))});
-console.log('\nDone.\n  Scan report:  '+path.join(OUT,'PULSE_report.html')+'\n  Scan workbook: '+path.join(OUT,'PULSE_tracker.xlsx')+'\n  Repository:   '+path.join(REPO_OUT,'PULSE_repository.html')+' ('+rep.posts+' posts, all platforms, all scans)');
+const rep=buildRepository({dataDir:DATA,outDir:REPO_OUT,latestReport:pyOk?path.join(OUT,'PULSE_report.html'):null,latestRuns:Object.fromEntries(Object.entries(result).map(([p,v])=>[p,v.run_id]))});
+console.log('\nDone.'+(pyOk?'\n  Scan report:  '+path.join(OUT,'PULSE_report.html')+'\n  Scan workbook: '+path.join(OUT,'PULSE_tracker.xlsx'):'\n  Scan dashboards: '+OUT+' (threads/, x/, tiktok/, youtube/)')+'\n  Repository:   '+path.join(REPO_OUT,'PULSE_repository.html')+' ('+rep.posts+' posts, all platforms, all scans)');
