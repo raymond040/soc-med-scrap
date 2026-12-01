@@ -3,12 +3,33 @@
 const C=self.PULSE_CONFIG,KEY='pulse_capture';
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let stopRequested=false,repeatTimer=null;
+let stopRequested=false;
+const AUTO=new URLSearchParams(location.search).get('auto')==='1';
+const DEFAULTS={schedule_on:true,schedule_mode:'core',schedule_every:60,autodl:false,sheet_url:'',sheet_token:''};
+let S={...DEFAULTS};
 const BLOCK_TEXT=/(log ?in|sign ?in|sign ?up) to (continue|see|view)|something went wrong|try again later|rate limit|too many requests|captcha|verify (that )?you('| a)re (a )?human|unusual traffic|suspicious activity|account (is )?(locked|suspended)/i;
 const BLOCK_URL=/\/login|\/i\/flow|onboarding|accounts\.google\.com|consent\.youtube|\/challenge|\/captcha/i;
 const NO_RESULTS=/no results|couldn.t find|no matching|tiada hasil|try searching for something else|did not match any/i;
 
 function log(msg,cls){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+'  '+msg;if(cls)d.className=cls;$('log').appendChild(d);$('log').scrollTop=1e9;}
+async function loadSettings(){S={...DEFAULTS,...((await chrome.storage.local.get('pulse_settings')).pulse_settings??{})};return S;}
+async function saveSettings(patch){S={...S,...patch};await chrome.storage.local.set({pulse_settings:S});chrome.runtime.sendMessage('pulse-rearm').catch(()=>{});}
+const sheetOn=()=>/^https:\/\/script\.google(usercontent)?\.com\//.test(S.sheet_url)&&!!S.sheet_token;
+async function postOne(entry){
+ const r=await fetch(S.sheet_url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:S.sheet_token,...entry}),redirect:'follow',credentials:'include'});
+ const t=await r.text();let j;try{j=JSON.parse(t);}catch{throw Error(/<html/i.test(t)?'sheet returned a web page (check web app access / sign-in)':'unexpected reply');}
+ if(!j.ok)throw Error(j.error||'sheet error');return j;
+}
+async function outbox(){return (await chrome.storage.local.get('pulse_outbox')).pulse_outbox??[];}
+// Sends queued results first (oldest first), then this one. Anything that fails stays queued for the next attempt.
+async function deliver(item,cap){
+ if(!sheetOn())return;
+ const q=await outbox();if(item)q.push({item,run:{id:cap.started_at,mode:cap.mode}});
+ let sent=0,last=null;
+ while(q.length){try{last=await postOne(q[0]);q.shift();sent++;}catch(e){await chrome.storage.local.set({pulse_outbox:q});log('Sheet not reached ('+e.message+'). '+q.length+' result(s) queued; will retry.','warn');return;}}
+ await chrome.storage.local.set({pulse_outbox:q});
+ if(item&&last)log('  → sheet: '+last.new_posts+' new, '+last.repeats+' repeat(s)'+(last.dropped_no_anchor?', '+last.dropped_no_anchor+' without MY anchor':'')+(sent>1?' (+'+(sent-1)+' queued sent)':''));
+}
 async function load(){return (await chrome.storage.local.get(KEY))[KEY]??{schema:'pulse-capture-1',config_version:C.version,started_at:null,items:[]};}
 async function save(cap){await chrome.storage.local.set({[KEY]:cap});}
 const modeNow=()=>(document.querySelector('input[name=mode]:checked')||{}).value||'sweep';
@@ -69,6 +90,8 @@ async function runPlatform(p,mode,cap,progress,slot){
   const {item,navStart,blocked:b}=await captureOne(tabId,p,q);
   Object.assign(item,{anchor:q.anchor,category:q.category});
   cap.items.push(item);cap.finished_at=new Date().toISOString();await save(cap);progress();
+  await chrome.storage.local.set({pulse_active:{at:Date.now(),mode}});
+  await deliver(item,cap);
   log(P.label+' | '+q.label+' -> '+item.status+' ('+item.cards.length+')'+(item.reason?' — '+item.reason:''),item.status==='complete'?'':'warn');
   if(b){blocked=true;log(P.label+' stopped for this run. Check the account in a normal tab before the next run. No retry.','warn');}
   const wait=P.gap_ms-(Date.now()-navStart);if(wait>0&&!stopRequested)await sleep(wait);
@@ -88,12 +111,19 @@ async function run(){
  await Promise.all(chosen.map((p,i)=>runPlatform(p,mode,cap,progress,i).catch(e=>log(C.platforms[p].label+' error: '+e.message,'warn'))));
  $('status').textContent=stopRequested?'Stopped. Start resumes; Download saves what you have.':'Finished.';
  log(stopRequested?'Stopped by you.':'All platforms finished.');$('start').disabled=false;$('stop').disabled=true;
+ await chrome.storage.local.remove('pulse_active');
  if(stopRequested)return;
- if($('autodl').checked){const ok=await autoSave();if(!ok)return;}
- if($('repeat').checked&&!$('autodl').checked)log('Repeat needs automatic save turned on (otherwise each run would resume the last one). Repeat skipped.','warn');
- if($('repeat').checked&&$('autodl').checked){$('stop').disabled=false;const mins=Math.max(15,Number($('every').value)||60),at=Date.parse(cap.started_at)+mins*60000,wait=Math.max(5000,at-Date.now());
-  $('next').textContent='Next run starts at '+new Date(Date.now()+wait).toLocaleTimeString()+'.';log('Next run scheduled in '+Math.round(wait/60000)+' min.');
-  repeatTimer=setTimeout(()=>{$('next').textContent='';run().catch(e=>log('Error: '+e.message,'warn'));},wait);}
+ await finishDelivery();
+}
+// After a full run: make sure everything reached the sheet (and/or a file), then clear the browser copy.
+async function finishDelivery(){
+ if(sheetOn()){await deliver(null);const left=(await outbox()).length;
+  if(left){log(left+' result(s) still queued for the sheet; kept here and retried on the next run.','warn');return false;}
+  log('All results are in the Google Sheet.');}
+ if(S.autodl){const ok=await autoSave();if(!ok)return false;}
+ else if(sheetOn()){await chrome.storage.local.remove(KEY);}
+ else{log('No Google Sheet set and file saving is off: results stay in this browser. Use "Download capture file" or set up the sheet.','warn');return false;}
+ return true;
 }
 // Saves the capture silently into Downloads/pulse-captures/ and clears it from the browser only after Chrome confirms the file is complete.
 async function autoSave(){
@@ -105,9 +135,9 @@ async function autoSave(){
   const ok=await new Promise(res=>{const t=setTimeout(()=>{chrome.downloads.onChanged.removeListener(f);res(false);},120000);
    const f=d=>{if(d.id===id&&d.state){if(d.state.current==='complete'){clearTimeout(t);chrome.downloads.onChanged.removeListener(f);res(true);}else if(d.state.current==='interrupted'){clearTimeout(t);chrome.downloads.onChanged.removeListener(f);res(false);}}};
    chrome.downloads.onChanged.addListener(f);});
-  if(!ok){log('Automatic save did not complete. Results are kept here; use "Download capture file". Repeat paused.','warn');return false;}
+  if(!ok){log('Automatic save did not complete. Results are kept here; use "Download capture file".','warn');return false;}
   await chrome.storage.local.remove(KEY);log('Saved '+name+' ('+cap.items.length+' searches) and cleared it from the browser.');return true;
- }catch(e){log('Automatic save failed: '+e.message+'. Results are kept here; use "Download capture file". Repeat paused.','warn');return false;}
+ }catch(e){log('Automatic save failed: '+e.message+'. Results are kept here; use "Download capture file".','warn');return false;}
  finally{setTimeout(()=>URL.revokeObjectURL(url),5000);}
 }
 async function download(){
@@ -117,8 +147,34 @@ async function download(){
  log('Downloaded '+cap.items.length+' searches. Next: node tools/pulse-runner/ingest.mjs <that file>');
 }
 $('start').onclick=()=>run().catch(e=>{log('Error: '+e.message,'warn');$('start').disabled=false;$('stop').disabled=true;});
-$('stop').onclick=()=>{stopRequested=true;$('stop').disabled=true;if(repeatTimer){clearTimeout(repeatTimer);repeatTimer=null;$('next').textContent='';log('Repeat cancelled.');}};
+$('stop').onclick=()=>{stopRequested=true;$('stop').disabled=true;};
 $('dl').onclick=download;
 $('clear').onclick=async()=>{if(confirm('Delete the saved results in this browser? Download them first if you need them.')){await chrome.storage.local.remove(KEY);log('Cleared.');}};
-renderModes();renderPlatforms();
-load().then(c=>{if(c.items.length)log(c.items.length+' searches already saved from an earlier session. Start resumes; Download saves them.');});
+function bindSettings(){
+ $('sheet_url').value=S.sheet_url;$('sheet_token').value=S.sheet_token;$('schedule_on').checked=S.schedule_on;$('schedule_every').value=S.schedule_every;$('schedule_mode').value=S.schedule_mode;$('autodl').checked=S.autodl;
+ $('save_sheet').onclick=async()=>{await saveSettings({sheet_url:$('sheet_url').value.trim(),sheet_token:$('sheet_token').value.trim()});log(sheetOn()?'Sheet settings saved.':'Sheet settings saved, but the URL must start with https://script.google.com/ and a token is needed.',sheetOn()?'':'warn');};
+ $('test_sheet').onclick=async()=>{await saveSettings({sheet_url:$('sheet_url').value.trim(),sheet_token:$('sheet_token').value.trim()});if(!sheetOn()){log('Enter the web app URL and token first.','warn');return;}
+  try{await postOne({run:{id:'connection-test',mode:'test'},item:{platform:'threads',query:'connection test',observed_at:new Date().toISOString(),publication_browser_offset_minutes:-new Date().getTimezoneOffset(),cards:[],status:'complete',reason:'Connection test from PULSE Runner'}});log('Sheet connection OK (a "connection test" row was added to the Scans tab).');}catch(e){log('Sheet test failed: '+e.message,'warn');}};
+ for(const id of ['schedule_on','schedule_every','schedule_mode','autodl'])$(id).addEventListener('change',()=>saveSettings({schedule_on:$('schedule_on').checked,schedule_every:Math.max(15,Number($('schedule_every').value)||60),schedule_mode:$('schedule_mode').value,autodl:$('autodl').checked}).then(showNext));
+}
+async function showNext(){const a=await chrome.alarms.get('pulse-schedule');$('next').textContent=S.schedule_on&&a?'Next scheduled run: '+new Date(a.scheduledTime).toLocaleTimeString()+' ('+S.schedule_mode+', every '+S.schedule_every+' min).':'Schedule is off.';}
+async function autoRun(){
+ const cap=await load(),q=await outbox();
+ if(cap.items.length&&!cap.finished_ok){
+  // A previous run was interrupted. If it is fully delivered to the sheet, start fresh; otherwise keep it and try delivery first.
+  if(sheetOn()&&!q.length)await chrome.storage.local.remove(KEY);
+  else if(sheetOn()){await deliver(null);if((await outbox()).length){log('Previous results still not delivered to the sheet; this scheduled run is skipped.','warn');return;}await chrome.storage.local.remove(KEY);}
+  else{log('Previous results not delivered (no sheet set). Scheduled run skipped.','warn');return;}
+ }
+ const r=document.querySelector('input[name=mode][value="'+S.schedule_mode+'"]');if(r){r.checked=true;renderPlatforms();}
+ log('Scheduled '+S.schedule_mode+' run starting.');
+ await run();
+ setTimeout(async()=>{const t=await chrome.tabs.getCurrent();if(t)chrome.tabs.remove(t.id);},5000);
+}
+(async()=>{
+ await loadSettings();renderModes();renderPlatforms();bindSettings();showNext();
+ const c=await load();
+ if(AUTO){autoRun().catch(e=>log('Scheduled run error: '+e.message,'warn'));return;}
+ if(c.items.length)log(c.items.length+' searches already saved from an earlier session. Start resumes; Download saves them.');
+ if(!sheetOn())log('Set up the Google Sheet below so every search goes straight into the master repository.','warn');
+})();

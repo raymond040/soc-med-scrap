@@ -456,7 +456,12 @@ Search verdicts: keep = 2+ posts needing handling; watch = 1; drop? = complete b
 3. Chrome → `chrome://extensions` → Developer mode on → Load unpacked → select the extension folder inside `tools/pulse-runner`. Pin **PULSE Runner**.
 4. In the same Chrome profile, sign in to Threads, X and TikTok with team accounts. YouTube works signed out.
 
-**Hands-off (recommended)**
+**Google Sheet mode (recommended)**
+1. Paste the generated Sheets script into the master sheet (Extensions → Apps Script), deploy it as a web app (execute as me), run PULSE → Set up, copy the URL and token into the runner, Test.
+2. The extension runs on a built-in schedule (default: core every 60 minutes) and sends each finished search to the sheet, with a retry queue if the sheet is unreachable.
+3. The sheet runs the same bundled engine as the local pipeline (identical priority, handling, market and date on a 118-post comparison), appends new posts, updates repeats (last seen, times seen, likes; re-triages if the text changed), logs every search, keeps live per-platform tabs, and serves a dashboard with platform tabs.
+
+**Local mode (optional)**
 1. Start the watcher (keeps running; can start at login). It watches `Downloads/pulse-captures`, imports each new capture once (content hash), archives it, and rebuilds the repository and that scan's report.
 2. In the runner: hourly, automatic save on, repeat every 60 minutes, Start. The runner saves each finished run silently and clears it from the browser only after Chrome confirms the file is complete.
 

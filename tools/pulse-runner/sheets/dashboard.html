@@ -1,0 +1,43 @@
+<!doctype html><html><head><base target="_top"><meta charset="utf-8"><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mute:#666;--line:#e3e3e3;--head:#1f3864;--headfg:#fff;--chip:#eef2fb;--on:#1f3864;--onfg:#fff;--p0:#b00020;--p1:#c25700;--p2:#8a6d00;--link:#0b57d0}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#141414;--fg:#eaeaea;--mute:#a0a0a0;--line:#333;--head:#2b4a80;--headfg:#fff;--chip:#22304d;--on:#7fa6ff;--onfg:#0b0b0b;--p0:#ff6b7a;--p1:#ffa463;--p2:#e6c84f;--link:#8ab4ff}}
+body{font-family:Arial,system-ui,sans-serif;background:var(--bg);color:var(--fg);margin:0;padding:18px;line-height:1.4}
+h1{margin:0}.mute{color:var(--mute);font-size:12px}.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:7px 14px;border-radius:16px;cursor:pointer;font-size:14px}.tab.on{background:var(--on);color:var(--onfg);border-color:var(--on)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.kpi{background:var(--chip);border-radius:6px;padding:8px 12px;min-width:110px}.kpi b{display:block;font-size:20px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}select,input{font-size:13px;padding:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{background:var(--head);color:var(--headfg);text-align:left;position:sticky;top:0;white-space:nowrap}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}td.t{min-width:320px;max-width:640px}.P0{color:var(--p0);font-weight:bold}.P1{color:var(--p1);font-weight:bold}.P2{color:var(--p2);font-weight:bold}
+a{color:var(--link)}.new{background:var(--chip);border-radius:3px;padding:1px 5px;font-size:11px}h2{font-size:15px;margin:22px 0 6px}
+</style></head><body>
+<h1>PULSE dashboard</h1><div class="mute" id="meta">Loading…</div>
+<div class="tabs" id="tabs"></div>
+<div class="kpis" id="kpis"></div>
+<div class="bar"><input type="search" id="q" placeholder="Search text…" style="min-width:240px">
+<select id="prio"><option value="">All priorities</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option></select>
+<select id="hand"><option value="">All handling</option><option>Needs handling</option><option>Review needed</option><option>No CS handling suggested</option></select>
+<select id="mkt"><option value="">All markets</option><option>MY</option><option>SG</option><option>PH</option><option>ID</option><option>unknown</option></select>
+<label><input type="checkbox" id="fresh"> New in last 24 h</label></div>
+<div class="mute" id="count"></div>
+<div class="wrap"><table><thead><tr><th>Priority</th><th>Platform</th><th>Handling</th><th>Market</th><th>Topic</th><th>Published</th><th>First seen</th><th>Seen</th><th>Likes</th><th>Status</th><th>Post</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Recent searches</h2><div class="wrap"><table><thead><tr><th>Time</th><th>Platform</th><th>Search</th><th>Status</th><th>Kept</th><th>New</th><th>Repeats</th><th>Dropped</th></tr></thead><tbody id="scans"></tbody></table></div>
+<script>
+var D=null,TAB='All',$=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmt(t){return t?new Date(t).toLocaleString('en-GB',{timeZone:'Asia/Kuala_Lumpur',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'';}
+function rowsFor(){var q=$('q').value.toLowerCase(),day=Date.now()-86400000;return D.rows.filter(function(r){return (TAB==='All'||r.platform===TAB)&&(!$('prio').value||r.priority===$('prio').value)&&(!$('hand').value||r.handling===$('hand').value)&&(!$('mkt').value||r.market===$('mkt').value)&&(!$('fresh').checked||Date.parse(r.first_seen)>day)&&(!q||(r.text+' '+r.url).toLowerCase().indexOf(q)>=0);});}
+function render(){
+ var tabs=['All','Threads','X','TikTok','YouTube'];
+ $('tabs').innerHTML=tabs.map(function(t){var n=t==='All'?D.rows.length:D.rows.filter(function(r){return r.platform===t;}).length;return '<button class="tab'+(t===TAB?' on':'')+'" data-t="'+t+'">'+t+' ('+n+')</button>';}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){TAB=b.getAttribute('data-t');render();};});
+ var rs=rowsFor(),day=Date.now()-86400000,k=function(l,v){return '<div class="kpi">'+l+'<b>'+v+'</b></div>';};
+ $('kpis').innerHTML=k('Posts',rs.length)+k('Needs handling',rs.filter(function(r){return r.handling==='Needs handling';}).length)+k('P0–P2',rs.filter(function(r){return /P[012]/.test(r.priority);}).length)+k('New in 24 h',rs.filter(function(r){return Date.parse(r.first_seen)>day;}).length)+k('Malaysia',rs.filter(function(r){return r.market==='MY';}).length);
+ $('count').textContent='Showing '+Math.min(500,rs.length)+' of '+rs.length+(D.total>D.rows.length?' (dashboard loads the newest '+D.rows.length+' of '+D.total+'; the sheet has all)':'');
+ $('rows').innerHTML=rs.slice(0,500).map(function(r){return '<tr><td class="'+esc(r.priority)+'">'+esc(r.priority)+'</td><td>'+esc(r.platform)+'</td><td title="'+esc(r.handling_reason)+'">'+esc(r.handling)+'</td><td>'+esc(r.market)+'</td><td>'+esc(r.topic)+'</td><td>'+esc(r.published)+'</td><td>'+fmt(r.first_seen)+'</td><td>'+esc(r.times_seen)+'</td><td>'+esc(r.likes)+'</td><td>'+esc(r.status)+'</td><td class="t">'+(Date.parse(r.first_seen)>day?'<span class="new">NEW</span> ':'')+esc(r.text)+' <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a></td></tr>';}).join('');
+ var sc=D.scans.filter(function(s){return TAB==='All'||s.platform===TAB;}).slice(-60).reverse();
+ $('scans').innerHTML=sc.map(function(s){return '<tr><td>'+fmt(s.time)+'</td><td>'+esc(s.platform)+'</td><td>'+esc(s.search)+'</td><td>'+esc(s.status)+'</td><td>'+esc(s.kept)+'</td><td>'+esc(s.new_posts)+'</td><td>'+esc(s.repeats)+'</td><td>'+esc(s.dropped)+'</td></tr>';}).join('');
+}
+['q','prio','hand','mkt','fresh'].forEach(function(id){$(id).addEventListener('input',function(){if(D)render();});});
+function load(){google.script.run.withSuccessHandler(function(d){D=d;$('meta').textContent='Updated '+fmt(d.generated_at)+' MYT · '+d.total+' posts in the repository · search list '+d.version+' · triage is unvalidated rules; allegations unverified';render();}).withFailureHandler(function(e){$('meta').textContent='Could not load: '+e.message;}).getDashboardData();}
+load();setInterval(load,300000);
+</script></body></html>

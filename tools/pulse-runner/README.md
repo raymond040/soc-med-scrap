@@ -11,7 +11,28 @@ Two steps: a Chrome extension captures, one command builds every report. Both ar
 3. Chrome → `chrome://extensions` → turn on **Developer mode** → **Load unpacked** → pick `tools/pulse-runner/extension`.
 4. In the same Chrome profile, be signed in to Threads, X and TikTok (team accounts). YouTube works signed out.
 
-## Hands-off mode (recommended)
+## Google Sheet mode (recommended): hourly, hands-off, no files
+
+Each search goes straight from the extension into a Google Sheet. The Sheet runs the same engine as this repo (verified identical verdicts), keeps **one row per post** (repeats only update "Last seen" and "Times seen"), logs every search, has a live tab per platform, and serves a dashboard.
+
+**One-time setup (≈5 min)**
+1. Open the master sheet (or any new Google Sheet) → **Extensions → Apps Script**. Delete the sample code, paste the whole of `tools/pulse-runner/sheets/PULSE.gs`, save.
+2. **Deploy → New deployment →** type **Web app**, Execute as **Me**, Who has access **Anyone** (or anyone in your company) → Deploy → authorise.
+3. Back in the sheet, reload it → menu **PULSE → Set up / connection details**. It creates the tabs (Repository, Scans, Threads, X, TikTok, YouTube) and shows the **web app URL** and **token**.
+4. In the PULSE Runner page: paste URL and token → **Save** → **Test** (adds a "connection test" row to Scans).
+5. Schedule is **on by default: core every 60 minutes**. Keep Chrome open and the computer awake. Change the size or interval on the runner page.
+
+**What you get**
+| Where | What |
+|---|---|
+| Sheet → Repository | every post ever captured, all platforms, one row per post: first/last seen, times seen, priority, topic, market, handling, published, likes, first search, anchor, text, changed-at; **Status / Owner / Notes** columns for the team (never overwritten) |
+| Sheet → Threads / X / TikTok / YouTube | live filtered views of Repository per platform, sorted by priority then last seen |
+| Sheet → Scans | one row per search: status, captured, kept, dropped (no MY anchor), new, repeats |
+| Web app URL | dashboard: tabs All / Threads / X / TikTok / YouTube, KPIs, filters, NEW in last 24 h, recent searches; refreshes every 5 min |
+
+If the sheet can't be reached, results queue in the extension and are sent on the next attempt; nothing is dropped. When the engine changes, rebuild with `node tools/pulse-runner/sheets/build-apps-script.mjs`, paste the new `PULSE.gs`, and **Deploy → Manage deployments → Edit → New version**.
+
+## Local mode (optional): watcher + HTML repository on this computer
 
 1. Start the watcher once: double-click `tools/pulse-runner/start-watcher.cmd` (or `node tools/pulse-runner/watch.mjs`). To start it at every login: Win+R → `shell:startup` → put a shortcut to `start-watcher.cmd` there.
 2. In the PULSE Runner page: choose **hourly**, keep **Save the capture file automatically** ticked, tick **Repeat every 60 minutes**, press **Start**, and leave the tab open.

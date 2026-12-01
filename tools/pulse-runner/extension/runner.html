@@ -10,9 +10,14 @@ fieldset{border:1px solid var(--line);margin:16px 0}#log{white-space:pre-wrap;fo
 <p class="mute">Opens each search once in a window per platform you can watch, waits for it to load, reads the first 12 visible results, and moves on at a fixed pace. No scrolling, clicking, posting, or stealth. Stops a platform on any login wall, CAPTCHA, or error page. Your results stay in this browser until you download them.</p>
 <fieldset><legend>Run size</legend><div id="modes"></div><p id="modenote" class="mute"></p></fieldset>
 <fieldset><legend>Platforms</legend><div id="plats"></div></fieldset>
-<fieldset><legend>Automation</legend>
-<label><input type="checkbox" id="autodl" checked> Save the capture file automatically when a run finishes (to Downloads\pulse-captures, picked up by the watcher)</label><br>
-<label><input type="checkbox" id="repeat"> Repeat: start a new run every <input type="number" id="every" value="60" min="15" max="1440" style="width:70px"> minutes (keep this tab open)</label>
+<fieldset><legend>Google Sheet (master repository)</legend>
+<label>Web app URL <input id="sheet_url" style="width:70%" placeholder="https://script.google.com/macros/s/…/exec"></label><br>
+<label>Token <input id="sheet_token" style="width:40%"></label> <button id="save_sheet">Save</button> <button id="test_sheet">Test</button>
+<p class="mute">Each finished search is sent straight to the sheet. If the sheet can't be reached, results wait in a queue here and are retried automatically.</p></fieldset>
+<fieldset><legend>Schedule</legend>
+<label><input type="checkbox" id="schedule_on"> Run automatically every <input type="number" id="schedule_every" value="60" min="15" max="1440" style="width:70px"> minutes, run size <select id="schedule_mode"><option>hourly</option><option selected>core</option><option>sweep</option></select></label>
+<p class="mute">Chrome must stay open and the computer awake. A scheduled run opens its own pinned tab and windows and closes them when done; a slot is skipped if the previous run is still going.</p>
+<label><input type="checkbox" id="autodl"> Also save each run as a file to Downloads\pulse-captures (only needed for the local watcher)</label>
 <p id="next" class="mute"></p></fieldset>
 <button id="start">Start</button><button id="stop" disabled>Stop</button><button id="dl">Download capture file</button><button id="clear">Clear saved results</button>
 <div class="bar"><div id="prog"></div></div><div id="status" class="mute"></div>
