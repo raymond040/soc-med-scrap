@@ -1,5 +1,5 @@
 {
-  "version": "my-anchors-1",
+  "version": "my-anchors-2",
   "status": "UNVALIDATED. Every search contains a Malaysia-specific anchor. Issue terms come from the XHS taxonomy (packages/core/config/issue-taxonomy.json). Edit anchors here; edit issue terms in the taxonomy.",
   "anchors": [
     {
@@ -13,6 +13,15 @@
       "q": "@shopeemy",
       "primary": true,
       "note": "mentions/tags of the official MY account; on X the account is @ShopeeMY (seen live)"
+    },
+    {
+      "id": "at_shopee_my",
+      "q": "@shopee_my",
+      "primary": true,
+      "platforms": [
+        "threads"
+      ],
+      "note": "official Shopee Malaysia handle on Threads (seen tagged in captured posts)"
     },
     {
       "id": "shopeemy",
@@ -51,9 +60,14 @@
     "note": "A post is kept only if its text contains one of the Malaysia anchors. Posts without one are dropped at import and counted per search; the capture file keeps everything."
   },
   "modes": {
-    "hourly": "Each Malaysia anchor alone, newest first (X: one OR search). Catches posts published since the last run; triage assigns the issue. About 3–5 minutes.",
+    "hourly": "Each Malaysia anchor alone, newest first (X: one OR search). Threads, X and TikTok only; YouTube found few fresh complaints, so it runs in core/sweep. About 3–5 minutes.",
     "core": "Every anchor alone + 10 priority categories × first English and first Malay term × the 2 primary anchors. For frequent runs.",
     "sweep": "Every anchor alone + all 22 categories × first English and first Malay term × the 2 primary anchors. Daily.",
     "exhaustive": "Every anchor alone + all 22 categories × every English and Malay term (214) × every anchor. Very long; X uses OR-grouping so it stays short there."
-  }
+  },
+  "hourly_platforms": [
+    "threads",
+    "x",
+    "tiktok"
+  ]
 }

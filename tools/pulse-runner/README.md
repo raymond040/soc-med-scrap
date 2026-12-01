@@ -24,16 +24,16 @@ Two steps: a Chrome extension captures, one command builds every report. Both ar
 ## Each run (manual)
 
 1. Click the **PULSE Runner** icon → pick a **run size** → tick platforms → **Start**. One window per platform opens, tiled so none is hidden; leave them open and uncovered.
-   - Every search contains a Malaysia anchor: `"Shopee Malaysia"`, `@shopeemy`, `shopeemy`, `"Shopee MY"`, `#shopeemalaysia` (`queries.json`).
+   - Every search contains a Malaysia anchor: `"Shopee Malaysia"`, `@shopeemy`, `@shopee_my` (Threads), `shopeemy`, `"Shopee MY"`, `#shopeemalaysia` (`queries.json`).
    - Each anchor is searched **alone** (newest posts about Shopee MY, any issue) and **combined with issue terms** from the XHS taxonomy (22 categories, 113 English + 101 Malay terms).
    - X uses OR-search, so one search covers every anchor × every term of a category.
 
    | Run size | Threads | X | TikTok | YouTube | Use for |
    |---|---|---|---|---|---|
-   | hourly | 5 (~3 min) | 1 | 5 | 5 | every hour: each anchor alone, newest first |
-   | core | 45 (~26 min) | 15 (~19 min) | 45 (~30 min) | 45 (~26 min) | a few times a day, 10 priority categories |
-   | sweep | 93 (~54 min) | 27 (~34 min) | 93 (~62 min) | 93 (~54 min) | daily, all 22 categories |
-   | exhaustive | 1,070 (~10 h) | 27 (~34 min) | 1,070 (~12 h) | 1,070 (~10 h) | rarely; every anchor × every term |
+   | hourly | 6 (~4 min) | 1 | 5 | — | every hour: each anchor alone, newest first (YouTube excluded: few fresh complaints) |
+   | core | 66 (~38 min) | 15 (~19 min) | 45 (~30 min) | 45 (~26 min) | a few times a day, 10 priority categories |
+   | sweep | 138 (~80 min) | 27 (~34 min) | 93 (~62 min) | 93 (~54 min) | daily, all 22 categories |
+   | exhaustive | 1,284 (~12.5 h) | 27 (~34 min) | 1,070 (~12 h) | 1,070 (~10 h) | rarely; every anchor × every term |
 
    Switching run size: Download, then Clear saved results, then Start (one run size per capture file).
    Platforms run side by side, so total time ≈ the slowest platform. Fixed gaps: Threads 35 s, X 75 s, TikTok 40 s, YouTube 35 s.

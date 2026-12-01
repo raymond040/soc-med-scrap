@@ -39,3 +39,24 @@ export function parsePublicationLabel(value,observedAt,{offsetMinutes=null,infer
 export function publicationDisplay(record){
  return record.publication_display||record.published_at||record.published_label||'Unknown — not captured';
 }
+
+// Shared by browser lanes and displays (moved from browser-lane so both read short labels identically).
+// "4d ago" / "1mo ago" / "3h ago" -> "4 days ago" etc. The original label is still stored unchanged.
+const UNITS={s:'second',m:'minute',h:'hour',d:'day',w:'week',mo:'month',y:'year'};
+export function expandCompactAgo(label){
+ // Also bare compact labels used by Threads/X/TikTok: "2h", "3d".
+ const m=String(label).match(/^(\d+)\s?(mo|s|m|h|d|w|y)(?: ago)?$/);
+ return m?m[1]+' '+UNITS[m[2]]+(m[1]==='1'?'':'s')+' ago':label;
+}
+// TikTok-style labels: "6-11" (month-day, no year) or "2021-6-14" (unpadded). The year for M-D is the capture year,
+// or the previous year if that date would be more than a day in the future. The original label is still stored.
+export function normalizeDateLabel(label,observedAt){
+ const s=String(label??'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+ const ok=(y,mo,d)=>mo>=1&&mo<=12&&d>=1&&d<=31;
+ if(m){const [y,mo,d]=[+m[1],+m[2],+m[3]];return ok(y,mo,d)?`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`:s;}
+ m=s.match(/^(\d{1,2})-(\d{1,2})$/);const t=Date.parse(observedAt);
+ if(m&&Number.isFinite(t)){const mo=+m[1],d=+m[2];if(!ok(0,mo,d))return s;const now=new Date(t+8*3600000);let y=now.getUTCFullYear();
+  if(Date.UTC(y,mo-1,d)>Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())+86400000)y--;
+  return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
+ return s;
+}

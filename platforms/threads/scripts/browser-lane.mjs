@@ -44,7 +44,7 @@ export function browserLifecycle({root=DEFAULT_ROOT,queries=browserQueries(),jit
   version:'threads-browser-1',platform:'threads',project:PROJECT,root,
   queries:queries.map(q=>q.label),maxCards:MAX_POSTS,linkBase:'https://www.threads.com',
   observation:browserObservation,policyPath:CORE+'/config/policy.json',
-  testFiles:['run.mjs','browser-lane.mjs',...['run.mjs','run-delta.mjs','lean-hourly.mjs','reconcile.mjs','pilot-health.mjs','browser-safety.mjs','start-jitter.mjs'].map(f=>'../../../packages/core/tests/'+f)],
+  testFiles:['run.mjs','browser-lane.mjs',...['run.mjs','run-delta.mjs','lean-hourly.mjs','reconcile.mjs','pilot-health.mjs','browser-safety.mjs','start-jitter.mjs','rules-my.mjs'].map(f=>'../../../packages/core/tests/'+f)],
   hashDirs:['src','scripts','config','tests','../../packages/core/src','../../packages/core/scripts','../../packages/core/config'],
   jitter,
   caveat:'Bounded first-12 visible Threads search results per query, ranked by Threads for the signed-in account; not full-platform coverage or verified incidents.'

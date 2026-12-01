@@ -31,6 +31,7 @@ export function buildQueries(platform,mode){
  const add=(q,meta)=>{if(seen.has(q))return;seen.add(q);out.push({label:q,q,...meta});};
  // hourly: newest posts naming any Malaysia anchor. Issue terms are not needed for recency; triage assigns the issue.
  if(mode==='hourly'){
+  if(!(CFG.hourly_platforms??['threads','x','tiktok','youtube']).includes(platform))return out;
   if(platform==='x'&&CFG.x_or_grouping){add('('+allAnchors('x').map(x=>x.q).join(' OR ')+')',{anchor:'all (OR)',category:'(anchor only)'});return out;}
   for(const x of allAnchors(platform))add(x.q,{anchor:x.id,category:'(anchor only)'});return out;
  }

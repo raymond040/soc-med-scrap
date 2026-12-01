@@ -44,7 +44,7 @@ export function normalizeRecord(raw,now){
 }
 const patterns={
  brand: /shopee|shoppe|shope|虾皮|蝦皮|spx|collectco|橙色软件|橙色軟件|橙色平台/i,
- complaint:/complain|refund|rejected|refus|unfair|lost|wrong item|not receiv|not deliver|cancel|scam|fraud|rude|disappoint|frustrat|unresolved|not resolved|never resolved|no response|delayed|delay|投诉|投訴|退款|退货|退貨|拒绝|拒絕|丢|丟|不见|不見|被骗|被騙|欺诈|欺詐|不处理|不處理|生气|生氣|失望|扣款|封号|封號|不合理|投诉|aduan|ditolak|hilang|tak sampai|belum sampai|penipu|lambat|kecewa|batal|wang/i,
+ complaint:/complain|refund|rejected|refus|unfair|lost|wrong item|not receiv|not deliver|cancel|scam|fraud|rude|disappoint|frustrat|unresolved|not resolved|never resolved|no response|delayed|delay|投诉|投訴|退款|退货|退貨|拒绝|拒絕|丢|丟|不见|不見|被骗|被騙|欺诈|欺詐|不处理|不處理|生气|生氣|失望|扣款|封号|封號|不合理|投诉|aduan|ditolak|hilang|tak sampai|belum sampai|penipu|lambat|kecewa|batal|wang|teruk|tertipu|kena tipu|rosak|tak dapat|tak terima|belum terima|tak balas|tak layan|tak refund|salah barang|tidak sampai|penipuan|kesel|nyesel|dibatalkan/i,
  safety:/fire hazard|caught fire|data breach|leaked.{0,20}(?:data|address)|doxx|(?:was|were|got|seriously|physically)\s+injured|(?:injur(?:ed|ies)|death|died).{0,35}(?:hospital|ambulance|police)|烧伤|燒傷|受伤送医|受傷送醫|起火|泄露.{0,12}(?:资料|地址|数据)|洩露.{0,12}(?:資料|地址|數據)|cedera parah|kebocoran data/i,
  legal:/\bttpm\b|\bkpdn(?:kk|hep)?\b|tribunal|\bcourt\b|\bsaman\b|laporan polis|police report|\bbnm\b|\bjpdp\b|律师|律師|法庭|起诉|起訴|报警|報警|消费者权益|消費者權益/i,
  leadership:/\b(?:forrest li|chris feng|ye gang|tony hou|wang yanjun|david chen|ian ho)\b|林全武|李小冬/i,

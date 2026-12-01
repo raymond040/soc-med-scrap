@@ -65,6 +65,7 @@ Every search contains a **Malaysia anchor** so results are Malaysia-specific ("s
 |---|---|---|
 | `"Shopee Malaysia"` | yes | exact phrase |
 | `@shopeemy` | yes | mentions/tags of the official MY account; on X the account is @ShopeeMY (seen live) |
+| `@shopee_my` | yes | threads only; official Shopee Malaysia handle on Threads (seen tagged in captured posts) |
 | `shopeemy` | no | one-word form used in hashtags and handles |
 | `"Shopee MY"` | no |  |
 | `#shopeemalaysia` | no |  |
@@ -76,10 +77,10 @@ Every search contains a **Malaysia anchor** so results are Malaysia-specific ("s
 
 | Run size | What it searches | Threads | X | TikTok | YouTube | Time | Use |
 |---|---|---|---|---|---|---|---|
-| hourly | each anchor alone, newest first (X: one OR search of all anchors) | 5 | 1 | 5 | 5 | ~3 min | every hour |
-| core | anchors alone + 10 priority categories × first English and first Malay term × 2 primary anchors | 45 | 15 | 45 | 45 | ~30 min | a few times a day |
-| sweep | anchors alone + all 22 categories × first English and first Malay term × 2 primary anchors | 93 | 27 | 93 | 93 | ~1 h | daily |
-| exhaustive | anchors alone + all 22 categories × every English and Malay term × every anchor | 1,070 | 27 | 1,070 | 1,070 | 10–12 h | rarely (e.g. weekly overnight) |
+| hourly | each anchor alone, newest first (X: one OR search); Threads, X, TikTok only | 6 | 1 | 5 | 0 | ~3–4 min | every hour |
+| core | anchors alone + 10 priority categories × first English and first Malay term × primary anchors | 66 | 15 | 45 | 45 | ~30–40 min | a few times a day |
+| sweep | anchors alone + all 22 categories × first English and first Malay term × primary anchors | 138 | 27 | 93 | 93 | ~1–1.5 h | daily |
+| exhaustive | anchors alone + all 22 categories × every English and Malay term × every anchor | 1,284 | 27 | 1,070 | 1,070 | 10–12 h | rarely (e.g. weekly overnight) |
 
 Why hourly is anchors only: an hourly run only needs posts published since the last run, and an anchor searched alone, newest first, returns exactly those; triage assigns the issue afterwards. Issue terms only dig into older posts that earlier runs already caught. Limit: each search reads at most 12 posts, so if more than 12 new posts per anchor appear within an hour, the oldest are missed. A search that keeps returning a full 12 is the signal to run more often or add a core run. Threads largely ignores extra search words (narrow combinations still return 12 loosely matched posts), so deep combinations add little there.
 
@@ -114,6 +115,7 @@ function buildQueries(platform,mode){
  const add=(q,meta)=>{if(seen.has(q))return;seen.add(q);out.push({label:q,q,...meta});};
  // hourly: newest posts naming any Malaysia anchor. Issue terms are not needed for recency; triage assigns the issue.
  if(mode==='hourly'){
+  if(!(CFG.hourly_platforms??['threads','x','tiktok','youtube']).includes(platform))return out;
   if(platform==='x'&&CFG.x_or_grouping){add('('+allAnchors('x').map(x=>x.q).join(' OR ')+')',{anchor:'all (OR)',category:'(anchor only)'});return out;}
   for(const x of allAnchors(platform))add(x.q,{anchor:x.id,category:'(anchor only)'});return out;
  }
@@ -405,7 +407,7 @@ async function runPlatform(p,mode,cap,progress,slot){
 
 **Publication time**
 - Exact when the page gives a machine timestamp (`<time datetime>`), shown in MYT.
-- Otherwise the visible label is parsed: "22m", "3h", "4d ago", "Yesterday 16:14", "11-28" → estimated minute or day. Weeks, months and years stay as the label (display only). Never inferred from post IDs.
+- Otherwise the visible label is parsed: "22m", "3h", "4d ago", "Yesterday 16:14", "11-28" → estimated minute or day. TikTok "6-11" (no year) gets the capture year, or last year if that date is in the future; "2021-6-14" is padded. Months and years ("1mo ago") stay as the label. Never inferred from post IDs.
 
 **Market**
 - Malaysia signals (Malaysia, Shopee MY, 🇲🇾, RM amounts, TTPM, KPDN, shopee.com.my …), Singapore, Philippines (pesos, GCash, Tagalog/Cebuano words, @shopee_ph) and Indonesia (Rp, .co.id, Indonesian slang, @shopee_id).
@@ -424,7 +426,9 @@ async function runPlatform(p,mode,cap,progress,slot){
 - **Review needed:** ambiguous, too short, or relevance only from the search words.
 - Always a suggestion, not an action taken. Nothing is sent automatically.
 
-**Known triage gaps:** complaint vocabulary is English, Malay and Chinese; Indonesian, Tagalog and Cebuano complaints can be scored P3. "No Return & No Refund" sale listings and job ads can trigger false P2s.
+**Malay coverage (Dec 2026):** complaint and handling rules include Malay phrases (tak sampai, tak dapat, kena tipu, teruk, rosak, refund lambat, hilang, ditolak…) and Malay affiliate-promo markers (klik sini, beli sekarang, shopee short links…), with regression tests. On the first exhaustive capture this moved needs-handling from 13 to 62 posts and promos to no-CS-handling.
+
+**Known triage gaps:** Indonesian, Tagalog and Cebuano complaints can still be under-scored. "No Return & No Refund" sale listings and job ads can trigger false P2s. Labels older than days ("1mo ago") stay text.
 
 ---
 
@@ -482,12 +486,11 @@ Search verdicts: keep = 2+ posts needing handling; watch = 1; drop? = complete b
 | TikTok | Yes (after layout fix) | Captions and dates; most real Malaysian complaints found so far; captions only (spoken or on-screen complaints missed). |
 | YouTube | No | Few fresh complaints in testing; complaints tend to sit in comments, which are not collected. |
 
-Engine verification: shared engine reproduces the XHS reports byte-for-byte on the archived 232-post state; all 232 historical XHS posts re-score identically after the multi-platform rule changes; offline test suites pass for all platforms; the capture → import → reports chain was rehearsed end to end (full run, blocked platform, missing searches) with zero workbook formula errors.
+Engine verification: shared engine reproduces the XHS reports byte-for-byte on the archived 232-post state; all 232 historical XHS posts re-score identically after the multi-platform and Malay rule changes (only a synthetic Malay demo post changed, now correctly needs handling); offline test suites pass for all platforms; the capture → import → reports chain was rehearsed end to end (full run, blocked platform, missing searches) with zero workbook formula errors.
 
 **Open gaps**
 - No automatic translation of non-English posts.
 - No comments, replies, images, video content or OCR.
-- Threads' official Shopee Malaysia handle not confirmed.
 - Chinese-language Malaysian complaints not searched (no Malaysia-only Chinese anchor).
 - Triage precision and recall not yet measured on a reviewed sample; thresholds and owners not approved.
 - The official Threads API route exists (keyword search with an access token, 2,200 searches per user per 24 h, public results only after Meta approves the keyword-search permission) but is not in use.

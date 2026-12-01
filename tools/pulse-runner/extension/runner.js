@@ -20,7 +20,7 @@ function renderPlatforms(){
  for(const [k,p] of Object.entries(C.platforms)){
   const n=listFor(k,m).length,min=Math.round(n*p.gap_ms/60000);
   const l=document.createElement('label');l.style.cssText='display:block;margin:4px 0';
-  l.innerHTML=`<input type="checkbox" value="${k}" checked> ${p.label} <span class="mute">— ${n} searches, ${Math.round(p.gap_ms/1000)} s apart, about ${min} min</span>`;
+  l.innerHTML=n?`<input type="checkbox" value="${k}" checked> ${p.label} <span class="mute">— ${n} searches, ${Math.round(p.gap_ms/1000)} s apart, about ${min} min</span>`:`<input type="checkbox" value="${k}" disabled> ${p.label} <span class="mute">— not part of this run size</span>`;
   $('plats').appendChild(l);
  }
  $('modenote').textContent=C.mode_notes[m]+' Platforms run side by side in separate windows, so total time ≈ the slowest platform.';

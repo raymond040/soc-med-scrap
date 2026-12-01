@@ -21,7 +21,7 @@ export function threadsLifecycle({root=DEFAULT_ROOT,queries=loadQueries(),collec
   version:'threads-api-1',platform:'threads',project:PROJECT,root,
   queries:queries.map(q=>q.label),maxCards:collector.limit_per_page*collector.max_pages_per_query,
   linkBase:'https://www.threads.com',observation,policyPath:CORE+'/config/policy.json',
-  testFiles:['run.mjs',...['run.mjs','run-delta.mjs','lean-hourly.mjs','reconcile.mjs','pilot-health.mjs','browser-safety.mjs','start-jitter.mjs'].map(f=>'../../../packages/core/tests/'+f)],
+  testFiles:['run.mjs',...['run.mjs','run-delta.mjs','lean-hourly.mjs','reconcile.mjs','pilot-health.mjs','browser-safety.mjs','start-jitter.mjs','rules-my.mjs'].map(f=>'../../../packages/core/tests/'+f)],
   hashDirs:['src','scripts','config','tests','../../packages/core/src','../../packages/core/scripts','../../packages/core/config'],
   jitter,
   caveat:'Official Threads keyword search, bounded per query; ranking and coverage are decided by Meta and some keywords return nothing by policy. Not full-platform coverage or verified incidents.'
