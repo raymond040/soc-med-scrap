@@ -704,7 +704,7 @@ var PulseEngine = (() => {
     const observe = makeObservation({ source: item.platform + "_browser_first_batch", captureScope: "first_batch_visible_result_text", evidenceRef: "PULSE Runner extension; visible search-result text only" });
     const raw = { observed_at: item.observed_at, publication_browser_offset_minutes: item.publication_browser_offset_minutes };
     const rows = [];
-    let dropped = 0, unreadable = 0, firstError = "";
+    let dropped = 0, unreadable = 0, noText = 0, firstError = "";
     const seen = /* @__PURE__ */ new Set();
     for (const card of (_a = item.cards) != null ? _a : []) {
       const text = String((_b = card.text) != null ? _b : "").trim();
@@ -717,7 +717,7 @@ var PulseEngine = (() => {
         continue;
       }
       if (!text) {
-        unreadable++;
+        noText++;
         continue;
       }
       if (!MUST.test(text)) {
@@ -752,7 +752,7 @@ var PulseEngine = (() => {
         text: rec.text
       });
     }
-    return { rows, captured: ((_g = item.cards) != null ? _g : []).length, kept: rows.length, dropped_no_anchor: dropped, unreadable, first_error: firstError };
+    return { rows, captured: ((_g = item.cards) != null ? _g : []).length, kept: rows.length, dropped_no_anchor: dropped, no_text: noText, unreadable, first_error: firstError };
   }
   return __toCommonJS(engine_entry_exports);
 })();
@@ -827,7 +827,7 @@ function ingestItem_(item,run){
   rg.setValues([v]);nRep++;
  });
  if(adds.length)repo.getRange(repo.getLastRow()+1,1,adds.length,COLS.length).setValues(adds);
- scans.appendRow([now,run.id||'',run.mode||'',PulseEngine.LABEL[item.platform]||item.platform,item.query,item.status,res.captured,res.kept,res.dropped_no_anchor,nNew,nRep,(String(item.reason||'')+(res.unreadable?' | '+res.unreadable+' unreadable: '+res.first_error:'')).slice(0,300)]);
+ scans.appendRow([now,run.id||'',run.mode||'',PulseEngine.LABEL[item.platform]||item.platform,item.query,item.status,res.captured,res.kept,res.dropped_no_anchor,nNew,nRep,[String(item.reason||''),res.no_text?res.no_text+' without text (image/video only)':'',res.unreadable?res.unreadable+' unreadable: '+res.first_error:''].filter(Boolean).join(' | ').slice(0,300)]);
  return {ok:true,kept:res.kept,new_posts:nNew,repeats:nRep,dropped_no_anchor:res.dropped_no_anchor};
 }
 
@@ -838,11 +838,14 @@ function getDashboardData(){
  var repo=sheet_(REPO,COLS),last=repo.getLastRow(),rows=[];
  if(last>1){
   var v=repo.getRange(2,1,last-1,COLS.length).getValues();
-  rows=v.map(function(r){return {platform:r[0],id:r[1],url:r[2],first_seen:r[3]?new Date(r[3]).toISOString():'',last_seen:r[4]?new Date(r[4]).toISOString():'',times_seen:r[5],priority:r[6],topic:r[7],market:r[8],handling:r[9],handling_reason:r[10],published:r[11],likes:r[12],query:r[13],anchor:r[14],text:String(r[15]).slice(0,600),changed_at:r[16]?new Date(r[16]).toISOString():'',status:r[17],owner:r[18],notes:r[19]};});
+  // google.script.run cannot send Date objects: every field leaves as text or number.
+  var iso=function(x){var d=x instanceof Date?x:(x?new Date(x):null);return d&&!isNaN(d)?d.toISOString():'';};
+  var txt=function(x){return x instanceof Date?iso(x):(x==null?'':String(x));};
+  rows=v.map(function(r){return {platform:txt(r[0]),id:txt(r[1]),url:txt(r[2]),first_seen:iso(r[3]),last_seen:iso(r[4]),times_seen:Number(r[5])||0,priority:txt(r[6]),topic:txt(r[7]),market:txt(r[8]),handling:txt(r[9]),handling_reason:txt(r[10]),published:txt(r[11]),likes:txt(r[12]),query:txt(r[13]),anchor:txt(r[14]),text:txt(r[15]).slice(0,600),changed_at:iso(r[16]),status:txt(r[17]),owner:txt(r[18]),notes:txt(r[19])};});
   rows.sort(function(a,b){return (PRIO[a.priority]===undefined?9:PRIO[a.priority])-(PRIO[b.priority]===undefined?9:PRIO[b.priority])||(b.last_seen>a.last_seen?1:-1);});
  }
  var scans=sheet_(SCANS,SCAN_COLS),sl=scans.getLastRow(),recent=[];
- if(sl>1){var n=Math.min(400,sl-1);recent=scans.getRange(sl-n+1,1,n,SCAN_COLS.length).getValues().map(function(r){return {time:r[0]?new Date(r[0]).toISOString():'',run:r[1],mode:r[2],platform:r[3],search:r[4],status:r[5],captured:r[6],kept:r[7],dropped:r[8],new_posts:r[9],repeats:r[10],reason:r[11]};});}
+ if(sl>1){var n=Math.min(400,sl-1);recent=scans.getRange(sl-n+1,1,n,SCAN_COLS.length).getValues().map(function(r){var t=function(x){return x instanceof Date?x.toISOString():(x==null?'':String(x));};return {time:t(r[0]),run:t(r[1]),mode:t(r[2]),platform:t(r[3]),search:t(r[4]),status:t(r[5]),captured:t(r[6]),kept:t(r[7]),dropped:t(r[8]),new_posts:t(r[9]),repeats:t(r[10]),reason:t(r[11])};});}
  return {rows:rows.slice(0,8000),total:rows.length,scans:recent,generated_at:new Date().toISOString(),version:PulseEngine.VERSION};
 }
 
