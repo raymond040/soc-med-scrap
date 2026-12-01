@@ -15,10 +15,33 @@ function log(msg,cls){const d=document.createElement('div');d.textContent=new Da
 async function loadSettings(){S={...DEFAULTS,...((await chrome.storage.local.get('pulse_settings')).pulse_settings??{})};return S;}
 async function saveSettings(patch){S={...S,...patch};await chrome.storage.local.set({pulse_settings:S});chrome.runtime.sendMessage('pulse-rearm').catch(()=>{});}
 const sheetOn=()=>/^https:\/\/script\.google(usercontent)?\.com\//.test(S.sheet_url)&&!!S.sheet_token;
+// Direct call works when the web app allows "Anyone". Company-only web apps (URL has /a/<domain>/) need your Google
+// sign-in, which background requests can't carry, so those calls go through a pinned tab of the web app itself.
+let relayId=null;
+function parseReply(t){let j;try{j=JSON.parse(t);}catch{throw Error(/<html/i.test(t)?'got a web page instead of a reply (open the web app URL in Chrome and sign in)':'unexpected reply');}if(!j.ok)throw Error(j.error||'sheet error');return j;}
+async function relayTab(){
+ if(relayId){try{const t=await chrome.tabs.get(relayId);if(t)return relayId;}catch{}}
+ const t=await chrome.tabs.create({url:S.sheet_url,active:false,pinned:true});relayId=t.id;
+ await waitComplete(relayId,45000);await sleep(1500);return relayId;
+}
+async function closeRelay(){if(relayId){try{await chrome.tabs.remove(relayId);}catch{}relayId=null;}}
+async function postViaRelay(body){
+ const id=await relayTab(),tab=await chrome.tabs.get(id);
+ if(!/^https:\/\/script\.google\.com\//.test(tab.url||''))throw Error('the web app tab is not on script.google.com (sign in to Google in this Chrome, then retry)');
+ const [{result:r}]=await chrome.scripting.executeScript({target:{tabId:id},func:async(url,b)=>{try{const x=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:b,redirect:'follow'});return {ok:true,text:await x.text()};}catch(e){return {ok:false,error:String(e&&e.message||e)};}},args:[S.sheet_url,body]});
+ if(!r.ok)throw Error(r.error);return parseReply(r.text);
+}
 async function postOne(entry){
- const r=await fetch(S.sheet_url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:S.sheet_token,...entry}),redirect:'follow',credentials:'include'});
- const t=await r.text();let j;try{j=JSON.parse(t);}catch{throw Error(/<html/i.test(t)?'sheet returned a web page (check web app access / sign-in)':'unexpected reply');}
- if(!j.ok)throw Error(j.error||'sheet error');return j;
+ const body=JSON.stringify({token:S.sheet_token,...entry});
+ if(!/\/a\/[^/]+\/macros\//.test(S.sheet_url)){
+  try{const r=await fetch(S.sheet_url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,redirect:'follow',credentials:'omit'});return parseReply(await r.text());}
+  catch(e){if(!/fetch|network|web page/i.test(String(e.message)))throw e;}
+ }
+ try{return await postViaRelay(body);}
+ catch(e){ // last resort: direct call carrying your Google cookies (works if Chrome allows them for extensions)
+  try{const r=await fetch(S.sheet_url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,redirect:'follow',credentials:'include'});return parseReply(await r.text());}
+  catch(e2){throw Error('via web-app tab: '+e.message+' | direct: '+e2.message);}
+ }
 }
 async function outbox(){return (await chrome.storage.local.get('pulse_outbox')).pulse_outbox??[];}
 // Sends queued results first (oldest first), then this one. Anything that fails stays queued for the next attempt.
@@ -119,7 +142,7 @@ async function run(){
 async function finishDelivery(){
  if(sheetOn()){await deliver(null);const left=(await outbox()).length;
   if(left){log(left+' result(s) still queued for the sheet; kept here and retried on the next run.','warn');return false;}
-  log('All results are in the Google Sheet.');}
+  log('All results are in the Google Sheet.');await closeRelay();}
  if(S.autodl){const ok=await autoSave();if(!ok)return false;}
  else if(sheetOn()){await chrome.storage.local.remove(KEY);}
  else{log('No Google Sheet set and file saving is off: results stay in this browser. Use "Download capture file" or set up the sheet.','warn');return false;}
@@ -154,7 +177,7 @@ function bindSettings(){
  $('sheet_url').value=S.sheet_url;$('sheet_token').value=S.sheet_token;$('schedule_on').checked=S.schedule_on;$('schedule_every').value=S.schedule_every;$('schedule_mode').value=S.schedule_mode;$('autodl').checked=S.autodl;
  $('save_sheet').onclick=async()=>{await saveSettings({sheet_url:$('sheet_url').value.trim(),sheet_token:$('sheet_token').value.trim()});log(sheetOn()?'Sheet settings saved.':'Sheet settings saved, but the URL must start with https://script.google.com/ and a token is needed.',sheetOn()?'':'warn');};
  $('test_sheet').onclick=async()=>{await saveSettings({sheet_url:$('sheet_url').value.trim(),sheet_token:$('sheet_token').value.trim()});if(!sheetOn()){log('Enter the web app URL and token first.','warn');return;}
-  try{await postOne({run:{id:'connection-test',mode:'test'},item:{platform:'threads',query:'connection test',observed_at:new Date().toISOString(),publication_browser_offset_minutes:-new Date().getTimezoneOffset(),cards:[],status:'complete',reason:'Connection test from PULSE Runner'}});log('Sheet connection OK (a "connection test" row was added to the Scans tab).');}catch(e){log('Sheet test failed: '+e.message,'warn');}};
+  try{await postOne({run:{id:'connection-test',mode:'test'},item:{platform:'threads',query:'connection test',observed_at:new Date().toISOString(),publication_browser_offset_minutes:-new Date().getTimezoneOffset(),cards:[],status:'complete',reason:'Connection test from PULSE Runner'}});log('Sheet connection OK (a "connection test" row was added to the Scans tab).');}catch(e){log('Sheet test failed: '+e.message,'warn');}finally{await closeRelay();}};
  for(const id of ['schedule_on','schedule_every','schedule_mode','autodl'])$(id).addEventListener('change',()=>saveSettings({schedule_on:$('schedule_on').checked,schedule_every:Math.max(15,Number($('schedule_every').value)||60),schedule_mode:$('schedule_mode').value,autodl:$('autodl').checked}).then(showNext));
 }
 async function showNext(){const a=await chrome.alarms.get('pulse-schedule');$('next').textContent=S.schedule_on&&a?'Next scheduled run: '+new Date(a.scheduledTime).toLocaleTimeString()+' ('+S.schedule_mode+', every '+S.schedule_every+' min).':'Schedule is off.';}
