@@ -151,6 +151,7 @@ async function finishDelivery(){
 // Saves the capture silently into Downloads/pulse-captures/ and clears it from the browser only after Chrome confirms the file is complete.
 async function autoSave(){
  const cap=await load();if(!cap.items.length)return true;
+ if(!chrome.downloads?.download||!chrome.downloads?.onChanged){log('File saving is unavailable (Chrome did not grant the downloads permission). Untick "Also save each run as a file"; results are kept here and go to the Google Sheet.','warn');return false;}
  const url=URL.createObjectURL(new Blob([JSON.stringify(cap)],{type:'application/json'}));
  const name='pulse-captures/pulse-capture-'+String(cap.started_at).replace(/[:.]/g,'-')+'.json';
  try{
