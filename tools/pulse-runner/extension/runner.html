@@ -10,6 +10,10 @@ fieldset{border:1px solid var(--line);margin:16px 0}#log{white-space:pre-wrap;fo
 <p class="mute">Opens each search once in a window per platform you can watch, waits for it to load, reads the first 12 visible results, and moves on at a fixed pace. No scrolling, clicking, posting, or stealth. Stops a platform on any login wall, CAPTCHA, or error page. Your results stay in this browser until you download them.</p>
 <fieldset><legend>Run size</legend><div id="modes"></div><p id="modenote" class="mute"></p></fieldset>
 <fieldset><legend>Platforms</legend><div id="plats"></div></fieldset>
+<fieldset><legend>Automation</legend>
+<label><input type="checkbox" id="autodl" checked> Save the capture file automatically when a run finishes (to Downloads\pulse-captures, picked up by the watcher)</label><br>
+<label><input type="checkbox" id="repeat"> Repeat: start a new run every <input type="number" id="every" value="60" min="15" max="1440" style="width:70px"> minutes (keep this tab open)</label>
+<p id="next" class="mute"></p></fieldset>
 <button id="start">Start</button><button id="stop" disabled>Stop</button><button id="dl">Download capture file</button><button id="clear">Clear saved results</button>
 <div class="bar"><div id="prog"></div></div><div id="status" class="mute"></div>
 <div id="log"></div>

@@ -438,6 +438,7 @@ async function runPlatform(p,mode,cap,progress,slot){
 | Per-platform tracker (CSV) | one row per post in the master |
 | Run summary / digest | capture health, coverage, counts, caveats |
 | Running master per platform | every post ever captured, de-duplicated across runs; later runs mark repeats unchanged |
+| **Repository (HTML + CSV)** | every post ever captured on **all platforms**, one row per post: first/last seen, times seen, priority, topic, market, handling, published, likes, text, English, link; NEW only for posts first imported by the latest capture; filter/search/sort/export in the page |
 
 Search verdicts: keep = 2+ posts needing handling; watch = 1; drop? = complete but none; no data = not captured.
 
@@ -451,7 +452,11 @@ Search verdicts: keep = 2+ posts needing handling; watch = 1; drop? = complete b
 3. Chrome → `chrome://extensions` → Developer mode on → Load unpacked → select the extension folder inside `tools/pulse-runner`. Pin **PULSE Runner**.
 4. In the same Chrome profile, sign in to Threads, X and TikTok with team accounts. YouTube works signed out.
 
-**Each run**
+**Hands-off (recommended)**
+1. Start the watcher (keeps running; can start at login). It watches `Downloads/pulse-captures`, imports each new capture once (content hash), archives it, and rebuilds the repository and that scan's report.
+2. In the runner: hourly, automatic save on, repeat every 60 minutes, Start. The runner saves each finished run silently and clears it from the browser only after Chrome confirms the file is complete.
+
+**Each run (manual)**
 1. Click PULSE Runner → choose run size (hourly every hour; sweep daily; exhaustive rarely) → tick platforms → Start. Switching run size needs Download, then Clear saved results first. Keep the work windows open and uncovered; stop the laptop sleeping.
 2. Click **Download capture file** (any time; the run continues).
 3. In a terminal at the repository root: `node tools/pulse-runner/ingest.mjs <capture file>`

@@ -7,3 +7,5 @@ platforms/*/data/
 platforms/*-live/
 .DS_Store
 reports/
+captures/
+repository/

@@ -11,7 +11,17 @@ Two steps: a Chrome extension captures, one command builds every report. Both ar
 3. Chrome → `chrome://extensions` → turn on **Developer mode** → **Load unpacked** → pick `tools/pulse-runner/extension`.
 4. In the same Chrome profile, be signed in to Threads, X and TikTok (team accounts). YouTube works signed out.
 
-## Each run
+## Hands-off mode (recommended)
+
+1. Start the watcher once: double-click `tools/pulse-runner/start-watcher.cmd` (or `node tools/pulse-runner/watch.mjs`). To start it at every login: Win+R → `shell:startup` → put a shortcut to `start-watcher.cmd` there.
+2. In the PULSE Runner page: choose **hourly**, keep **Save the capture file automatically** ticked, tick **Repeat every 60 minutes**, press **Start**, and leave the tab open.
+3. Each finished run is saved to `Downloads\pulse-captures\`; the watcher imports it within ~15 s, moves it to `captures/`, and updates:
+   - `repository/PULSE_repository.html` — **every post ever captured, all platforms, one row per post** (repeats merged; NEW badge only for posts first seen in the latest scan; filters, search, sort, CSV export)
+   - `repository/PULSE_repository.csv` — same data for Excel
+   - `reports/<scan time>/PULSE_report.html` + `PULSE_tracker.xlsx` — that scan only
+   A file is imported once (content hash); a failed import stays in the inbox with the reason in the watcher window.
+
+## Each run (manual)
 
 1. Click the **PULSE Runner** icon → pick a **run size** → tick platforms → **Start**. One window per platform opens, tiled so none is hidden; leave them open and uncovered.
    - Every search contains a Malaysia anchor: `"Shopee Malaysia"`, `@shopeemy`, `shopeemy`, `"Shopee MY"`, `#shopeemalaysia` (`queries.json`).

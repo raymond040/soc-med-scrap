@@ -16,6 +16,7 @@ import {compactPublication} from '../../packages/core/src/presentation.mjs';
 import {sourceLinks} from '../../packages/core/src/source-links.mjs';
 import {browserLifecycle} from '../../platforms/threads/scripts/browser-lane.mjs';
 import {buildQueries,mustMatch,CFG,MODES} from './queries.mjs';
+import {buildRepository} from './build-repository.mjs';
 
 const HERE=path.dirname(fileURLToPath(import.meta.url)),REPO=path.resolve(HERE,'../..');
 const args=process.argv.slice(2),file=args.find(a=>!a.startsWith('--')),opt=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:null;};
@@ -72,4 +73,6 @@ for(const p of ['threads','x','tiktok','youtube']){
 fs.writeFileSync(OUT+'/finalize-result.json',JSON.stringify(result,null,1));
 const py=spawnSync(process.platform==='win32'?'python':'python3',[HERE+'/build_report.py',OUT],{stdio:'inherit'});
 if(py.status!==0)throw Error('Report builder failed (needs Python 3 with openpyxl: pip install openpyxl). Per-platform files are already in '+OUT);
-console.log('\nDone. Open '+path.join(OUT,'PULSE_report.html')+' (overall) and '+path.join(OUT,'PULSE_tracker.xlsx')+'. Per-platform dashboards are in its threads/, x/, tiktok/, youtube/ folders.');
+const REPO_OUT=path.resolve(opt('--repository')??REPO+'/repository');
+const rep=buildRepository({dataDir:DATA,outDir:REPO_OUT,latestReport:path.join(OUT,'PULSE_report.html'),latestRuns:Object.fromEntries(Object.entries(result).map(([p,v])=>[p,v.run_id]))});
+console.log('\nDone.\n  Scan report:  '+path.join(OUT,'PULSE_report.html')+'\n  Scan workbook: '+path.join(OUT,'PULSE_tracker.xlsx')+'\n  Repository:   '+path.join(REPO_OUT,'PULSE_repository.html')+' ('+rep.posts+' posts, all platforms, all scans)');

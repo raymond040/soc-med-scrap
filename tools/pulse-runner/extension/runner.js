@@ -3,7 +3,7 @@
 const C=self.PULSE_CONFIG,KEY='pulse_capture';
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let stopRequested=false;
+let stopRequested=false,repeatTimer=null;
 const BLOCK_TEXT=/(log ?in|sign ?in|sign ?up) to (continue|see|view)|something went wrong|try again later|rate limit|too many requests|captcha|verify (that )?you('| a)re (a )?human|unusual traffic|suspicious activity|account (is )?(locked|suspended)/i;
 const BLOCK_URL=/\/login|\/i\/flow|onboarding|accounts\.google\.com|consent\.youtube|\/challenge|\/captcha/i;
 const NO_RESULTS=/no results|couldn.t find|no matching|tiada hasil|try searching for something else|did not match any/i;
@@ -86,8 +86,29 @@ async function run(){
  const progress=()=>{const done=cap.items.filter(i=>chosen.includes(i.platform)).length;$('prog').style.width=Math.min(100,Math.round(100*done/total))+'%';$('status').textContent=done+' of '+total+' searches done';};
  progress();log('Started '+mode+' run: '+chosen.join(', ')+'. Keep the work windows open and uncovered; do not minimise them.');
  await Promise.all(chosen.map((p,i)=>runPlatform(p,mode,cap,progress,i).catch(e=>log(C.platforms[p].label+' error: '+e.message,'warn'))));
- $('status').textContent=stopRequested?'Stopped. Start resumes; Download saves what you have.':'Finished. Click "Download capture file".';
- log(stopRequested?'Stopped by you.':'All platforms finished. Click "Download capture file".');$('start').disabled=false;$('stop').disabled=true;
+ $('status').textContent=stopRequested?'Stopped. Start resumes; Download saves what you have.':'Finished.';
+ log(stopRequested?'Stopped by you.':'All platforms finished.');$('start').disabled=false;$('stop').disabled=true;
+ if(stopRequested)return;
+ if($('autodl').checked){const ok=await autoSave();if(!ok)return;}
+ if($('repeat').checked&&!$('autodl').checked)log('Repeat needs automatic save turned on (otherwise each run would resume the last one). Repeat skipped.','warn');
+ if($('repeat').checked&&$('autodl').checked){$('stop').disabled=false;const mins=Math.max(15,Number($('every').value)||60),at=Date.parse(cap.started_at)+mins*60000,wait=Math.max(5000,at-Date.now());
+  $('next').textContent='Next run starts at '+new Date(Date.now()+wait).toLocaleTimeString()+'.';log('Next run scheduled in '+Math.round(wait/60000)+' min.');
+  repeatTimer=setTimeout(()=>{$('next').textContent='';run().catch(e=>log('Error: '+e.message,'warn'));},wait);}
+}
+// Saves the capture silently into Downloads/pulse-captures/ and clears it from the browser only after Chrome confirms the file is complete.
+async function autoSave(){
+ const cap=await load();if(!cap.items.length)return true;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(cap)],{type:'application/json'}));
+ const name='pulse-captures/pulse-capture-'+String(cap.started_at).replace(/[:.]/g,'-')+'.json';
+ try{
+  const id=await chrome.downloads.download({url,filename:name,saveAs:false,conflictAction:'uniquify'});
+  const ok=await new Promise(res=>{const t=setTimeout(()=>{chrome.downloads.onChanged.removeListener(f);res(false);},120000);
+   const f=d=>{if(d.id===id&&d.state){if(d.state.current==='complete'){clearTimeout(t);chrome.downloads.onChanged.removeListener(f);res(true);}else if(d.state.current==='interrupted'){clearTimeout(t);chrome.downloads.onChanged.removeListener(f);res(false);}}};
+   chrome.downloads.onChanged.addListener(f);});
+  if(!ok){log('Automatic save did not complete. Results are kept here; use "Download capture file". Repeat paused.','warn');return false;}
+  await chrome.storage.local.remove(KEY);log('Saved '+name+' ('+cap.items.length+' searches) and cleared it from the browser.');return true;
+ }catch(e){log('Automatic save failed: '+e.message+'. Results are kept here; use "Download capture file". Repeat paused.','warn');return false;}
+ finally{setTimeout(()=>URL.revokeObjectURL(url),5000);}
 }
 async function download(){
  const cap=await load();if(!cap.items.length){log('Nothing captured yet.');return;}
@@ -96,7 +117,7 @@ async function download(){
  log('Downloaded '+cap.items.length+' searches. Next: node tools/pulse-runner/ingest.mjs <that file>');
 }
 $('start').onclick=()=>run().catch(e=>{log('Error: '+e.message,'warn');$('start').disabled=false;$('stop').disabled=true;});
-$('stop').onclick=()=>{stopRequested=true;$('stop').disabled=true;};
+$('stop').onclick=()=>{stopRequested=true;$('stop').disabled=true;if(repeatTimer){clearTimeout(repeatTimer);repeatTimer=null;$('next').textContent='';log('Repeat cancelled.');}};
 $('dl').onclick=download;
 $('clear').onclick=async()=>{if(confirm('Delete the saved results in this browser? Download them first if you need them.')){await chrome.storage.local.remove(KEY);log('Cleared.');}};
 renderModes();renderPlatforms();
